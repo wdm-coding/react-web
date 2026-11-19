@@ -3,6 +3,7 @@ import type { UserSlice } from '../types'
 import AuthApi from '@/api/auth'
 import UserApi from '@/api/user'
 import Encrypt from '@/utils/encrypt'
+import { getEnvConfig } from '@/utils/common'
 
 const createUserSlice: StateCreator<
   UserSlice,
@@ -117,9 +118,15 @@ const createUserSlice: StateCreator<
       })
     }
   },
-  // 检查是否已登录
+  // 检查是否已登录 (账号密码登录需要传redirectUrl)
   checkLogin: async () => {
-    const { code, data } = await AuthApi.checkLogin()
+    const redirectUri = new URL(
+      window.location.pathname,
+      window.location.origin
+    ).href
+    const { code, data } = await AuthApi.checkLogin(
+      getEnvConfig().loginType === 'local' ? { redirectUri } : null
+    )
     if (code === 20000) {
       if (data?.login) {
         await get().fetchCurrentUser()

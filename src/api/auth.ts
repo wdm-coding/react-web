@@ -21,7 +21,7 @@ class AuthApi {
   @Post('/auth/alreadyLogin')
   static getThirdLoginUrl: RequestFn<any, any>
 
-  // 检查是否已登录
+  // 检查是否已登录 (账号密码登录需要传redirectUrl)
   @Post('/auth/alreadyLogin')
   static checkLogin: RequestFn<any, any>
 
