@@ -11,13 +11,7 @@ import {
   ProFormTreeSelect,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import {
-  rules,
-  Enum,
-  uploadTransform,
-  tooltips,
-  dateRangeFormat
-} from '../config'
+import { rules, Enum, tooltips, dateRangeFormat } from '../config'
 import { useEffect, useState } from 'react'
 import CommonApi from '@/api/common'
 import { Button, Flex, Form } from 'antd'
@@ -380,7 +374,6 @@ const BaseData: React.FC<BaseDataProps> = ({
                 name='productAndServiceDetails'
                 max={1}
                 rules={rules.baseData.productAndServiceDetails}
-                transform={uploadTransform}
                 extra={
                   <div style={{ paddingTop: 10 }}>
                     支持上传jpg、png、pdf、jpeg格式，文件大小不能超过5M，支持上传1个文件
@@ -417,7 +410,6 @@ const BaseData: React.FC<BaseDataProps> = ({
         label='数据安全风险评估报告'
         name='infoSecurityAssessReport'
         rules={rules.baseData.infoSecurityAssessReport}
-        transform={uploadTransform}
         extra={
           <div style={{ paddingTop: 10 }}>
             支持上传jpg、png、pdf、jpeg格式，每个文件大小不能超过20M，最多支持5个

@@ -3,7 +3,7 @@ import {
   ProFormRadio,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import { rules, Enum, uploadTransform } from '../config'
+import { rules, Enum } from '../config'
 import useCustomUpload from '@/hooks/useCustomUpload'
 interface DirecDataProps {
   uploadOnlyId?: string
@@ -31,7 +31,6 @@ const DirecData: React.FC<DirecDataProps> = ({
               name='demandFile'
               max={1}
               rules={rules.direcData.demandFile}
-              transform={uploadTransform}
               extra={
                 <div style={{ paddingTop: 10 }}>
                   支持上传xlsx格式的文件，文件大小不能超过20M，最多支持1个
@@ -56,7 +55,6 @@ const DirecData: React.FC<DirecDataProps> = ({
               name='sampleData'
               max={1}
               rules={rules.direcData.sampleData}
-              transform={uploadTransform}
               extra={
                 <div style={{ paddingTop: 10 }}>
                   支持上传xlsx格式的文件，文件大小不能超过50M,最多支持1个

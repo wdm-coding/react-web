@@ -12,6 +12,7 @@ import { useRef, useState } from 'react'
 import FileApi from '@/api/file'
 import { useRequest } from '@/hooks/useRequest'
 import { Button, Flex } from 'antd'
+import { submitTransform } from './config'
 const RegForm = () => {
   const formRef = useRef<ProFormInstance>(null)
   const { data: uploadOnlyId } = useRequest(FileApi.getFileUploadOnlyId)
@@ -23,15 +24,19 @@ const RegForm = () => {
       </div>
     )
   }
+  // 提交表单
   const onFinish = async (values: any) => {
     if (uploadCount !== 0) {
       window.$message.warning('请等待文件上传完成')
       return
     }
-    console.log(values)
+    const afterValues = await submitTransform(values)
+    console.log('onFinish', afterValues)
   }
-  const onSaveDraft = () => {
-    console.log(formRef.current?.getFieldsValue())
+  // 保存草稿
+  const onSaveDraft = async () => {
+    const afterValues = submitTransform(formRef.current?.getFieldsValue())
+    console.log('onSaveDraft', afterValues)
   }
   return (
     <div className={styles.regFormContainer}>
@@ -42,6 +47,9 @@ const RegForm = () => {
         wrapperCol={{ span: 20 }}
         formRef={formRef}
         onFinish={onFinish}
+        onFinishFailed={() => {
+          console.log('onFinishFailed', formRef.current?.getFieldsValue())
+        }}
         initialValues={{
           dataRegistType: '1',
           authOperationStatus: '1',
@@ -59,10 +67,16 @@ const RegForm = () => {
           />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('委托代理信息')}>
-          <ProxyData />
+          <ProxyData
+            uploadOnlyId={uploadOnlyId}
+            setUploadCount={setUploadCount}
+          />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('数据存储信息')}>
-          <StorageData />
+          <StorageData
+            uploadOnlyId={uploadOnlyId}
+            setUploadCount={setUploadCount}
+          />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('数据场景说明')}>
           <SceneData />
@@ -77,10 +91,16 @@ const RegForm = () => {
           />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('数据目录信息')}>
-          <DirecData />
+          <DirecData
+            uploadOnlyId={uploadOnlyId}
+            setUploadCount={setUploadCount}
+          />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('数据合规性来源及承诺')}>
-          <DataSource />
+          <DataSource
+            uploadOnlyId={uploadOnlyId}
+            setUploadCount={setUploadCount}
+          />
         </ProForm.Group>
       </ProForm>
       <div style={{ height: 40 }}></div>

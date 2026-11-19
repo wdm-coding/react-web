@@ -8,7 +8,7 @@ import {
   ProFormUploadButton
 } from '@ant-design/pro-components'
 import { Checkbox, Col, Flex, Row } from 'antd'
-import { rules, Enum, tooltips, uploadTransform } from '../config'
+import { rules, Enum, tooltips } from '../config'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import styles from '../index.module.scss'
 
@@ -304,7 +304,6 @@ const StorageData: React.FC<StorageDataProps> = ({
         max={5}
         tooltip={tooltips.depositProofDocument}
         rules={rules.storageData.depositProofDocument}
-        transform={uploadTransform}
         extra={
           <Flex vertical gap={4}>
             <span>

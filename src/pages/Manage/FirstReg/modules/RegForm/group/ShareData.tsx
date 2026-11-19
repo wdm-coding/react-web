@@ -54,14 +54,13 @@ const ShareData: React.FC<ShareDataProps> = ({
       title: '共有主体授权书',
       dataIndex: 'sharedInstitutionAuthorization',
       tooltip: tooltips.sharedInstitutionAuthorization,
+      className: 'uploadColumn',
       formItemRender: () => (
-        <div style={{ marginTop: -4 }}>
-          <TableUpload
-            uploadOnlyId={uploadOnlyId}
-            setUploadCount={setUploadCount}
-            fieldName='sharedInstitutionAuthorization'
-          />
-        </div>
+        <TableUpload
+          uploadOnlyId={uploadOnlyId}
+          setUploadCount={setUploadCount}
+          fieldName='sharedInstitutionAuthorization'
+        />
       )
     },
     {

@@ -1,5 +1,5 @@
 import { ProFormUploadButton } from '@ant-design/pro-components'
-import { rules, uploadTransform, tooltips } from '../config'
+import { rules, tooltips } from '../config'
 import useCustomUpload from '@/hooks/useCustomUpload'
 interface DataSourceProps {
   uploadOnlyId?: string
@@ -18,7 +18,6 @@ const DataSource: React.FC<DataSourceProps> = ({
         max={1}
         tooltip={tooltips.dataSourceCommitment}
         rules={rules.dataSource.dataSourceCommitment}
-        transform={uploadTransform}
         extra={
           <div style={{ paddingTop: 10 }}>
             支持上传jpg、png、pdf、jpeg格式的文件，每个文件大小不能超过20M，最多支持1个

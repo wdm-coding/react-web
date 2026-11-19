@@ -5,13 +5,7 @@ import {
   ProFormText,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import {
-  Enum,
-  uploadTransform,
-  tooltips,
-  rules,
-  dateRangeFormat
-} from '../config'
+import { Enum, tooltips, rules, dateRangeFormat } from '../config'
 import useCustomUpload from '@/hooks/useCustomUpload'
 
 interface ProxyDataProps {
@@ -70,7 +64,6 @@ const ProxyData: React.FC<ProxyDataProps> = ({
                 max={1}
                 tooltip={tooltips.entrustedAgentAgree}
                 rules={rules.proxyData.entrustedAgentAgree}
-                transform={uploadTransform}
                 extra={
                   <div style={{ paddingTop: 10 }}>
                     支持上传jpg、png、pdf、jpeg格式的文件，每个文件大小不能超过20M，最多支持1个

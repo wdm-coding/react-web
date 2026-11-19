@@ -348,16 +348,17 @@ export const tooltips = {
   // 数据场景
   ableScene:
     '提示：指描述当前“数据资源”或“数据产品和服务”可使用的场景。当为“数据资源”时显示数据场景；当为“数据产品和服务”时显示应用场景。',
-  disableScene:
-    '提示：指描述当前“数据资源”或“数据产品和服务”可使用的场景。当为“数据资源”时显示数据场景；当为“数据产品和服务”时显示应用场景。',
+  disableScene: '提示：指描述当前“数据资源”或“数据产品和服务”的禁用场景。',
   // 共有数据信息
-  sharedData: '提示：指是否共有数据资源。',
-  sharedInstitutionAuthorization: '提示：指共有数据资源的授权运营情况。',
+  sharedData:
+    '提示：指当前申请的“数据资源”或“公共数据产品和服务”是否为多个机构的共同所属权。选择“是”后可填写多个共有机构的信息。',
+  sharedInstitutionAuthorization:
+    '支持上传jpg、jpeg、png、webp、pdf、doc、docx格式，每个文件大小不能超过5M，最多支持1个文件',
   // 数据共享开放信息
   sharingConditions:
     '提示：无条件共享类和有条件共享类的政务信息资源，应标明使用要求，包括作为行政依据、工作参考，用于数据校核、业务协同等；有条件共享类的政务信息资源，还应注明共享条件和共享范围；对于不予共享类的政务信息资源，应注明相关的法律、行政法规或党中央、国务院政策依据。',
   sharingMethod:
-    '提示：无条件共享类和有条件共享类的政务信息资源，应标明使用要求，包括作为行政依据、工作参考，用于数据校核、业务协同等；有条件共享类的政务信息资源，还应注明共享条件和共享范围；对于不予共享类的政务信息资源，应注明相关的法律、行政法规或党中央、国务院政策依据。',
+    '提示：获取信息资源的方式。原则上通过共享平台方式获取；确因条件所限可采用其他方式，如邮件、拷盘、介质交换（纸质报表、电子文档等）等方式。',
   sharingOtherMethod: '请详细描述除上述选项外的共享方式',
   opennessConditions: '提示：描述对数据开放的约束条件',
   // 数据存储信息
@@ -406,3 +407,23 @@ export const uploadTransform = (value: any[]) =>
 // 日期范围格式化
 export const dateRangeFormat = (value: any[]) =>
   value?.map((item) => item?.format('YYYY-MM-DD')) || null
+
+// 提交时转换字段
+export const submitTransform = (params: any) => {
+  console.log('submitTransform', params)
+  return {
+    ...params,
+    // 委托代理协议书
+    entrustedAgentAgree: uploadTransform(params.entrustedAgentAgree),
+    // 数据合规性来源及承诺
+    dataSourceCommitment: uploadTransform(params.dataSourceCommitment),
+    // 上传数据字段项
+    demandFile: uploadTransform(params.demandFile),
+    // 数据存证证明文件
+    depositProofDocument: uploadTransform(params.depositProofDocument),
+    // 数据安全评估报告
+    infoSecurityAssessReport: uploadTransform(params.infoSecurityAssessReport),
+    // 数据样本文件
+    sampleData: uploadTransform(params.sampleData)
+  }
+}
