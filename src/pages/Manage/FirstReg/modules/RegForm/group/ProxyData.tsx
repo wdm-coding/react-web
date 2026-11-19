@@ -5,16 +5,19 @@ import {
   ProFormText,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import { Enum, tooltips, rules, dateRangeFormat } from '../config'
+import { Enum, tooltips, rules, dateRangeFormat, downloadFile } from '../config'
 import useCustomUpload from '@/hooks/useCustomUpload'
+import { Button } from 'antd'
 
 interface ProxyDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
+  templateFiles?: any
 }
 const ProxyData: React.FC<ProxyDataProps> = ({
   uploadOnlyId,
-  setUploadCount
+  setUploadCount,
+  templateFiles = null
 }) => {
   return (
     <>
@@ -67,7 +70,19 @@ const ProxyData: React.FC<ProxyDataProps> = ({
                 extra={
                   <div style={{ paddingTop: 10 }}>
                     支持上传jpg、png、pdf、jpeg格式的文件，每个文件大小不能超过20M，最多支持1个
-                    <a style={{ marginLeft: 16 }}>登记代理委托书.docx</a>
+                    {templateFiles?.entrustedAgentAgree?.value && (
+                      <Button
+                        onClick={() =>
+                          downloadFile(
+                            templateFiles?.entrustedAgentAgree?.value
+                          )
+                        }
+                        type='link'
+                        style={{ marginLeft: 16 }}
+                      >
+                        {templateFiles?.entrustedAgentAgree?.fileName || ''}
+                      </Button>
+                    )}
                   </div>
                 }
                 fieldProps={{

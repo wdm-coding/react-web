@@ -7,18 +7,20 @@ import {
   ProFormTextArea,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import { Checkbox, Col, Flex, Row } from 'antd'
-import { rules, Enum, tooltips } from '../config'
+import { Button, Checkbox, Col, Flex, Row } from 'antd'
+import { rules, Enum, tooltips, downloadFile } from '../config'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import styles from '../index.module.scss'
 
 interface StorageDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
+  templateFiles?: any
 }
 const StorageData: React.FC<StorageDataProps> = ({
   uploadOnlyId,
-  setUploadCount
+  setUploadCount,
+  templateFiles = null
 }) => {
   return (
     <>
@@ -305,12 +307,22 @@ const StorageData: React.FC<StorageDataProps> = ({
         tooltip={tooltips.depositProofDocument}
         rules={rules.storageData.depositProofDocument}
         extra={
-          <Flex vertical gap={4}>
+          <div style={{ paddingTop: 10 }}>
             <span>
               支持上传jpg、png、pdf、jpeg格式，每个文件大小不能超过20M，最多支持5个
             </span>
-            <a>公共数据资源登记存证指南.pdf</a>
-          </Flex>
+            {templateFiles?.depositProofDocument?.value && (
+              <Button
+                onClick={() =>
+                  downloadFile(templateFiles?.depositProofDocument?.value)
+                }
+                type='link'
+                style={{ marginLeft: 16 }}
+              >
+                {templateFiles?.depositProofDocument?.fileName || ''}
+              </Button>
+            )}
+          </div>
         }
         fieldProps={{
           ...useCustomUpload({

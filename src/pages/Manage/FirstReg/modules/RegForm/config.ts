@@ -415,10 +415,10 @@ const templateFilekeyName = [
   'infoSecurityAssessReport', // 数据安全评估报告
   'entrustedAgentAgree', // 委托代理协议书
   'depositProofDocument', // 存证证明文件
-  'demandFile', // 不基于上传数据字段项
-  'demandFile2022', // 2022年上传数据字段项
   'demandFile2017', // 2017年上传数据字段项
-  'sampleData', // 数据样本文件
+  'demandFile2022', // 2022年上传数据字段项
+  'demandFile', // 不基于上传数据字段项
+  'sampleData', // 样例数据
   'dataSourceCommitment' // 数据合规性来源及承诺
 ]
 export const templateFileExtract = (list: any[]) => {

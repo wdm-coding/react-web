@@ -74,9 +74,9 @@ const RegForm = () => {
             setUploadCount={setUploadCount}
             templateFiles={{
               productAndServiceDetails:
-                templateFileRecord.productAndServiceDetails,
+                templateFileRecord?.productAndServiceDetails,
               infoSecurityAssessReport:
-                templateFileRecord.infoSecurityAssessReport
+                templateFileRecord?.infoSecurityAssessReport
             }}
           />
         </ProForm.Group>
@@ -84,12 +84,18 @@ const RegForm = () => {
           <ProxyData
             uploadOnlyId={uploadOnlyId}
             setUploadCount={setUploadCount}
+            templateFiles={{
+              entrustedAgentAgree: templateFileRecord?.entrustedAgentAgree
+            }}
           />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('数据存储信息')}>
           <StorageData
             uploadOnlyId={uploadOnlyId}
             setUploadCount={setUploadCount}
+            templateFiles={{
+              depositProofDocument: templateFileRecord?.depositProofDocument
+            }}
           />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('数据场景说明')}>
@@ -108,12 +114,21 @@ const RegForm = () => {
           <DirecData
             uploadOnlyId={uploadOnlyId}
             setUploadCount={setUploadCount}
+            templateFiles={{
+              demandFile2017: templateFileRecord?.demandFile2017,
+              demandFile2022: templateFileRecord?.demandFile2022,
+              demandFile: templateFileRecord?.demandFile,
+              sampleData: templateFileRecord?.sampleData
+            }}
           />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('数据合规性来源及承诺')}>
           <DataSource
             uploadOnlyId={uploadOnlyId}
             setUploadCount={setUploadCount}
+            templateFiles={{
+              dataSourceCommitment: templateFileRecord?.dataSourceCommitment
+            }}
           />
         </ProForm.Group>
       </ProForm>

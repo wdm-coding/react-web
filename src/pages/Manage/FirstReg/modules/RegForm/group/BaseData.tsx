@@ -26,7 +26,7 @@ interface BaseDataProps {
 const BaseData: React.FC<BaseDataProps> = ({
   uploadOnlyId,
   setUploadCount,
-  templateFiles = []
+  templateFiles = null
 }) => {
   const formIns = Form.useFormInstance()
   const { industryTreeData, createTreeData, industryName } = useIndusTree()
