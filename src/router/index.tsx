@@ -151,6 +151,13 @@ export const list: RouterItem[] = [
             componentPath: '/Manage/RegApply/RegApplyData/index.tsx',
             icon: 'reg-apply-data',
             title: '登记数据查询'
+          },
+          {
+            path: 'regApplyDetail',
+            name: 'RegApplyDetail',
+            componentPath: '/Manage/RegApply/RegApplyDetail/index.tsx',
+            icon: 'reg-apply-detail',
+            title: '登记申请详情'
           }
         ]
       }

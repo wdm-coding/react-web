@@ -52,6 +52,7 @@ const pageContainer: React.FC<Props> = ({
               onClick={() => {
                 window.history.back()
               }}
+              style={{ cursor: 'pointer' }}
             >
               <Icon name='RollbackOutlined' size={20} color='#1471ff' />
             </span>
