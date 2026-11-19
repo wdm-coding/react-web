@@ -71,7 +71,10 @@ const RegForm = () => {
           <OpenData />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('共有数据信息')}>
-          <ShareData />
+          <ShareData
+            uploadOnlyId={uploadOnlyId}
+            setUploadCount={setUploadCount}
+          />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('数据目录信息')}>
           <DirecData />
