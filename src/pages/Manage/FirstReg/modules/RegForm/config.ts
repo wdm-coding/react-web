@@ -1,5 +1,6 @@
 // 表单校验规则
 export const rules = {
+  // 数据基本信息
   baseData: {
     coverageArea: [{ required: true, message: '请选择资源覆盖地区' }],
     industry: [{ required: true, message: '请选择行业分类' }],
@@ -38,12 +39,13 @@ export const rules = {
     ],
     productUsage: [{ required: true, message: '请选择产品用途' }]
   },
+  // 委托代理信息
   proxyData: {
-    isProxyRegist: [{ required: true, message: '请选择是否委托代理登记' }],
-    proxyEntityName: [{ required: true, message: '请输入委托登记主体名称' }],
-    proxyEntityCode: [{ required: true, message: '请输入委托登记主体代码' }],
-    proxyTimeRange: [{ required: true, message: '请选择委托代理时间' }],
-    proxyAgreement: [{ required: true, message: '请上传委托代理协议书' }]
+    entrustedAgent: [{ required: true, message: '请选择是否委托代理登记' }],
+    entrustedAgentName: [{ required: true, message: '请输入委托登记主体名称' }],
+    entrustedAgentCode: [{ required: true, message: '请输入委托登记主体代码' }],
+    entrustedAgentTime: [{ required: true, message: '请选择委托代理时间' }],
+    entrustedAgentAgree: [{ required: true, message: '请上传委托代理协议书' }]
   },
   sceneData: {
     ableScene: [{ required: true, message: '请输入数据场景' }],
@@ -335,12 +337,14 @@ export const tooltips = {
     '提示：指“数据资源”被授权给各级党政机关或企事业单位等进行运营、使用的具体时间范围。',
   productUsage: '提示：根据实际业务情况选择公共数据产品和服务的用途。',
   // 委托代理信息
-  isProxyRegist: '提示：指是否委托代理机构代为办理本机构的数据登记申请。',
-  proxyEntityName: '提示：指受委托代为办理本机构数据登记申请的主体名称。',
-  proxyEntityCode:
-    '提示：指受委托代为办理本机构数据登记申请主体的统一社会信用代码。',
-  proxyTimeRange: '提示：指委托代理机构代为办理登记的具体时间范围。',
-  proxyAgreement: '提示：指本机构与受托主体签订的委托代理协议书。',
+  entrustedAgent:
+    '提示：指当前机构是否在本平台已获委托机构登记申请权限的代理。若当前机构为“数据资源”或“公共数据产品和服务”的原始所有者，则选择“否”；若当前机构非“数据资源”或“公共数据产品和服务”的原始所有者，为被授权方且从所有权方处获得了进行登记申请的明确许可，则选择“是”。',
+  entrustedAgentName:
+    '提示：指委托当前机构对数据进行登记申请的机构或单位名称。',
+  entrustedAgentCode: '提示：指委托机构的统一社会信用代码',
+  entrustedAgentTime: '提示：指委托当前机构对数据进行登记申请的委托代理日期。',
+  entrustedAgentAgree:
+    '提示：指委托当前机构对数据进行登记申请的委托代理法律文书。',
   // 数据场景
   ableScene:
     '提示：指描述当前“数据资源”或“数据产品和服务”可使用的场景。当为“数据资源”时显示数据场景；当为“数据产品和服务”时显示应用场景。',
@@ -398,3 +402,7 @@ export const tooltips = {
 // 上传文件转换为字符串
 export const uploadTransform = (value: any[]) =>
   value?.map((item) => item.response).join(',') || ''
+
+// 日期范围格式化
+export const dateRangeFormat = (value: any[]) =>
+  value?.map((item) => item?.format('YYYY-MM-DD')) || null

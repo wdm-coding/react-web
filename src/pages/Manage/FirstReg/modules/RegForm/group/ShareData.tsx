@@ -3,14 +3,13 @@ import {
   ProColumns,
   ProForm,
   ProFormDependency,
-  ProFormRadio,
-  ProFormUploadButton
+  ProFormRadio
 } from '@ant-design/pro-components'
 import { Button, Form } from 'antd'
 import { useState } from 'react'
-import { tooltips, rules, Enum, uploadTransform } from '../config'
-import useCustomUpload from '@/hooks/useCustomUpload'
+import { tooltips, rules, Enum } from '../config'
 import { shareDataItem } from '../types'
+import TableUpload from '../components/TableUpload'
 
 interface ShareDataProps {
   uploadOnlyId?: string
@@ -56,22 +55,13 @@ const ShareData: React.FC<ShareDataProps> = ({
       dataIndex: 'sharedInstitutionAuthorization',
       tooltip: tooltips.sharedInstitutionAuthorization,
       formItemRender: () => (
-        <ProFormUploadButton
-          title='上传'
-          name='sharedInstitutionAuthorization'
-          max={2}
-          transform={uploadTransform}
-          fieldProps={{
-            ...useCustomUpload({
-              maxCount: 2,
-              setUploadCount,
-              extraParams: {
-                dataRegistCode: uploadOnlyId,
-                field: 'sharedInstitutionAuthorization'
-              }
-            })
-          }}
-        />
+        <div style={{ marginTop: -4 }}>
+          <TableUpload
+            uploadOnlyId={uploadOnlyId}
+            setUploadCount={setUploadCount}
+            fieldName='sharedInstitutionAuthorization'
+          />
+        </div>
       )
     },
     {

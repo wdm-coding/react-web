@@ -35,7 +35,9 @@ const TableUpload: React.FC<TableUploadProps> = ({
       onChange={onInnerChange}
       fileList={fileList}
     >
-      <Button icon={<UploadOutlined />}>上传</Button>
+      {fileList?.length > 0 ? null : (
+        <Button icon={<UploadOutlined />}>上传</Button>
+      )}
     </Upload>
   )
 }

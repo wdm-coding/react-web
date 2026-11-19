@@ -52,7 +52,6 @@ const useCustomUpload = ({
       return false
     }
     const fileType = file.name.split('.').pop()
-    console.log(fileType)
     if (!fileType) {
       window.$message.error(`文件类型不存在`)
       return false

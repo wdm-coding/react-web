@@ -5,7 +5,13 @@ import {
   ProFormText,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import { Enum, uploadTransform, tooltips, rules } from '../config'
+import {
+  Enum,
+  uploadTransform,
+  tooltips,
+  rules,
+  dateRangeFormat
+} from '../config'
 import useCustomUpload from '@/hooks/useCustomUpload'
 
 interface ProxyDataProps {
@@ -19,52 +25,51 @@ const ProxyData: React.FC<ProxyDataProps> = ({
   return (
     <>
       <ProFormRadio.Group
-        name='isProxyRegist'
+        name='entrustedAgent'
         label='是否委托代理登记'
-        tooltip={tooltips.isProxyRegist}
+        tooltip={tooltips.entrustedAgent}
         initialValue='1'
-        rules={rules.proxyData.isProxyRegist}
+        rules={rules.proxyData.entrustedAgent}
         options={Enum.whetherEnum}
       />
-      <ProFormDependency name={['isProxyRegist']}>
-        {({ isProxyRegist }) =>
-          isProxyRegist === '1' ? (
+      <ProFormDependency name={['entrustedAgent']}>
+        {({ entrustedAgent }) =>
+          entrustedAgent === '1' ? (
             <>
               <ProFormText
-                name='proxyEntityName'
+                name='entrustedAgentName'
                 label='委托登记主体名称'
-                tooltip={tooltips.proxyEntityName}
-                rules={rules.proxyData.proxyEntityName}
+                tooltip={tooltips.entrustedAgentName}
+                rules={rules.proxyData.entrustedAgentName}
                 fieldProps={{
                   maxLength: 150,
-                  showCount: true,
-                  placeholder: '请输入委托登记主体名称'
+                  showCount: true
                 }}
               />
               <ProFormText
-                name='proxyEntityCode'
+                name='entrustedAgentCode'
                 label='委托登记主体代码'
-                tooltip={tooltips.proxyEntityCode}
-                rules={rules.proxyData.proxyEntityCode}
+                tooltip={tooltips.entrustedAgentCode}
+                rules={rules.proxyData.entrustedAgentCode}
                 fieldProps={{
                   maxLength: 64,
-                  showCount: true,
-                  placeholder: '请输入'
+                  showCount: true
                 }}
               />
               <ProFormDateRangePicker
-                name='proxyTimeRange'
+                name='entrustedAgentTime'
                 label='委托代理时间'
-                tooltip={tooltips.proxyTimeRange}
-                rules={rules.proxyData.proxyTimeRange}
+                tooltip={tooltips.entrustedAgentTime}
+                rules={rules.proxyData.entrustedAgentTime}
+                normalize={dateRangeFormat}
               />
               <ProFormUploadButton
                 title='上传'
                 label='委托代理协议书'
-                name='proxyAgreement'
+                name='entrustedAgentAgree'
                 max={1}
-                tooltip={tooltips.proxyAgreement}
-                rules={rules.proxyData.proxyAgreement}
+                tooltip={tooltips.entrustedAgentAgree}
+                rules={rules.proxyData.entrustedAgentAgree}
                 transform={uploadTransform}
                 extra={
                   <div style={{ paddingTop: 10 }}>
@@ -79,7 +84,7 @@ const ProxyData: React.FC<ProxyDataProps> = ({
                     setUploadCount,
                     extraParams: {
                       dataRegistCode: uploadOnlyId,
-                      field: 'proxyAgreement'
+                      field: 'entrustedAgentAgree'
                     }
                   })
                 }}

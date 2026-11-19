@@ -11,7 +11,13 @@ import {
   ProFormTreeSelect,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import { rules, Enum, uploadTransform, tooltips } from '../config'
+import {
+  rules,
+  Enum,
+  uploadTransform,
+  tooltips,
+  dateRangeFormat
+} from '../config'
 import { useEffect, useState } from 'react'
 import CommonApi from '@/api/common'
 import { Button, Flex, Form } from 'antd'
@@ -266,6 +272,7 @@ const BaseData: React.FC<BaseDataProps> = ({
                 name='dataCoverageTimeRange'
                 label='数据覆盖时间'
                 rules={rules.baseData.dataCoverageTimeRange}
+                normalize={dateRangeFormat}
               />
               <ProFormRadio.Group
                 tooltip={tooltips.authOperationStatus}
@@ -305,6 +312,7 @@ const BaseData: React.FC<BaseDataProps> = ({
                     name='authOperatTimeRange'
                     label='授权运营时间'
                     rules={rules.baseData.authOperatTimeRange}
+                    normalize={dateRangeFormat}
                   />
                 </>
               ) : null}
