@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Breadcrumb, Spin } from 'antd'
 import dayjs from 'dayjs'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import HomeApi, { type PolicyItem } from '@/api/front/home.api'
+import HomeApi, { type PolicyItem } from '@/api/portal/home.api'
 import styles from './index.module.scss'
 
 interface LocationState {
