@@ -8,14 +8,21 @@ import OpenData from './group/OpenData'
 import ShareData from './group/ShareData'
 import DirecData from './group/DirecData'
 import DataSource from './group/DataSource'
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import FileApi from '@/api/file'
 import { useRequest } from '@/hooks/useRequest'
 import { Button, Flex } from 'antd'
-import { submitTransform } from './config'
+import { submitTransform, templateFileExtract } from './config'
 const RegForm = () => {
   const formRef = useRef<ProFormInstance>(null)
   const { data: uploadOnlyId } = useRequest(FileApi.getFileUploadOnlyId)
+  const { data: templateFiles } = useRequest(() =>
+    FileApi.getTemplateFiles({ pageSize: 999 })
+  )
+  const templateFileRecord = useMemo(
+    () => templateFileExtract(templateFiles?.content || []),
+    [templateFiles]
+  )
   const [uploadCount, setUploadCount] = useState<number>(0)
   const groupTitle = (title: string) => {
     return (
@@ -35,6 +42,7 @@ const RegForm = () => {
   }
   // 保存草稿
   const onSaveDraft = async () => {
+    console.log('templateFiles', templateFiles)
     const afterValues = submitTransform(formRef.current?.getFieldsValue())
     console.log('onSaveDraft', afterValues)
   }
@@ -64,6 +72,12 @@ const RegForm = () => {
           <BaseData
             uploadOnlyId={uploadOnlyId}
             setUploadCount={setUploadCount}
+            templateFiles={{
+              productAndServiceDetails:
+                templateFileRecord.productAndServiceDetails,
+              infoSecurityAssessReport:
+                templateFileRecord.infoSecurityAssessReport
+            }}
           />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('委托代理信息')}>

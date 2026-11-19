@@ -11,7 +11,7 @@ import {
   ProFormTreeSelect,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import { rules, Enum, tooltips, dateRangeFormat } from '../config'
+import { rules, Enum, tooltips, dateRangeFormat, downloadFile } from '../config'
 import { useEffect, useState } from 'react'
 import CommonApi from '@/api/common'
 import { Button, Flex, Form } from 'antd'
@@ -21,17 +21,18 @@ import { authOperatItem } from '../types'
 interface BaseDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
+  templateFiles?: any
 }
 const BaseData: React.FC<BaseDataProps> = ({
   uploadOnlyId,
-  setUploadCount
+  setUploadCount,
+  templateFiles = []
 }) => {
   const formIns = Form.useFormInstance()
   const { industryTreeData, createTreeData, industryName } = useIndusTree()
   const [authOperatEditableKeys, setAuthOperatEditableKeys] = useState<any[]>(
     []
   )
-
   // 被授权登记数据列表
   const authOperatColumns: ProColumns<authOperatItem>[] = [
     {
@@ -377,7 +378,20 @@ const BaseData: React.FC<BaseDataProps> = ({
                 extra={
                   <div style={{ paddingTop: 10 }}>
                     支持上传jpg、png、pdf、jpeg格式，文件大小不能超过5M，支持上传1个文件
-                    <a style={{ marginLeft: 16 }}>样例数据.xlsx</a>
+                    {templateFiles?.productAndServiceDetails?.value && (
+                      <Button
+                        onClick={() =>
+                          downloadFile(
+                            templateFiles?.productAndServiceDetails?.value
+                          )
+                        }
+                        type='link'
+                        style={{ marginLeft: 16 }}
+                      >
+                        {templateFiles?.productAndServiceDetails?.fileName ||
+                          ''}
+                      </Button>
+                    )}
                   </div>
                 }
                 fieldProps={{
@@ -413,7 +427,17 @@ const BaseData: React.FC<BaseDataProps> = ({
         extra={
           <div style={{ paddingTop: 10 }}>
             支持上传jpg、png、pdf、jpeg格式，每个文件大小不能超过20M，最多支持5个
-            <a style={{ marginLeft: 16 }}>样例数据.xlsx</a>
+            {templateFiles?.infoSecurityAssessReport?.value && (
+              <Button
+                onClick={() =>
+                  downloadFile(templateFiles?.infoSecurityAssessReport?.value)
+                }
+                type='link'
+                style={{ marginLeft: 16 }}
+              >
+                {templateFiles?.infoSecurityAssessReport?.fileName || ''}
+              </Button>
+            )}
           </div>
         }
         fieldProps={{
