@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { Spin } from 'antd'
 import dayjs from 'dayjs'
 import { useNavigate } from 'react-router-dom'
-import HomeApi, { type PolicyItem } from '@/api/front/home.api'
-import SectionHeader from '../../components/SectionHeader'
-import MoreLink from '../../components/MoreLink'
+import HomeApi, { type PolicyItem } from '@/api/portal/home.api'
+import SectionHeader from '../../../components/SectionHeader'
+import MoreLink from '../../../components/MoreLink'
 import styles from './index.module.scss'
 
 const formatDate = (value: string) =>
