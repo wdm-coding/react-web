@@ -11,6 +11,7 @@ const createGlobalSlice: StateCreator<
 > = (set, get) => ({
   siteName: '甘肃省公共数据资源登记平台',
   env: getEnvConfig().mode,
+  loginType: getEnvConfig().loginType,
   storage: {},
   authModal: {
     isOpen: false,

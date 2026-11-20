@@ -17,6 +17,10 @@ http.interceptors.request.use(
     if (config.contentType) {
       config.headers['Content-Type'] = config.contentType
     }
+    if (config.extraParams) {
+      const { headers } = config.extraParams
+      config.headers = { ...config.headers, ...headers }
+    }
     return config
   }
 )

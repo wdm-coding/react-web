@@ -2,6 +2,7 @@
 export interface GlobalSlice {
   siteName: string // 站点名称
   env: 'test' | 'prod' | 'dev' // 环境 测试/生产/开发
+  loginType: 'local' | 'third' // 登录类型 本地/第三方登录
   authModal: {
     isOpen: boolean // 是否打开登录弹窗
     open: () => void // 打开登录弹窗
@@ -25,7 +26,7 @@ export interface UserSlice {
   captchaId: string // 图片验证码id
   fetchSecret: () => Promise<any> // 获取加密公钥
   randomId: string // 加密随机数id
-  useLogout: () => Promise<boolean> // 退出登录
+  useLogout: () => Promise<string> // 退出登录
   checkLogin: () => Promise<void> // 检查是否已登录
   clearCache: () => void // 清除登录缓存
 }
