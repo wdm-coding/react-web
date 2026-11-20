@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import SearchBar from '@/pages/Portal/components/SearchBar'
-import RegPublicApi, { GANSU_AREA_CODE, type RegPublicItem } from '@/api/portal/regPublic'
+import RegPublicApi, {
+  GANSU_AREA_CODE,
+  type RegPublicItem
+} from '@/api/portal/regPublic'
 import useAuth from '@/hooks/useAuth'
 import useModal from '@/hooks/useModal'
 import bannerBg from '@/assets/images/portal/rg_bg_01.png'
-import FilterConditions, { DEFAULT_FILTERS, type RegPublicFilters } from './modules/FilterConditions'
+import FilterConditions, {
+  DEFAULT_FILTERS,
+  type RegPublicFilters
+} from './modules/FilterConditions'
 import PublicityTable from './modules/PublicityTable'
 import ObjectionModal from './modules/ObjectionModal'
 import styles from './index.module.scss'
@@ -25,7 +31,9 @@ const RegPublic = () => {
   const [pageSize, setPageSize] = useState(10)
   const [loading, setLoading] = useState(false)
   const [objectionOpen, setObjectionOpen] = useState(false)
-  const [objectionRecord, setObjectionRecord] = useState<RegPublicItem | null>(null)
+  const [objectionRecord, setObjectionRecord] = useState<RegPublicItem | null>(
+    null
+  )
 
   // 公示列表
   useEffect(() => {
@@ -38,7 +46,9 @@ const RegPublic = () => {
           pageSize,
           dataRegistName: queryKeyword,
           dataRegistType: filters.dataRegistType,
-          coverageArea: filters.coverageArea ? JSON.stringify([GANSU_AREA_CODE, filters.coverageArea]) : null,
+          coverageArea: filters.coverageArea
+            ? JSON.stringify([GANSU_AREA_CODE, filters.coverageArea])
+            : null,
           industry: filters.industry,
           sortDirection: 'ASC',
           sortField: 'CREATE_TIME'
@@ -87,7 +97,10 @@ const RegPublic = () => {
 
   return (
     <div className={styles.container}>
-      <div className={styles.bg} style={{ backgroundImage: `url(${bannerBg})` }} />
+      <div
+        className={styles.bg}
+        style={{ backgroundImage: `url(${bannerBg})` }}
+      />
       <div className={styles.box}>
         <div className={styles.head}>
           <div className={styles.title}>
@@ -103,7 +116,13 @@ const RegPublic = () => {
               个公示信息
             </span>
           </div>
-          <SearchBar value={keyword} placeholder='请输入登记数据名称或登记主体名称' buttonText='搜索资源' onChange={setKeyword} onSearch={handleSearch} />
+          <SearchBar
+            value={keyword}
+            placeholder='请输入登记数据名称或登记主体名称'
+            buttonText='搜索资源'
+            onChange={setKeyword}
+            onSearch={handleSearch}
+          />
         </div>
         <FilterConditions
           value={filters}
@@ -126,7 +145,12 @@ const RegPublic = () => {
           onDetail={handleDetail}
           onObjection={handleObjection}
         />
-        <ObjectionModal open={objectionOpen} record={objectionRecord} onCancel={() => setObjectionOpen(false)} onSubmit={handleObjectionSubmit} />
+        <ObjectionModal
+          open={objectionOpen}
+          record={objectionRecord}
+          onCancel={() => setObjectionOpen(false)}
+          onSubmit={handleObjectionSubmit}
+        />
       </div>
     </div>
   )
