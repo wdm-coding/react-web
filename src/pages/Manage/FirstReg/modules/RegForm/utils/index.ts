@@ -76,11 +76,11 @@ export const getFullFieldParams = (originData: any) => {
     entrustedAgent: originData?.entrustedAgent,
     entrustedAgentName: originData?.entrustedAgentName,
     entrustedAgentCode: originData?.entrustedAgentCode,
-    entrustedAgentTimeRange: getDateRange(
+    entrustedAgentTime: getDateRange(
       originData?.entrustedAgentStartTime,
       originData?.entrustedAgentEndTime
     ),
-    entrustedAgentAgree: originData?.entrustedAgentAgree
+    entrustedAgentAgree: []
   }
   return {
     ...baseData,

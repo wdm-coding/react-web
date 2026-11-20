@@ -18,8 +18,7 @@ import { useLocation } from 'react-router-dom'
 import { getFullFieldParams } from './utils/index'
 const RegForm = () => {
   const location = useLocation()
-  const { dataRegistId, regApproType } = location?.state || {}
-  console.log(dataRegistId, regApproType)
+  const { dataRegistId } = location?.state || {}
   const formRef = useRef<ProFormInstance>(null)
   const { data: uploadOnlyId } = useRequest(FileApi.getFileUploadOnlyId)
   const { data: templateFiles } = useRequest(() =>
@@ -57,8 +56,11 @@ const RegForm = () => {
     const { code, data } = await regApplyApi.getRegApplyDetail({
       dataRegistId
     })
+    console.log('data', code)
     if (code === 20000) {
-      formRef.current?.setFieldsValue(getFullFieldParams(data))
+      setTimeout(() => {
+        formRef.current?.setFieldsValue(getFullFieldParams(data))
+      }, 1000)
     }
   }
   useEffect(() => {
