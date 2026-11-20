@@ -1,5 +1,4 @@
 import { Post, Get, type RequestFn } from '@/services/http.decorator'
-import http from '@/services/index'
 class AuthApi {
   // 获取注册跳转地址
   @Get('/auth/register')

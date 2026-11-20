@@ -8,12 +8,18 @@ import OpenData from './group/OpenData'
 import ShareData from './group/ShareData'
 import DirecData from './group/DirecData'
 import DataSource from './group/DataSource'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import FileApi from '@/api/file'
+import regApplyApi from '@/api/regApply'
 import { useRequest } from '@/hooks/useRequest'
 import { Button, Flex } from 'antd'
 import { submitTransform, templateFileExtract } from './config'
+import { useLocation } from 'react-router-dom'
+import { getFullFieldParams } from './utils/index'
 const RegForm = () => {
+  const location = useLocation()
+  const { dataRegistId, regApproType } = location?.state || {}
+  console.log(dataRegistId, regApproType)
   const formRef = useRef<ProFormInstance>(null)
   const { data: uploadOnlyId } = useRequest(FileApi.getFileUploadOnlyId)
   const { data: templateFiles } = useRequest(() =>
@@ -46,6 +52,18 @@ const RegForm = () => {
     const afterValues = submitTransform(formRef.current?.getFieldsValue())
     console.log('onSaveDraft', afterValues)
   }
+  // 表单回填
+  const fillForm = async () => {
+    const { code, data } = await regApplyApi.getRegApplyDetail({
+      dataRegistId
+    })
+    if (code === 20000) {
+      formRef.current?.setFieldsValue(getFullFieldParams(data))
+    }
+  }
+  useEffect(() => {
+    fillForm()
+  }, [dataRegistId])
   return (
     <div className={styles.regFormContainer}>
       <ProForm

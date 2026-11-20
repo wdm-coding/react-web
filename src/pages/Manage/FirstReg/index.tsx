@@ -1,11 +1,7 @@
-import { useLocation } from 'react-router-dom'
 import styles from './index.module.scss'
 import RegForm from './modules/RegForm'
 import PageContainer from '@/layouts/ManageLayout/PageContainer'
 const FirstReg = () => {
-  const location = useLocation()
-  const { dataRegistId, dataType } = location?.state || {}
-  console.log(dataRegistId, dataType)
   return (
     <PageContainer
       title='登记申请'

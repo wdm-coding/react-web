@@ -19,13 +19,18 @@ import useTableScroll from '@/hooks/useTableScroll'
 const RegApplyList = () => {
   const { scroll, updateScrollY } = useTableScroll()
   const navigate = useNavigate()
-  const [activeKey, setActiveKey] = useState('1')
+  const [activeKey, setActiveKey] = useState('0')
   const onChangeTab = (key: string) => {
     setActiveKey(key)
   }
   // TODO: 待编辑接口/页面就绪后接入
   const handleEdit = (row: RegApplyItem) => {
-    navigate(`/manage/firstReg`, { state: row })
+    navigate(`/manage/firstReg`, {
+      state: {
+        dataRegistId: row.dataRegistId,
+        regApproType: row.regApproType
+      }
+    })
   }
   // TODO: 待删除接口就绪后接入
   const handleDelete = (row: RegApplyItem) => {
