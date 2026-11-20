@@ -149,9 +149,7 @@ const RegApplyList = () => {
             bordered
             options={false}
             search={{
-              labelWidth: 'auto',
-              collapseRender: false,
-              defaultCollapsed: false
+              labelWidth: 'auto'
             }}
             pagination={{ defaultPageSize: 10 }}
             toolBarRender={() => [
