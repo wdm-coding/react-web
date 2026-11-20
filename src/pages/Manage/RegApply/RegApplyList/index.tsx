@@ -11,8 +11,13 @@ import RegApplyApi, { type RegApplyItem } from '@/api/regApply'
 import Icon from '@/components/Icon'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import icon1 from '@/assets/images/manage/icon1.png'
+import icon2 from '@/assets/images/manage/icon2.png'
+import EllipsisText from '@/components/EllipsisText'
+import useTableScroll from '@/hooks/useTableScroll'
 
 const RegApplyList = () => {
+  const { scroll, updateScrollY } = useTableScroll()
   const navigate = useNavigate()
   const [activeKey, setActiveKey] = useState('1')
   const onChangeTab = (key: string) => {
@@ -20,7 +25,7 @@ const RegApplyList = () => {
   }
   // TODO: 待编辑接口/页面就绪后接入
   const handleEdit = (row: RegApplyItem) => {
-    void row
+    navigate(`/manage/firstReg`, { state: row })
   }
   // TODO: 待删除接口就绪后接入
   const handleDelete = (row: RegApplyItem) => {
@@ -38,23 +43,25 @@ const RegApplyList = () => {
       regApproType,
       serialNumber,
       dataRegistName,
-      dataRegistType
+      dataRegistType,
+      updatedTime = 'descend'
     } = params
     const { code, data } = await RegApplyApi.getRegApplyList({
-      current,
       pageNum: current,
       pageSize,
-      regApproType,
       sortField: 'updatedTime',
-      sortDirection: 'DESC',
+      sortDirection: updatedTime === 'descend' ? 'DESC' : 'ASC',
+      ...(regApproType !== '0' ? { regApproType } : {}),
       ...(serialNumber ? { serialNumber } : {}),
       ...(dataRegistName ? { dataRegistName } : {}),
       ...(dataRegistType ? { dataRegistType } : {})
     })
+    const list = data?.content || []
+    updateScrollY(list.length)
     return {
       success: code === 20000,
-      data: data?.content || [],
-      total: data?.total || 0
+      data: list,
+      total: Number(data?.totalElements) || 0
     }
   }
   const regApplyColumns: ProColumns<RegApplyItem>[] = [
@@ -67,26 +74,34 @@ const RegApplyList = () => {
     {
       title: '申请流水号',
       dataIndex: 'serialNumber',
-      width: 180,
+      width: 150,
       fieldProps: { placeholder: '请输入' }
     },
     {
       title: '登记数据名称',
       dataIndex: 'dataRegistName',
-      width: 320,
-      fieldProps: { placeholder: '请输入' }
+      width: 380,
+      render: (_, row) => (
+        <div style={{ width: '100%' }}>
+          <EllipsisText text={row.dataRegistName} />
+        </div>
+      )
     },
     {
       title: '登记数据类型',
       dataIndex: 'dataRegistType',
-      width: 200,
+      width: 160,
       valueType: 'select',
       fieldProps: {
         options: dataRegistTypeEnum
       },
       render: (_, row) => (
         <span className={styles.typeCell}>
-          <Icon name='FileTextFilled' size={16} color='#1471ff' />
+          <Icon
+            name={row.dataRegistType === '1' ? icon1 : icon2}
+            size={16}
+            color='#1471ff'
+          />
           {getEnumLabel('dataRegistTypeEnum', row.dataRegistType)}
         </span>
       )
@@ -94,7 +109,7 @@ const RegApplyList = () => {
     {
       title: '审核状态',
       dataIndex: 'status',
-      width: 120,
+      width: 80,
       search: false,
       render: (_, row) => (
         <span className={styles.statusCell}>
@@ -104,9 +119,17 @@ const RegApplyList = () => {
       )
     },
     {
+      title: '更新时间',
+      dataIndex: 'updatedTime',
+      width: 100,
+      search: false,
+      sorter: true
+    },
+    {
       title: '操作',
       valueType: 'option',
       width: 120,
+      fixed: 'right',
       render: (_, row) => [
         <Button
           key='edit'
@@ -141,17 +164,22 @@ const RegApplyList = () => {
             name='regApplyList'
             rowKey='dataRegistId'
             columns={regApplyColumns}
-            request={fetchRegApplyList}
+            request={(params, filters) =>
+              fetchRegApplyList({ ...params, ...filters })
+            }
             params={{ regApproType: activeKey }}
-            rowSelection={{ columnWidth: 50 }}
-            scroll={{ x: 1200, y: 'max(240px, calc(100vh - 505px))' }}
+            rowSelection={activeKey === '1' ? { columnWidth: 50 } : false}
+            scroll={scroll}
             size='small'
             bordered
             options={false}
             search={{
               labelWidth: 'auto'
             }}
-            pagination={{ defaultPageSize: 10 }}
+            pagination={{
+              defaultPageSize: 10,
+              totalBoundaryShowSizeChanger: 10
+            }}
             toolBarRender={() => [
               <Button
                 key='create'

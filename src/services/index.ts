@@ -21,6 +21,9 @@ http.interceptors.request.use(
       const { headers } = config.extraParams
       config.headers = { ...config.headers, ...headers }
     }
+    const { userInfo } = useBoundStore.getState()
+    config.headers['institutioncode'] =
+      userInfo?.currentIns?.institutionCode || ''
     return config
   }
 )

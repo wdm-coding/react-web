@@ -2,11 +2,10 @@ import { Post, type RequestFn } from '@/services/http.decorator'
 
 /** 登记申请列表查询参数 */
 export interface RegApplyListQuery {
-  current: number
   pageNum: number
   pageSize: number
   /** 登记申请类型（页签） */
-  regApproType: string
+  regApproType?: string
   sortField: string
   sortDirection: string
   /** 申请流水号 */
@@ -39,7 +38,7 @@ export interface RegApplyItem {
 /** 登记申请列表分页结果 */
 export interface RegApplyListResult {
   content: RegApplyItem[]
-  total: number
+  totalElements: number
 }
 
 export interface RegApplyResponse<T> {
