@@ -24,7 +24,8 @@ interface Props {
   onSubmit: (values: ObjectionFormValues) => Promise<boolean>
 }
 
-const formatDate = (value?: string) => (value ? dayjs(value).format('YYYY-MM-DD') : '-')
+const formatDate = (value?: string) =>
+  value ? dayjs(value).format('YYYY-MM-DD') : '-'
 
 /** 异议申诉弹窗 */
 const ObjectionModal = ({ open, record, onCancel, onSubmit }: Props) => {
@@ -80,7 +81,9 @@ const ObjectionModal = ({ open, record, onCancel, onSubmit }: Props) => {
         </div>
         <div className={styles.infoItem}>
           <span className={styles.label}>登记数据类型：</span>
-          <span className={styles.value}>{DATA_REGIST_TYPE_MAP[record?.dataRegistType ?? ''] ?? '-'}</span>
+          <span className={styles.value}>
+            {DATA_REGIST_TYPE_MAP[record?.dataRegistType ?? ''] ?? '-'}
+          </span>
         </div>
         <div className={styles.infoItem}>
           <span className={styles.label}>数据登记编码：</span>
@@ -95,8 +98,17 @@ const ObjectionModal = ({ open, record, onCancel, onSubmit }: Props) => {
       </div>
 
       <Form form={form} className={styles.form} layout='vertical'>
-        <Form.Item label='异议申诉理由' name='reason' rules={[{ required: true, message: '请输入异议申诉理由' }]}>
-          <Input.TextArea placeholder='请输入' maxLength={1024} showCount autoSize={{ minRows: 5, maxRows: 8 }} />
+        <Form.Item
+          label='异议申诉理由'
+          name='reason'
+          rules={[{ required: true, message: '请输入异议申诉理由' }]}
+        >
+          <Input.TextArea
+            placeholder='请输入'
+            maxLength={1024}
+            showCount
+            autoSize={{ minRows: 5, maxRows: 8 }}
+          />
         </Form.Item>
         <Form.Item
           label='异议申诉材料'
@@ -107,11 +119,18 @@ const ObjectionModal = ({ open, record, onCancel, onSubmit }: Props) => {
           extra={`仅支持上传不超过${MAX_FILE_COUNT}个10MB以内的文件`}
           rules={[
             {
-              validator: (_, value: UploadFile[] = []) => (value.length > 0 ? Promise.resolve() : Promise.reject(new Error('请上传异议申诉材料')))
+              validator: (_, value: UploadFile[] = []) =>
+                value.length > 0
+                  ? Promise.resolve()
+                  : Promise.reject(new Error('请上传异议申诉材料'))
             }
           ]}
         >
-          <Upload multiple maxCount={MAX_FILE_COUNT} beforeUpload={beforeUpload}>
+          <Upload
+            multiple
+            maxCount={MAX_FILE_COUNT}
+            beforeUpload={beforeUpload}
+          >
             <Button icon={<UploadOutlined />}>单击上传</Button>
           </Upload>
         </Form.Item>

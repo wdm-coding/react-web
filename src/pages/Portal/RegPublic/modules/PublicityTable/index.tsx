@@ -15,9 +15,22 @@ interface Props {
   onObjection: (item: RegPublicItem) => void
 }
 
-const PublicityTable = ({ list, loading = false, isLoggedIn = false, pageNum, pageSize, total, onPageChange, onDetail, onObjection }: Props) => {
+const PublicityTable = ({
+  list,
+  loading = false,
+  isLoggedIn = false,
+  pageNum,
+  pageSize,
+  total,
+  onPageChange,
+  onDetail,
+  onObjection
+}: Props) => {
   /** 公示中或已登录时按 canObjectionApply 判断，未登录且非公示中时保持可点击（点击后提示登录） */
-  const isObjectionDisabled = (record: RegPublicItem) => (record.publicityStatus !== '1' || isLoggedIn ? !record.canObjectionApply : false)
+  const isObjectionDisabled = (record: RegPublicItem) =>
+    record.publicityStatus !== '1' || isLoggedIn
+      ? !record.canObjectionApply
+      : false
 
   const columns: TableColumnsType<RegPublicItem> = [
     {
@@ -54,10 +67,20 @@ const PublicityTable = ({ list, loading = false, isLoggedIn = false, pageNum, pa
       render: (_, record) => {
         return (
           <div className={styles.action}>
-            <Button type='link' style={{ paddingLeft: 0 }} onClick={() => onDetail(record)}>
+            <Button
+              type='link'
+              style={{ paddingLeft: 0 }}
+              onClick={() => onDetail(record)}
+            >
               详情
             </Button>
-            <Button type='link' danger style={{ paddingLeft: 10 }} disabled={isObjectionDisabled(record)} onClick={() => onObjection(record)}>
+            <Button
+              type='link'
+              danger
+              style={{ paddingLeft: 10 }}
+              disabled={isObjectionDisabled(record)}
+              onClick={() => onObjection(record)}
+            >
               异议申诉
             </Button>
           </div>
@@ -71,7 +94,14 @@ const PublicityTable = ({ list, loading = false, isLoggedIn = false, pageNum, pa
       <div className={styles.title}>
         共有<span className={styles.number}>{total}</span>条公示信息
       </div>
-      <Table<RegPublicItem> className={styles.table} rowKey='publicityInfoId' columns={columns} dataSource={list} loading={loading} pagination={false} />
+      <Table<RegPublicItem>
+        className={styles.table}
+        rowKey='publicityInfoId'
+        columns={columns}
+        dataSource={list}
+        loading={loading}
+        pagination={false}
+      />
       <Pagination
         className={styles.pagination}
         current={pageNum}
