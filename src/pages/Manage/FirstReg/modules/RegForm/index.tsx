@@ -13,7 +13,7 @@ import FileApi from '@/api/file'
 import regApplyApi from '@/api/regApply'
 import { useRequest } from '@/hooks/useRequest'
 import { Button, Flex } from 'antd'
-import { templateFileExtract } from './config'
+import { templateFileExtract, initialValues } from './config'
 import { submitTransform, getFullFieldParams } from './utils/index'
 import { useLocation, useNavigate } from 'react-router-dom'
 import useModal from '@/hooks/useModal'
@@ -25,13 +25,8 @@ const RegForm = () => {
   const [detail, setDetail] = useState<any>(null)
   const formRef = useRef<ProFormInstance>(null)
   const { data: uploadOnlyId } = useRequest(FileApi.getFileUploadOnlyId)
-  const { data: templateFiles } = useRequest(() =>
-    FileApi.getTemplateFiles({ pageSize: 999 })
-  )
-  const templateFileRecord = useMemo(
-    () => templateFileExtract(templateFiles?.content || []),
-    [templateFiles]
-  )
+  const { data: templateFiles } = useRequest(() => FileApi.getTemplateFiles({ pageSize: 999 }))
+  const templateFileRecord = useMemo(() => templateFileExtract(templateFiles?.content || []), [templateFiles])
   const [uploadCount, setUploadCount] = useState<number>(0)
   const groupTitle = (title: string) => {
     return (
@@ -63,8 +58,7 @@ const RegForm = () => {
       baseParams.dataRegistId = dataRegistId
     }
     const afterValues = await submitTransform(baseParams, true)
-    const { code, data } =
-      await regApplyApi.submitOrSaveRegApplyDraft(afterValues)
+    const { code, data } = await regApplyApi.submitOrSaveRegApplyDraft(afterValues)
     if (code === 20000 && data) {
       navigate('/manage/regApply/regApplyList')
       window.$message.success('保存草稿成功')
@@ -99,6 +93,7 @@ const RegForm = () => {
         onFinishFailed={() => {
           console.log('onFinishFailed', formRef.current?.getFieldsValue())
         }}
+        initialValues={initialValues}
         submitter={false}
       >
         <ProForm.Group title={groupTitle('数据基本信息')}>
@@ -106,10 +101,8 @@ const RegForm = () => {
             uploadOnlyId={uploadOnlyId}
             setUploadCount={setUploadCount}
             templateFiles={{
-              productAndServiceDetails:
-                templateFileRecord?.productAndServiceDetails,
-              infoSecurityAssessReport:
-                templateFileRecord?.infoSecurityAssessReport
+              productAndServiceDetails: templateFileRecord?.productAndServiceDetails,
+              infoSecurityAssessReport: templateFileRecord?.infoSecurityAssessReport
             }}
           />
         </ProForm.Group>
@@ -138,10 +131,7 @@ const RegForm = () => {
           <OpenData />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('共有数据信息')}>
-          <ShareData
-            uploadOnlyId={uploadOnlyId}
-            setUploadCount={setUploadCount}
-          />
+          <ShareData uploadOnlyId={uploadOnlyId} setUploadCount={setUploadCount} />
         </ProForm.Group>
         <ProForm.Group title={groupTitle('数据目录信息')}>
           <DirecData

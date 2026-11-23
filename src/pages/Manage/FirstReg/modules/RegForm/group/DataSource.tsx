@@ -7,11 +7,7 @@ interface DataSourceProps {
   setUploadCount?: any
   templateFiles?: any
 }
-const DataSource: React.FC<DataSourceProps> = ({
-  uploadOnlyId,
-  setUploadCount,
-  templateFiles = null
-}) => {
+const DataSource: React.FC<DataSourceProps> = ({ uploadOnlyId, setUploadCount, templateFiles = null }) => {
   return (
     <>
       <ProFormUploadButton
@@ -27,9 +23,7 @@ const DataSource: React.FC<DataSourceProps> = ({
             {templateFiles?.dataSourceCommitment?.value && (
               <Button
                 type='link'
-                onClick={() =>
-                  downloadFile(templateFiles?.dataSourceCommitment?.value)
-                }
+                onClick={() => downloadFile(templateFiles?.dataSourceCommitment?.value)}
                 style={{ marginLeft: 16 }}
               >
                 {templateFiles?.dataSourceCommitment?.fileName}

@@ -23,16 +23,10 @@ interface BaseDataProps {
   setUploadCount?: any
   templateFiles?: any
 }
-const BaseData: React.FC<BaseDataProps> = ({
-  uploadOnlyId,
-  setUploadCount,
-  templateFiles = null
-}) => {
+const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templateFiles = null }) => {
   const formIns = Form.useFormInstance()
   const { industryTreeData, createTreeData, industryName } = useIndusTree()
-  const [authOperatEditableKeys, setAuthOperatEditableKeys] = useState<any[]>(
-    []
-  )
+  const [authOperatEditableKeys, setAuthOperatEditableKeys] = useState<any[]>([])
   // 被授权登记数据列表
   const authOperatColumns: ProColumns<authOperatItem>[] = [
     {
@@ -78,9 +72,7 @@ const BaseData: React.FC<BaseDataProps> = ({
               onClick={() => {
                 const currentData = formIns?.getFieldValue('authOperatList')
                 if (currentData?.length) {
-                  const newData = currentData.filter(
-                    (item) => item.id !== row.id
-                  )
+                  const newData = currentData.filter((item) => item.id !== row.id)
                   formIns?.setFieldValue('authOperatList', newData)
                 }
               }}
@@ -156,8 +148,7 @@ const BaseData: React.FC<BaseDataProps> = ({
             children: 'children'
           },
           changeOnSelect: true,
-          onChange: (value, selectedOptions) =>
-            coverageAreaChange(value, selectedOptions)
+          onChange: (value, selectedOptions) => coverageAreaChange(value, selectedOptions)
         }}
         request={async () => {
           const { code, data } = await CommonApi.getAreaTree()
@@ -210,8 +201,7 @@ const BaseData: React.FC<BaseDataProps> = ({
       >
         <ProFormDependency name={['industryName', 'coverageAreaName']}>
           {({ industryName, coverageAreaName }) => {
-            const usedLength =
-              (industryName?.length || 0) + (coverageAreaName?.length || 0)
+            const usedLength = (industryName?.length || 0) + (coverageAreaName?.length || 0)
             const maxLength = 148 - usedLength
             return (
               <Flex gap={12} style={{ width: '100%' }}>
@@ -247,19 +237,9 @@ const BaseData: React.FC<BaseDataProps> = ({
         options={Enum.dataRegistTypeEnum}
       />
       <ProFormDependency
-        name={[
-          'dataRegistType',
-          'authOperationStatus',
-          'authResourceDevelop',
-          'dataProductAndServicesType'
-        ]}
+        name={['dataRegistType', 'authOperationStatus', 'authResourceDevelop', 'dataProductAndServicesType']}
       >
-        {({
-          dataRegistType,
-          authOperationStatus,
-          authResourceDevelop,
-          dataProductAndServicesType
-        }) =>
+        {({ dataRegistType, authOperationStatus, authResourceDevelop, dataProductAndServicesType }) =>
           dataRegistType === '1' ? (
             <>
               <ProFormDateRangePicker
@@ -340,11 +320,7 @@ const BaseData: React.FC<BaseDataProps> = ({
                 rules={rules.baseData.authResourceDevelop}
               />
               {authResourceDevelop === '1' ? (
-                <ProForm.Item
-                  name='authOperatList'
-                  label='被授权资源信息'
-                  rules={rules.baseData.authOperatList}
-                >
+                <ProForm.Item name='authOperatList' label='被授权资源信息' rules={rules.baseData.authOperatList}>
                   <EditableProTable<authOperatItem>
                     name='authOperatList'
                     rowKey='id'
@@ -380,16 +356,11 @@ const BaseData: React.FC<BaseDataProps> = ({
                     支持上传jpg、png、pdf、jpeg格式，文件大小不能超过5M，支持上传1个文件
                     {templateFiles?.productAndServiceDetails?.value && (
                       <Button
-                        onClick={() =>
-                          downloadFile(
-                            templateFiles?.productAndServiceDetails?.value
-                          )
-                        }
+                        onClick={() => downloadFile(templateFiles?.productAndServiceDetails?.value)}
                         type='link'
                         style={{ marginLeft: 16 }}
                       >
-                        {templateFiles?.productAndServiceDetails?.fileName ||
-                          ''}
+                        {templateFiles?.productAndServiceDetails?.fileName || ''}
                       </Button>
                     )}
                   </div>
@@ -429,9 +400,7 @@ const BaseData: React.FC<BaseDataProps> = ({
             支持上传jpg、png、pdf、jpeg格式，每个文件大小不能超过20M，最多支持5个
             {templateFiles?.infoSecurityAssessReport?.value && (
               <Button
-                onClick={() =>
-                  downloadFile(templateFiles?.infoSecurityAssessReport?.value)
-                }
+                onClick={() => downloadFile(templateFiles?.infoSecurityAssessReport?.value)}
                 type='link'
                 style={{ marginLeft: 16 }}
               >

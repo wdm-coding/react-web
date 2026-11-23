@@ -1,8 +1,4 @@
-import {
-  ProFormDependency,
-  ProFormRadio,
-  ProFormUploadButton
-} from '@ant-design/pro-components'
+import { ProFormDependency, ProFormRadio, ProFormUploadButton } from '@ant-design/pro-components'
 import { rules, Enum, downloadFile } from '../config'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import { Button } from 'antd'
@@ -11,11 +7,7 @@ interface DirecDataProps {
   setUploadCount?: any
   templateFiles?: any
 }
-const DirecData: React.FC<DirecDataProps> = ({
-  uploadOnlyId,
-  setUploadCount,
-  templateFiles = null
-}) => {
+const DirecData: React.FC<DirecDataProps> = ({ uploadOnlyId, setUploadCount, templateFiles = null }) => {
   return (
     <>
       <ProFormRadio.Group
@@ -23,7 +15,6 @@ const DirecData: React.FC<DirecDataProps> = ({
         label='是否基于已有成果填报数据目录'
         rules={rules.direcData.basedDataDirectory}
         options={Enum.basedDataDirectoryEnum}
-        initialValue='1'
       />
       <ProFormDependency name={['basedDataDirectory']}>
         {({ basedDataDirectory }) => (
@@ -37,36 +28,28 @@ const DirecData: React.FC<DirecDataProps> = ({
               extra={
                 <div style={{ paddingTop: 10 }}>
                   支持上传xlsx格式的文件，文件大小不能超过20M，最多支持1个
-                  {basedDataDirectory === '1' &&
-                    templateFiles?.demandFile2017 && (
-                      <Button
-                        type='link'
-                        onClick={() =>
-                          downloadFile(templateFiles?.demandFile2017?.value)
-                        }
-                        style={{ marginLeft: 16 }}
-                      >
-                        {templateFiles?.demandFile2017?.fileName || ''}
-                      </Button>
-                    )}
-                  {basedDataDirectory === '2' &&
-                    templateFiles?.demandFile2022 && (
-                      <Button
-                        type='link'
-                        onClick={() =>
-                          downloadFile(templateFiles?.demandFile2022?.value)
-                        }
-                        style={{ marginLeft: 16 }}
-                      >
-                        {templateFiles?.demandFile2022?.fileName || ''}
-                      </Button>
-                    )}
+                  {basedDataDirectory === '1' && templateFiles?.demandFile2017 && (
+                    <Button
+                      type='link'
+                      onClick={() => downloadFile(templateFiles?.demandFile2017?.value)}
+                      style={{ marginLeft: 16 }}
+                    >
+                      {templateFiles?.demandFile2017?.fileName || ''}
+                    </Button>
+                  )}
+                  {basedDataDirectory === '2' && templateFiles?.demandFile2022 && (
+                    <Button
+                      type='link'
+                      onClick={() => downloadFile(templateFiles?.demandFile2022?.value)}
+                      style={{ marginLeft: 16 }}
+                    >
+                      {templateFiles?.demandFile2022?.fileName || ''}
+                    </Button>
+                  )}
                   {basedDataDirectory === '3' && templateFiles?.demandFile && (
                     <Button
                       type='link'
-                      onClick={() =>
-                        downloadFile(templateFiles?.demandFile?.value)
-                      }
+                      onClick={() => downloadFile(templateFiles?.demandFile?.value)}
                       style={{ marginLeft: 16 }}
                     >
                       {templateFiles?.demandFile?.fileName || ''}
@@ -98,9 +81,7 @@ const DirecData: React.FC<DirecDataProps> = ({
                   {templateFiles?.sampleData && (
                     <Button
                       type='link'
-                      onClick={() =>
-                        downloadFile(templateFiles?.sampleData?.value)
-                      }
+                      onClick={() => downloadFile(templateFiles?.sampleData?.value)}
                       style={{ marginLeft: 16 }}
                     >
                       {templateFiles?.sampleData?.fileName || ''}
