@@ -15,9 +15,11 @@ const createGlobalSlice: StateCreator<
   storage: {},
   authModal: {
     isOpen: false,
-    open: () => {
+    content: null,
+    open: (content) => {
       set((state) => {
         state.authModal.isOpen = true
+        state.authModal.content = content ?? null
       })
     },
     close: () => {

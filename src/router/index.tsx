@@ -23,7 +23,9 @@ export const whitePaths = [
   '/portal/regPolicyDetail',
   '/portal/regInstitution',
   '/portal/demandNumbers',
+  '/portal/demandNumbersDetail',
   '/portal/inforDisclosure',
+  '/portal/inforDisclosureDetail',
   '/portal/regGuide'
 ]
 export const list: RouterItem[] = [
@@ -110,11 +112,25 @@ export const list: RouterItem[] = [
         title: '用数需求'
       },
       {
+        path: 'demandNumbersDetail',
+        name: 'DemandNumbersDetail',
+        componentPath: '/Portal/DemandNumbers/Detail/index.tsx',
+        icon: 'demand-numbers-detail',
+        title: '需求详情'
+      },
+      {
         path: 'inforDisclosure',
         name: 'InforDisclosure',
         componentPath: '/Portal/InforDisclosure/index.tsx',
         icon: 'infor-disclosure',
         title: '信息披露'
+      },
+      {
+        path: 'inforDisclosureDetail',
+        name: 'InforDisclosureDetail',
+        componentPath: '/Portal/InforDisclosure/Detail/index.tsx',
+        icon: 'infor-disclosure-detail',
+        title: '信息披露详情'
       }
     ]
   },
@@ -168,6 +184,13 @@ export const list: RouterItem[] = [
             title: '登记申请详情'
           }
         ]
+      },
+      {
+        path: 'demandNumbersManager',
+        name: 'DemandNumbersManager',
+        componentPath: '/Manage/DemandNumbersManager/index.tsx',
+        icon: 'demand-numbers',
+        title: '用数需求'
       }
     ]
   },
