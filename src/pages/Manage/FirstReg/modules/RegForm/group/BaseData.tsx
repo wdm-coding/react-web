@@ -45,12 +45,14 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
     },
     {
       title: '被授权运营时间',
-      tooltip: tooltips.authOperatTimeRange2,
-      dataIndex: 'authOperatTimeRange2',
+      tooltip: tooltips.authOperatTimeRange,
+      dataIndex: 'authOperatTimeRange',
       valueType: 'dateRange',
       formItemProps: {
-        rules: rules.baseData.authOperatTimeRange2
-      }
+        rules: rules.baseData.authOperatTimeRange,
+        normalize: dateRangeFormat
+      },
+      render: (_, row: authOperatItem) => (row.authOperatTimeRange?.length ? row.authOperatTimeRange.join('至') : '')
     },
     {
       title: '操作',
@@ -322,7 +324,6 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
               {authResourceDevelop === '1' ? (
                 <ProForm.Item name='authOperatList' label='被授权资源信息' rules={rules.baseData.authOperatList}>
                   <EditableProTable<authOperatItem>
-                    name='authOperatList'
                     rowKey='id'
                     columns={authOperatColumns}
                     scroll={{ x: 480 }}
@@ -330,7 +331,6 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
                     className='editableProTable'
                     recordCreatorProps={{
                       position: 'bottom',
-                      newRecordType: 'dataSource',
                       record: () => ({
                         id: new Date().getTime() + Math.random()
                       }),

@@ -20,12 +20,8 @@ export const getIndustryIds = (industryList: any[]) => {
 // 回显dataRegistName
 export const getRegistName = (industryList, coverageAreaList, name) => {
   const industryName = industryList?.[0]?.name || ''
-  const coverageAreaName =
-    coverageAreaList?.[0]?.map((item: any) => item.name).join('') || ''
-  const dataRegistName = name.replace(
-    `${coverageAreaName}-${industryName}-`,
-    ''
-  )
+  const coverageAreaName = coverageAreaList?.[0]?.map((item: any) => item.name).join('') || ''
+  const dataRegistName = name.replace(`${coverageAreaName}-${industryName}-`, '')
   return [coverageAreaName, industryName, dataRegistName]
 }
 // 回显日期范围
@@ -57,6 +53,49 @@ export const setUploadFileList = (fileStr: string) => {
     response: item
   }))
 }
+// 回显被授权资源信息
+export const setAuthOperatList = (authOperatList: any[]) => {
+  console.log('回显时authOperatList', authOperatList)
+  if (!authOperatList?.length) {
+    return []
+  }
+  return authOperatList.map((item: any) => ({
+    id: new Date().getTime() + Math.random(),
+    dataRegistName2: item?.dataRegistName2 || '',
+    dataRegistCode2: item?.dataRegistCode2 || '',
+    authOperatTimeRange: getDateRange(item?.authOperatTimeStart2, item?.authOperatTimeEnd2)
+  }))
+}
+
+// 转换日期范围
+export const transformDateRange = (dateRange: string[]) => {
+  if (dateRange?.length !== 2) {
+    return ['', '']
+  }
+  return dateRange
+}
+// 转换dataRegistName
+export const transformDataRegistName = (params: any) => {
+  if (!params?.coverageAreaName || !params?.industryName || !params?.dataRegistName) {
+    return ''
+  }
+  return `${params?.coverageAreaName || ''}-${params?.industryName || ''}-${params?.dataRegistName || ''}`
+}
+// 设置authOperatList参数
+export const getAuthOperatList = (authOperatList: any[]) => {
+  console.log('保存时authOperatList', authOperatList)
+  if (!authOperatList?.length) {
+    return []
+  }
+  return authOperatList.map((item: any) => ({
+    id: item?.id || '',
+    dataRegistName2: item?.dataRegistName2 || '',
+    dataRegistCode2: item?.dataRegistCode2 || '',
+    authOperatTimeStart2: transformDateRange(item?.authOperatTimeRange)[0],
+    authOperatTimeEnd2: transformDateRange(item?.authOperatTimeRange)[1]
+  }))
+}
+
 // 回显表单数据
 export const getFullFieldParams = (originData: any) => {
   const [coverageAreaName, industryName, dataRegistName] = getRegistName(
@@ -66,53 +105,36 @@ export const getFullFieldParams = (originData: any) => {
   )
   // 数据基本信息
   const baseData = {
-    coverageArea:
-      originData?.coverageAreaList?.[0]?.map((item: any) => item.code) || [],
+    coverageArea: originData?.coverageAreaList?.[0]?.map((item: any) => item.code) || [],
     orgArea: originData?.orgArea || '甘肃省大数据中心',
     industry: getIndustryIds(originData?.industryList || []),
     industryName,
     coverageAreaName,
     dataRegistName,
     dataRegistType: originData?.dataRegistType,
-    dataCoverageTimeRange: getDateRange(
-      originData?.dataCoverageTimeStart,
-      originData?.dataCoverageTimeEnd
-    ),
+    dataCoverageTimeRange: getDateRange(originData?.dataCoverageTimeStart, originData?.dataCoverageTimeEnd),
     authOperationStatus: originData?.authOperationStatus,
     authOperatEntityName: originData?.authOperatEntityName,
     authOperatEntityCode: originData?.authOperatEntityCode,
-    authOperatTimeRange: getDateRange(
-      originData?.authOperatTimeStart,
-      originData?.authOperatTimeEnd
-    ),
-    infoSecurityAssessReport: setUploadFileList(
-      originData?.infoSecurityAssessReport || ''
-    ),
+    authOperatTimeRange: getDateRange(originData?.authOperatTimeStart, originData?.authOperatTimeEnd),
+    infoSecurityAssessReport: setUploadFileList(originData?.infoSecurityAssessReport || ''),
     dataType: originData?.dataType,
     dataContentIntroduction: originData?.dataContentIntroduction,
     dataLabel: originData?.dataLabel,
-    dataProductAndServicesType: originData?.dataProductAndServicesType,
-    dataProductsAndServicesOtherType:
-      originData?.dataProductsAndServicesOtherType,
-    authResourceDevelop: originData?.authResourceDevelop,
-    authOperatList: [],
-    productAndServiceDetails: setUploadFileList(
-      originData?.productAndServiceDetails || ''
-    ),
-    productUsage: originData?.productUsage
+    dataProductAndServicesType: originData?.dataProductAndServicesType || '1',
+    dataProductsAndServicesOtherType: originData?.dataProductsAndServicesOtherType,
+    authResourceDevelop: originData?.authResourceDevelop || '1',
+    authOperatList: setAuthOperatList(originData?.authOperatList || []),
+    productAndServiceDetails: setUploadFileList(originData?.productAndServiceDetails || ''),
+    productUsage: originData?.productUsage || '1'
   }
   // 委托代理信息
   const proxyData = {
     entrustedAgent: originData?.entrustedAgent,
     entrustedAgentName: originData?.entrustedAgentName,
     entrustedAgentCode: originData?.entrustedAgentCode,
-    entrustedAgentTime: getDateRange(
-      originData?.entrustedAgentStartTime,
-      originData?.entrustedAgentEndTime
-    ),
-    entrustedAgentAgree: setUploadFileList(
-      originData?.entrustedAgentAgree || ''
-    )
+    entrustedAgentTime: getDateRange(originData?.entrustedAgentStartTime, originData?.entrustedAgentEndTime),
+    entrustedAgentAgree: setUploadFileList(originData?.entrustedAgentAgree || '')
   }
   // 数据存储信息
   const storageData = {
@@ -129,10 +151,8 @@ export const getFullFieldParams = (originData: any) => {
     updateFrequency: originData?.updateFrequency,
     updateOtherFrequency: originData?.updateOtherFrequency,
     updateMethod: originData?.updateMethod,
-    dataStorageIncrease:
-      splitStorageValue(originData?.dataStorageIncrease)?.value || '',
-    dataStorageIncreaseUnit:
-      splitStorageValue(originData?.dataStorageIncrease)?.unit || '',
+    dataStorageIncrease: splitStorageValue(originData?.dataStorageIncrease)?.value || '',
+    dataStorageIncreaseUnit: splitStorageValue(originData?.dataStorageIncrease)?.unit || '',
     sensitiveInformation: originData?.sensitiveInformation,
     sensitiveInvolvingSubject: originData?.sensitiveInvolvingSubject,
     sensitiveDataCoverageNumber: originData?.sensitiveDataCoverageNumber,
@@ -141,9 +161,7 @@ export const getFullFieldParams = (originData: any) => {
     desensitizationOtherMethod: originData?.desensitizationOtherMethod,
     depositMethod: originData?.depositMethod,
     certificationDescription: originData?.depositDescription,
-    depositProofDocument: setUploadFileList(
-      originData?.depositProofDocument || ''
-    ),
+    depositProofDocument: setUploadFileList(originData?.depositProofDocument || ''),
     depositDataPath: originData?.depositDataPath
   }
   // 数据场景说明
@@ -156,9 +174,7 @@ export const getFullFieldParams = (originData: any) => {
     sharingType: originData?.sharingType,
     sharingConditions: originData?.sharingConditions,
     // 接口返回逗号分隔字符串，如 '3,4,5'，表单为多选需转数组
-    sharingMethod: originData?.sharingMethod
-      ? originData.sharingMethod.split(',')
-      : [],
+    sharingMethod: originData?.sharingMethod ? originData.sharingMethod.split(',') : [],
     sharingOtherMethod: originData?.sharingOtherMethod,
     socialOpenness: originData?.socialOpenness,
     opennessConditions: originData?.opennessConditions
@@ -174,9 +190,7 @@ export const getFullFieldParams = (originData: any) => {
         sharedInstitutionCode: item?.sharedInstitutionCode,
         sharedInstitutionType: item?.sharedInstitutionType,
         sharedInstitutionAddress: item?.sharedInstitutionAddress,
-        sharedInstitutionAuthorization: setUploadFileList(
-          item?.sharedInstitutionAuthorization || ''
-        )
+        sharedInstitutionAuthorization: setUploadFileList(item?.sharedInstitutionAuthorization || '')
       })) || []
   }
   // 数据目录信息
@@ -187,9 +201,7 @@ export const getFullFieldParams = (originData: any) => {
   }
   // 数据合规性来源及承诺
   const dataSource = {
-    dataSourceCommitment: setUploadFileList(
-      originData?.dataSourceCommitment || ''
-    )
+    dataSourceCommitment: setUploadFileList(originData?.dataSourceCommitment || '')
   }
   return {
     ...baseData,
@@ -202,36 +214,14 @@ export const getFullFieldParams = (originData: any) => {
     ...dataSource
   }
 }
-
-// 转换日期范围
-export const transformDateRange = (dateRange: string[]) => {
-  if (dateRange?.length !== 2) {
-    return ['', '']
-  }
-  return dateRange
-}
-// 转换dataRegistName
-export const transformDataRegistName = (params: any) => {
-  if (
-    !params?.coverageAreaName ||
-    !params?.industryName ||
-    !params?.dataRegistName
-  ) {
-    return ''
-  }
-  return `${params?.coverageAreaName || ''}-${params?.industryName || ''}-${params?.dataRegistName || ''}`
-}
-
 // 提交时转换字段
 export const submitTransform = (params: any, draft: boolean) => {
   console.log('submitTransform', params)
-  const baseData = {
+  const baseData: any = {
     draft,
     registerSubjectId: params?.registerSubjectId || '', // 登记主体ID
     dataRegistCode: params?.dataRegistCode || '', // 登记数据代码
-    coverageArea: params.coverageArea
-      ? [JSON.stringify(params.coverageArea || '')]
-      : [], // 数据覆盖区域
+    coverageArea: params.coverageArea ? [JSON.stringify(params.coverageArea || '')] : [], // 数据覆盖区域
     orgArea: params?.orgArea || '兰州市大数据中心', // 登记机构
     industry: params?.industry?.map((item: any) => item?.value || '') || [], // 行业类型
     industryList: [
@@ -260,23 +250,25 @@ export const submitTransform = (params: any, draft: boolean) => {
     ], // 行业分类
     dataRegistName: transformDataRegistName(params), // 登记数据名称
     dataRegistType: params?.dataRegistType || '', // 登记数据类型
-    dataCoverageTimeStart: transformDateRange(
-      params?.dataCoverageTimeRange || []
-    )[0], // 数据覆盖时间起
-    dataCoverageTimeEnd: transformDateRange(
-      params?.dataCoverageTimeRange || []
-    )[1], // 数据覆盖时间止
+    dataProductAndServicesType: params?.dataProductAndServicesType, // 公共数据产品和服务类型
+    dataProductsAndServicesOtherType: params?.dataProductsAndServicesOtherType || '', // 公共数据产品和服务其他类型
+    authResourceDevelop: params?.authResourceDevelop, // 是否基于被授权资源开发
+    authOperatList: getAuthOperatList(params?.authOperatList) || [], // 被授权资源信息
+    productAndServiceDetails: uploadTransform(params?.productAndServiceDetails || ''), // 产品和服务详情
+    dataCoverageTimeStart: transformDateRange(params?.dataCoverageTimeRange || [])[0], // 数据覆盖时间起
+    dataCoverageTimeEnd: transformDateRange(params?.dataCoverageTimeRange || [])[1], // 数据覆盖时间止
     authOperationStatus: params?.authOperationStatus || '', // 授权运营情况
     authOperatEntityName: params?.authOperatEntityName || '', // 运营机构名称
     authOperatEntityCode: params?.authOperatEntityCode || '', // 运营机构代码
-    authOperatTimeStart: transformDateRange(
-      params?.authOperatTimeRange || []
-    )[0], // 授权运营时间起
+    authOperatTimeStart: transformDateRange(params?.authOperatTimeRange || [])[0], // 授权运营时间起
     authOperatTimeEnd: transformDateRange(params?.authOperatTimeRange || [])[1], // 授权运营时间止
     infoSecurityAssessReport: uploadTransform(params.infoSecurityAssessReport), // 数据安全风险评估报告
     dataType: params?.dataType || '', // 数据分类
     dataContentIntroduction: params?.dataContentIntroduction || '', // 数据内容简介
     dataLabel: params?.dataLabel || '' // 数据标签
+  }
+  if (params?.dataRegistId) {
+    baseData.dataRegistId = params?.dataRegistId
   }
   return {
     ...baseData,
