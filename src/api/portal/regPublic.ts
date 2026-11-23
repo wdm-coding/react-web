@@ -1,7 +1,5 @@
 import { Post, type RequestFn } from '@/services/http.decorator'
-
-/** 甘肃省区域编码 */
-export const GANSU_AREA_CODE = '620000'
+import type { PortalApiResponse } from './common'
 
 export interface RegPublicItem {
   publicityInfoId: string
@@ -39,37 +37,10 @@ export interface RegPublicPageResult {
   totalElements: number | string
 }
 
-export interface PortalAreaItem {
-  name: string
-  code: string
-  children?: PortalAreaItem[]
-}
-
-export interface PortalIndustryItem {
-  industryId: string
-  name: string
-  /** 行业公示数量，用于筛选项展示 */
-  publicityCount?: number | string
-}
-
-export interface PortalApiResponse<T> {
-  code: number
-  data: T
-  msg: string
-}
-
 class RegPublicApi {
   // 登记公示列表
   @Post('publicInfo/list')
   static getPublicityList: RequestFn<RegPublicListQuery, PortalApiResponse<RegPublicPageResult>>
-
-  // 登记地区（甘肃省及下辖地区）
-  @Post('common/portal/area')
-  static getPortalAreaList: RequestFn<undefined, PortalApiResponse<PortalAreaItem[]>>
-
-  // 行业列表
-  @Post('common/industryList')
-  static getIndustryList: RequestFn<undefined, PortalApiResponse<PortalIndustryItem[]>>
 }
 
 export default RegPublicApi

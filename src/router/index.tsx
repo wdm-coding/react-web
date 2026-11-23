@@ -18,6 +18,7 @@ export const whitePaths = [
   '/portal/regPublicDetail',
   '/portal/regCheck',
   '/portal/regQuery',
+  '/portal/regQueryDetail',
   '/portal/regPolicy',
   '/portal/regPolicyDetail',
   '/portal/regInstitution',
@@ -72,6 +73,13 @@ export const list: RouterItem[] = [
         componentPath: '/Portal/RegQuery/index.tsx',
         icon: 'reg-query',
         title: '登记查询'
+      },
+      {
+        path: 'regQueryDetail',
+        name: 'RegQueryDetail',
+        componentPath: '/Portal/RegQuery/Detail/index.tsx',
+        icon: 'reg-query-detail',
+        title: '资源详情'
       },
       {
         path: 'regPolicy',

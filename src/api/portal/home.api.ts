@@ -94,31 +94,19 @@ class HomeApi {
 
   // 首页登记数据一览
   @Get('home/dataRegistStatistic')
-  static getDataRegisterStatistic: RequestFn<
-    undefined,
-    HomeApiResponse<AreaRegisterStatistic[]>
-  >
+  static getDataRegisterStatistic: RequestFn<undefined, HomeApiResponse<AreaRegisterStatistic[]>>
 
   // 首页登记公示列表
   @Post('publicInfo/list')
-  static getPublicityList: RequestFn<
-    PublicityQuery,
-    HomeApiResponse<PageResult<PublicityItem>>
-  >
+  static getPublicityList: RequestFn<PublicityQuery, HomeApiResponse<PageResult<PublicityItem>>>
 
   // 登记公示详情
   @Post('publicInfo/details')
-  static getPublicityDetail: RequestFn<
-    { publiclyInfoId: string },
-    HomeApiResponse<PublicityDetail>
-  >
+  static getPublicityDetail: RequestFn<{ publiclyInfoId: string }, HomeApiResponse<PublicityDetail>>
 
   // 首页登记政策列表
   @Post('unifiedPortal/policyList')
-  static getPolicyList: RequestFn<
-    PolicyQuery,
-    HomeApiResponse<PageResult<PolicyItem>>
-  >
+  static getPolicyList: RequestFn<PolicyQuery, HomeApiResponse<PageResult<PolicyItem>>>
 }
 
 export default HomeApi

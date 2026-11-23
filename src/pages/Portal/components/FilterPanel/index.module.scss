@@ -1,6 +1,6 @@
 .categoryBox {
   position: relative;
-  width: 1280px;
+  width: min(1280px, calc(100% - 40px));
   min-height: 150px;
   margin-top: 40px;
   padding: 18px 16px 24px;
