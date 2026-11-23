@@ -13,12 +13,16 @@ import FileApi from '@/api/file'
 import regApplyApi from '@/api/regApply'
 import { useRequest } from '@/hooks/useRequest'
 import { Button, Flex } from 'antd'
-import { submitTransform, templateFileExtract } from './config'
-import { useLocation } from 'react-router-dom'
-import { getFullFieldParams } from './utils/index'
+import { templateFileExtract } from './config'
+import { submitTransform, getFullFieldParams } from './utils/index'
+import { useLocation, useNavigate } from 'react-router-dom'
+import useModal from '@/hooks/useModal'
 const RegForm = () => {
+  const navigate = useNavigate()
+  const { userInfo } = useModal('user')
   const location = useLocation()
   const { dataRegistId } = location?.state || {}
+  const [detail, setDetail] = useState<any>(null)
   const formRef = useRef<ProFormInstance>(null)
   const { data: uploadOnlyId } = useRequest(FileApi.getFileUploadOnlyId)
   const { data: templateFiles } = useRequest(() =>
@@ -36,35 +40,52 @@ const RegForm = () => {
       </div>
     )
   }
+  const dataRegistCode = useMemo(() => {
+    return detail?.dataRegistCode || uploadOnlyId || ''
+  }, [detail, uploadOnlyId])
   // 提交表单
   const onFinish = async (values: any) => {
     if (uploadCount !== 0) {
       window.$message.warning('请等待文件上传完成')
       return
     }
-    const afterValues = await submitTransform(values)
+    const afterValues = await submitTransform(values, false)
     console.log('onFinish', afterValues)
   }
   // 保存草稿
   const onSaveDraft = async () => {
-    console.log('templateFiles', templateFiles)
-    const afterValues = submitTransform(formRef.current?.getFieldsValue())
-    console.log('onSaveDraft', afterValues)
+    const baseParams = {
+      ...formRef.current?.getFieldsValue(),
+      registerSubjectId: userInfo?.currentIns?.subjectRegistrationId || '',
+      dataRegistCode
+    }
+    if (dataRegistId) {
+      baseParams.dataRegistId = dataRegistId
+    }
+    const afterValues = await submitTransform(baseParams, true)
+    const { code, data } =
+      await regApplyApi.submitOrSaveRegApplyDraft(afterValues)
+    if (code === 20000 && data) {
+      navigate('/manage/regApply/regApplyList')
+      window.$message.success('保存草稿成功')
+    }
   }
   // 表单回填
   const fillForm = async () => {
     const { code, data } = await regApplyApi.getRegApplyDetail({
       dataRegistId
     })
-    console.log('data', code)
     if (code === 20000) {
+      setDetail(data)
       setTimeout(() => {
         formRef.current?.setFieldsValue(getFullFieldParams(data))
       }, 1000)
     }
   }
   useEffect(() => {
-    fillForm()
+    if (dataRegistId) {
+      fillForm()
+    }
   }, [dataRegistId])
   return (
     <div className={styles.regFormContainer}>
@@ -77,14 +98,6 @@ const RegForm = () => {
         onFinish={onFinish}
         onFinishFailed={() => {
           console.log('onFinishFailed', formRef.current?.getFieldsValue())
-        }}
-        initialValues={{
-          dataRegistType: '1',
-          authOperationStatus: '1',
-          dataType: '1',
-          dataProductAndServicesType: '1',
-          authResourceDevelop: '1',
-          productUsage: '1'
         }}
         submitter={false}
       >

@@ -20,5 +20,8 @@ class RegApplyApi {
     { dataRegistId: string },
     RegApplyResponse<any>
   >
+  // 登记申请提交或保存草稿
+  @Post('registration/firstRegistration')
+  static submitOrSaveRegApplyDraft: RequestFn<any, any>
 }
 export default RegApplyApi

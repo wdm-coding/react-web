@@ -67,7 +67,7 @@ const StorageData: React.FC<StorageDataProps> = ({
           storageMethod
         }) => (
           <>
-            {productionMethod.includes('6') ? (
+            {productionMethod?.includes('6') ? (
               <ProFormText
                 name='productionOtherMethod'
                 label='其他数据产生方式说明'

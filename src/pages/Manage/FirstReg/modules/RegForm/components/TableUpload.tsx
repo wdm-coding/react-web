@@ -2,7 +2,6 @@ import useCustomUpload from '@/hooks/useCustomUpload'
 import { Button, Upload, UploadFile, UploadProps } from 'antd'
 import { useState } from 'react'
 import { UploadOutlined } from '@ant-design/icons'
-import { uploadTransform } from '../config'
 interface TableUploadProps {
   uploadOnlyId?: string
   setUploadCount?: any
@@ -14,15 +13,22 @@ const TableUpload: React.FC<TableUploadProps> = ({
   uploadOnlyId,
   setUploadCount,
   fieldName,
-  value,
-  onChange
+  onChange,
+  value
 }) => {
-  const [fileList, setFileList] = useState<UploadFile[]>([])
+  const [fileList, setFileList] = useState<UploadFile[]>(value || [])
   const onInnerChange: UploadProps['onChange'] = (info: any) => {
     setFileList(info.fileList)
-    const transformValue = uploadTransform(info.fileList)
-    console.log('onInnerChange', info.fileList, transformValue)
-    onChange?.(transformValue)
+    const done = info.fileList.filter((f) => f.status === 'done')
+    onChange?.(
+      done?.map((f) => ({
+        name: f?.name,
+        url: f?.response,
+        status: f.status,
+        uid: f.uid,
+        response: f?.response
+      }))
+    )
   }
   return (
     <div style={{ marginTop: -5 }}>

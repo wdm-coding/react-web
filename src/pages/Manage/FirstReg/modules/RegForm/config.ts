@@ -1,4 +1,4 @@
-import FileApi from '@/api/file'
+import { downloadFile as downloadFileUtils } from '@/utils/files'
 // 表单校验规则
 export const rules = {
   // 数据基本信息
@@ -424,7 +424,7 @@ const templateFilekeyName = [
 export const templateFileExtract = (list: any[]) => {
   const templateFileList =
     list
-      ?.filter((item) => templateFilekeyName.includes(item?.keyName))
+      ?.filter((item) => templateFilekeyName?.includes(item?.keyName))
       .map((item) => ({
         ...item,
         fileName: item?.value?.split('/').pop() || ''
@@ -436,41 +436,4 @@ export const templateFileExtract = (list: any[]) => {
 }
 
 // 下载文件
-export const downloadFile = async (value: string) => {
-  const params = value?.split('/')
-  if (params?.length !== 4) {
-    window.$message.error('文件路径错误')
-    return
-  }
-  try {
-    await FileApi.downloadFile({
-      dataRegistCode: params[0],
-      field: params[1],
-      fieldMd5: params[2],
-      fileName: params[3]
-    })
-    window.$message.success('下载文件成功')
-  } catch (error) {
-    window.$message.error('下载文件失败')
-  }
-}
-
-// 提交时转换字段
-export const submitTransform = (params: any) => {
-  console.log('submitTransform', params)
-  return {
-    ...params,
-    // 委托代理协议书
-    entrustedAgentAgree: uploadTransform(params.entrustedAgentAgree),
-    // 数据合规性来源及承诺
-    dataSourceCommitment: uploadTransform(params.dataSourceCommitment),
-    // 上传数据字段项
-    demandFile: uploadTransform(params.demandFile),
-    // 数据存证证明文件
-    depositProofDocument: uploadTransform(params.depositProofDocument),
-    // 数据安全评估报告
-    infoSecurityAssessReport: uploadTransform(params.infoSecurityAssessReport),
-    // 数据样本文件
-    sampleData: uploadTransform(params.sampleData)
-  }
-}
+export const downloadFile = downloadFileUtils
