@@ -33,13 +33,20 @@ const FilterPanel = ({ rows, allLabel = '全部', className }: Props) => {
           <div className={styles.row} key={row.key}>
             <div className={styles.left}>{row.label}</div>
             <div className={styles.right}>
-              <span className={`${styles.item} ${row.value === null ? styles.selected : styles.unselect}`} onClick={() => row.onChange(null)}>
+              <span
+                className={`${styles.item} ${row.value === null ? styles.selected : styles.unselect}`}
+                onClick={() => row.onChange(null)}
+              >
                 {allLabel}
               </span>
               {row.options.map((option) => {
                 const active = row.value === option.value
                 return (
-                  <span key={option.value} className={`${styles.item} ${active ? styles.selected : styles.unselect}`} onClick={() => row.onChange(active ? null : option.value)}>
+                  <span
+                    key={option.value}
+                    className={`${styles.item} ${active ? styles.selected : styles.unselect}`}
+                    onClick={() => row.onChange(active ? null : option.value)}
+                  >
                     {option.label}
                   </span>
                 )

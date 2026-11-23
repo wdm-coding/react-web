@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import FilterPanel, { type FilterOption, type FilterRow } from '@/pages/Portal/components/FilterPanel'
-import RegPublicApi, { GANSU_AREA_CODE, type PortalAreaItem } from '@/api/portal/regPublic'
+import PortalCommonApi, { GANSU_AREA_CODE, type PortalAreaItem } from '@/api/portal/common'
 import { DATA_REGIST_TYPE_OPTIONS } from '@/dict'
 
 /** 登记公示查询条件 */
@@ -34,7 +34,10 @@ const FilterConditions = ({ value, onChange }: Props) => {
     let ignore = false
     const fetchOptions = async () => {
       try {
-        const [areaRes, industryRes] = await Promise.all([RegPublicApi.getPortalAreaList(), RegPublicApi.getIndustryList()])
+        const [areaRes, industryRes] = await Promise.all([
+          PortalCommonApi.getPortalAreaList(),
+          PortalCommonApi.getIndustryList()
+        ])
         if (ignore) return
         const gansu = areaRes?.data?.find((item: PortalAreaItem) => item.code === GANSU_AREA_CODE)
         setAreaOptions(
