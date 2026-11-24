@@ -15,14 +15,12 @@ import { useRequest } from '@/hooks/useRequest'
 import { Button, Flex } from 'antd'
 import { templateFileExtract, initialValues } from './config'
 import { submitTransform, getFullFieldParams } from './utils/index'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import useModal from '@/hooks/useModal'
 export const FormContext = createContext(null)
-const RegForm = () => {
+const RegForm = ({ dataRegistId }: { dataRegistId: string }) => {
   const navigate = useNavigate()
   const { userInfo } = useModal('user')
-  const location = useLocation()
-  const { dataRegistId } = location?.state || {}
   const [detail, setDetail] = useState<any>(null)
   const [extraParams, setExtraParams] = useState<any>(null)
   const formRef = useRef<ProFormInstance>(null)

@@ -7,7 +7,8 @@ import {
   dataRegistTypeEnum,
   getEnumLabel
 } from '@/pages/Manage/Enum/index'
-import RegApplyApi, { type RegApplyItem } from '@/api/regApply'
+import RegApplyApi from '@/api/regApply'
+import { RegApplyItem } from '@/api/types/regApply'
 import Icon from '@/components/Icon'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -15,6 +16,7 @@ import icon1 from '@/assets/images/manage/icon1.png'
 import icon2 from '@/assets/images/manage/icon2.png'
 import EllipsisText from '@/components/EllipsisText'
 import useTableScroll from '@/hooks/useTableScroll'
+import Action from './Action'
 
 const RegApplyList = () => {
   const { scroll, updateScrollY } = useTableScroll()
@@ -22,19 +24,6 @@ const RegApplyList = () => {
   const [activeKey, setActiveKey] = useState('0')
   const onChangeTab = (key: string) => {
     setActiveKey(key)
-  }
-  // TODO: 待编辑接口/页面就绪后接入
-  const handleEdit = (row: RegApplyItem) => {
-    navigate(`/manage/firstReg`, {
-      state: {
-        dataRegistId: row.dataRegistId,
-        regApproType: row.regApproType
-      }
-    })
-  }
-  // TODO: 待删除接口就绪后接入
-  const handleDelete = (row: RegApplyItem) => {
-    void row
   }
   // TODO: 待导入接口就绪后接入
   const handleImport = () => {}
@@ -135,25 +124,7 @@ const RegApplyList = () => {
       valueType: 'option',
       width: 120,
       fixed: 'right',
-      render: (_, row) => [
-        <Button
-          key='edit'
-          type='link'
-          size='small'
-          onClick={() => handleEdit(row)}
-        >
-          编辑
-        </Button>,
-        <Button
-          key='delete'
-          type='link'
-          size='small'
-          danger
-          onClick={() => handleDelete(row)}
-        >
-          删除
-        </Button>
-      ]
+      render: (_, row) => <Action row={row} />
     }
   ]
   const tabItems = regApproTypeEnum.map((item) => ({
