@@ -14,7 +14,11 @@ interface ProxyDataProps {
   setUploadCount?: any
   templateFiles?: any
 }
-const ProxyData: React.FC<ProxyDataProps> = ({ uploadOnlyId, setUploadCount, templateFiles = null }) => {
+const ProxyData: React.FC<ProxyDataProps> = ({
+  uploadOnlyId,
+  setUploadCount,
+  templateFiles = null
+}) => {
   return (
     <>
       <ProFormRadio.Group
@@ -67,7 +71,11 @@ const ProxyData: React.FC<ProxyDataProps> = ({ uploadOnlyId, setUploadCount, tem
                     支持上传jpg、png、pdf、jpeg格式的文件，每个文件大小不能超过20M，最多支持1个
                     {templateFiles?.entrustedAgentAgree?.value && (
                       <Button
-                        onClick={() => downloadFile(templateFiles?.entrustedAgentAgree?.value)}
+                        onClick={() =>
+                          downloadFile(
+                            templateFiles?.entrustedAgentAgree?.value
+                          )
+                        }
                         type='link'
                         style={{ marginLeft: 16 }}
                       >

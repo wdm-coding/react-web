@@ -1,15 +1,25 @@
-import { EditableProTable, ProColumns, ProForm, ProFormDependency, ProFormRadio } from '@ant-design/pro-components'
+import {
+  EditableProTable,
+  ProColumns,
+  ProForm,
+  ProFormDependency,
+  ProFormRadio
+} from '@ant-design/pro-components'
 import { Button, Form } from 'antd'
 import { useState } from 'react'
 import { tooltips, rules, Enum } from '../config'
 import { shareDataItem } from '../types'
 import TableUpload from '../components/TableUpload'
+import { uuid } from '@/utils/common'
 
 interface ShareDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
 }
-const ShareData: React.FC<ShareDataProps> = ({ uploadOnlyId, setUploadCount }) => {
+const ShareData: React.FC<ShareDataProps> = ({
+  uploadOnlyId,
+  setUploadCount
+}) => {
   const formIns = Form.useFormInstance()
   const [shareEditableKeys, setShareEditableKeys] = useState<any[]>([])
   // 共有数据信息列表
@@ -47,7 +57,9 @@ const ShareData: React.FC<ShareDataProps> = ({ uploadOnlyId, setUploadCount }) =
       tooltip: tooltips.sharedInstitutionAuthorization,
       className: 'uploadColumn',
       // 只读态展示文件名，避免直接显示存储路径
-      render: (_, row: any) => row?.sharedInstitutionAuthorization?.[0]?.response.split('/').pop() || '-',
+      render: (_, row: any) =>
+        row?.sharedInstitutionAuthorization?.[0]?.response.split('/').pop() ||
+        '-',
       formItemRender: () => (
         <TableUpload
           uploadOnlyId={uploadOnlyId}
@@ -76,7 +88,9 @@ const ShareData: React.FC<ShareDataProps> = ({ uploadOnlyId, setUploadCount }) =
               onClick={() => {
                 const currentData = formIns?.getFieldValue('sharedDataList')
                 if (currentData?.length) {
-                  const newData = currentData.filter((item: shareDataItem) => item.id !== row.id)
+                  const newData = currentData.filter(
+                    (item: shareDataItem) => item.id !== row.id
+                  )
                   formIns?.setFieldValue('sharedDataList', newData)
                 }
               }}
@@ -101,9 +115,12 @@ const ShareData: React.FC<ShareDataProps> = ({ uploadOnlyId, setUploadCount }) =
       <ProFormDependency name={['sharedData']}>
         {({ sharedData }) =>
           sharedData === '1' ? (
-            <ProForm.Item name='sharedDataList' label='共有数据信息' rules={rules.sharedData.sharedDataList}>
+            <ProForm.Item
+              name='sharedDataList'
+              label='共有数据信息'
+              rules={rules.sharedData.sharedDataList}
+            >
               <EditableProTable<shareDataItem>
-                name='sharedDataList'
                 rowKey='id'
                 columns={shareDataColumns}
                 scroll={{ x: 1200 }}
@@ -113,7 +130,7 @@ const ShareData: React.FC<ShareDataProps> = ({ uploadOnlyId, setUploadCount }) =
                   position: 'bottom',
                   newRecordType: 'dataSource',
                   record: () => ({
-                    id: new Date().getTime() + Math.random()
+                    id: uuid()
                   }),
                   creatorButtonText: '添加一行数据'
                 }}

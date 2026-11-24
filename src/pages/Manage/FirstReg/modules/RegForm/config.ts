@@ -3,6 +3,9 @@ import { downloadFile as downloadFileUtils } from '@/utils/files'
 export const initialValues = {
   dataRegistType: '1', //登记数据类型
   authOperationStatus: '1', //授权运营情况
+  authOperatEntityName: '丝绸之路信息港股份有限公司', //运营机构名称
+  authOperatEntityCode: '91620100MA73UAR56E', //运营机构代码
+  authOperatTimeRange: ['2026-11-17', '2028-04-16'], //授权运营时间
   dataProductAndServicesType: '1', //公共数据产品或服务类型
   authResourceDevelop: '1', //是否基于被授权资源开发
   productUsage: '1', //产品用途
@@ -27,23 +30,37 @@ export const rules = {
     industry: [{ required: true, message: '请选择行业分类' }],
     dataRegistName: [{ required: true, message: '请输入项目名称' }],
     dataRegistType: [{ required: true, message: '请选择登记数据类型' }],
-    dataCoverageTimeRange: [{ required: true, message: '请选择数据覆盖时间范围' }],
+    dataCoverageTimeRange: [
+      { required: true, message: '请选择数据覆盖时间范围' }
+    ],
     authOperationStatus: [{ required: true, message: '请选择授权运营情况' }],
     authOperatEntityName: [{ required: true, message: '请输入运营机构名称' }],
     authOperatEntityCode: [{ required: true, message: '请输入运营机构代码' }],
     authOperatTimeRange: [{ required: true, message: '请输入授权运营时间' }],
-    infoSecurityAssessReport: [{ required: false, message: '请上传数据安全风险评估报告' }],
+    infoSecurityAssessReport: [
+      { required: false, message: '请上传数据安全风险评估报告' }
+    ],
     dataType: [{ required: true, message: '请选择数据分类' }],
-    dataContentIntroduction: [{ required: true, message: '请输入数据内容简介' }],
+    dataContentIntroduction: [
+      { required: true, message: '请输入数据内容简介' }
+    ],
     dataLabel: [{ required: true, message: '请输入数据标签' }],
-    dataProductAndServicesType: [{ required: true, message: '请选择公共数据产品或服务类型' }],
-    dataProductsAndServicesOtherType: [{ required: true, message: '请输入其他数据产品或服务类型' }],
-    authResourceDevelop: [{ required: true, message: '请选择是否基于被授权资源开发' }],
+    dataProductAndServicesType: [
+      { required: true, message: '请选择公共数据产品或服务类型' }
+    ],
+    dataProductsAndServicesOtherType: [
+      { required: true, message: '请输入其他数据产品或服务类型' }
+    ],
+    authResourceDevelop: [
+      { required: true, message: '请选择是否基于被授权资源开发' }
+    ],
     authOperatList: [{ required: true, message: '请输入被授权资源信息' }],
     dataRegistName2: [{ required: true, message: '请输入被授权登记数据名称' }],
     dataRegistCode2: [{ required: true, message: '请输入被授权数据登记编码' }],
     authOperatTimeRange2: [{ required: true, message: '请输入被授权运营时间' }],
-    productAndServiceDetails: [{ required: true, message: '请上传产品和服务详情' }],
+    productAndServiceDetails: [
+      { required: true, message: '请上传产品和服务详情' }
+    ],
     productUsage: [{ required: true, message: '请选择产品用途' }]
   },
   // 委托代理信息
@@ -62,9 +79,13 @@ export const rules = {
     sharedData: [{ required: true, message: '请选择是否共有数据' }],
     sharedDataList: [{ required: true, message: '请填写共有数据信息' }],
     sharedInstitutionName: [{ required: true, message: '请输入共有主体名称' }],
-    sharedInstitutionCode: [{ required: true, message: '请输入统一社会信用代码' }],
+    sharedInstitutionCode: [
+      { required: true, message: '请输入统一社会信用代码' }
+    ],
     sharedInstitutionType: [{ required: true, message: '请选择共有主体性质' }],
-    sharedInstitutionAddress: [{ required: true, message: '请输入共有组织机构注册地址' }]
+    sharedInstitutionAddress: [
+      { required: true, message: '请输入共有组织机构注册地址' }
+    ]
   },
   openData: {
     sharingType: [{ required: true, message: '请选择共享类型' }],
@@ -76,25 +97,39 @@ export const rules = {
   },
   storageData: {
     productionMethod: [{ required: true, message: '请选择数据产生方式' }],
-    productionOtherMethod: [{ required: true, message: '请输入其他数据产生方式说明' }],
+    productionOtherMethod: [
+      { required: true, message: '请输入其他数据产生方式说明' }
+    ],
     dataStructure: [{ required: true, message: '请选择数据结构' }],
     dataOtherStructure: [{ required: true, message: '请输入其他数据数据结构' }],
     dataProvisionFormat: [{ required: true, message: '请选择数据提供格式' }],
-    dataProvisionOtherFormat: [{ required: true, message: '请输入其他数据提供格式' }],
+    dataProvisionOtherFormat: [
+      { required: true, message: '请输入其他数据提供格式' }
+    ],
     storageMethod: [{ required: true, message: '请选择数据存储方式' }],
     storageOtherMethod: [{ required: true, message: '请输入其他数据存储方式' }],
     dataStorage: [{ required: true, message: '请输入数据存储量(初始)' }],
     dataStorageUnit: [{ required: true, message: '请选择单位' }],
     updateFrequency: [{ required: true, message: '请选择更新频率' }],
-    updateOtherFrequency: [{ required: true, message: '请输入其他数据更新频率' }],
+    updateOtherFrequency: [
+      { required: true, message: '请输入其他数据更新频率' }
+    ],
     updateMethod: [{ required: true, message: '请选择更新方式' }],
-    dataStorageIncrease: [{ required: true, message: '请输入数据存储量(增长)' }],
-    sensitiveInformation: [{ required: true, message: '请选择是否包含敏感信息' }],
+    dataStorageIncrease: [
+      { required: true, message: '请输入数据存储量(增长)' }
+    ],
+    sensitiveInformation: [
+      { required: true, message: '请选择是否包含敏感信息' }
+    ],
     sensitiveInvolvingSubject: [{ required: true, message: '请选择涉及主体' }],
-    sensitiveDataCoverageNumber: [{ required: true, message: '请输入数据覆盖数量' }],
+    sensitiveDataCoverageNumber: [
+      { required: true, message: '请输入数据覆盖数量' }
+    ],
     desensitizationSituation: [{ required: true, message: '请选择是否脱敏' }],
     desensitizationMethod: [{ required: true, message: '请选择脱敏方式' }],
-    desensitizationOtherMethod: [{ required: true, message: '请输入其他脱敏方式' }],
+    desensitizationOtherMethod: [
+      { required: true, message: '请输入其他脱敏方式' }
+    ],
     depositMethod: [{ required: true, message: '请选择存证方式' }],
     depositDescription: [{ required: true, message: '请输入存证方式说明' }],
     depositProofDocument: [{ required: false, message: '请上传存证证明文件' }],
@@ -106,7 +141,9 @@ export const rules = {
     sampleData: [{ required: true, message: '请上传样例数据' }]
   },
   dataSource: {
-    dataSourceCommitment: [{ required: true, message: '请上传数据合规性来源及承诺文件' }]
+    dataSourceCommitment: [
+      { required: true, message: '请上传数据合规性来源及承诺文件' }
+    ]
   }
 }
 
@@ -291,7 +328,8 @@ export const Enum = {
 // 提示信息
 export const tooltips = {
   // 数据基本信息
-  coverageArea: '提示：指“数据资源”收集数据所涵盖的地理区域范围或“公共数据产品和服务”运营所涵盖的地理区域范围。',
+  coverageArea:
+    '提示：指“数据资源”收集数据所涵盖的地理区域范围或“公共数据产品和服务”运营所涵盖的地理区域范围。',
   industry:
     '提示：指将“数据资源”或“公共数据产品和服务”按照一定的业务属性或领域特征进行区分和归类，以便更好地管理和使用这些资源。',
   dataRegistName:
@@ -301,26 +339,36 @@ export const tooltips = {
   dataCoverageTimeRange:
     '提示：指“数据资源”数据集所涵盖的时间范围。例如，一个数据集是关于某个城市过去一年的用水情况，那么数据覆盖时间则可能从去年的某月某日至今年的同一日期。',
   authOperationStatus: '提示：根据实际情况选择“数据资源”的授权运营情况。',
-  authOperatEntityName: '提示：按照规范程序获得授权，对本“数据资源”进行开发运营的法人组织名称。',
-  authOperatEntityCode: '提示：按照规范程序获得授权，对本“数据资源”进行开发运营的法人组织统一社会信用代码。',
+  authOperatEntityName:
+    '提示：按照规范程序获得授权，对本“数据资源”进行开发运营的法人组织名称。',
+  authOperatEntityCode:
+    '提示：按照规范程序获得授权，对本“数据资源”进行开发运营的法人组织统一社会信用代码。',
   authOperatTimeRange: '提示：授权该法人组织进行开发运营的具体时间范围。',
-  infoSecurityAssessReport: '提示：数据安全风险评估报告：指对“数据资源”进行信息安全风险评估与审查后产生的详细报告。',
-  dataContentIntroduction: '提示：对数据资源的基本信息和特点进行简要描述，主要包括数据的来源、内容和应用等。',
-  dataLabel: '提示：①请分别从数据来源、数据内容、行业分布、数据应用、数据质量的维度填写标签。②多个标签用英文逗号分隔。',
+  infoSecurityAssessReport:
+    '提示：数据安全风险评估报告：指对“数据资源”进行信息安全风险评估与审查后产生的详细报告。',
+  dataContentIntroduction:
+    '提示：对数据资源的基本信息和特点进行简要描述，主要包括数据的来源、内容和应用等。',
+  dataLabel:
+    '提示：①请分别从数据来源、数据内容、行业分布、数据应用、数据质量的维度填写标签。②多个标签用英文逗号分隔。',
   dataProductAndServicesType:
     '提示：指“公共数据产品和服务”以数据为核心，通过技术手段进行加工处理，最终模型、核验、报告、数据集等多种形式呈现。1.模型：指基于大量数据，通过数学、统计学、机器学习等方法构建的一种抽象表达，用于描述现实世界中的某种现象、规律或关系。在数据产品和服务中，模型通常用于预测、分类、聚类、优化等任务，是数据分析和智能决策的重要工具。2.核验：指对数据的真实性、准确性、完整性、一致性等方面进行验证和检查的过程。在公共数据产品和服务中，核验是确保数据质量和数据安全的重要环节。通过对数据的核验，可以及时发现和纠正数据中的错误和异常，提高数据的可信度和可用性。3.报告：指基于数据分析和处理的结果，以结构化的方式呈现关键信息、洞察和结论。4.数据集：指通常由一系列相关的、结构化的数据组成，用于支持数据分析、机器学习、数据挖掘等应用。5.API接口：指通过API接口允许开发者访问和操作数据服务提供者的数据资源，实现数据的共享和整合。6.其他：除上述选项外其他的公共数据产品和服务的类型。',
-  authResourceDevelop: '提示：指当前机构申请登记的“公共数据产品和服务”是否基于某个或某些已获得授权的数据资源进行开发。',
+  authResourceDevelop:
+    '提示：指当前机构申请登记的“公共数据产品和服务”是否基于某个或某些已获得授权的数据资源进行开发。',
   dataRegistName2: '提示：指被授权运营“数据资源”的登记数据名称。',
-  dataRegistCode2: '提示：指被授权运营“数据资源”的唯一标识编码。例如：DA.CN.01.00.11001.2501.33441AZ851',
-  authOperatTimeRange2: '提示：指“数据资源”被授权给各级党政机关或企事业单位等进行运营、使用的具体时间范围。',
+  dataRegistCode2:
+    '提示：指被授权运营“数据资源”的唯一标识编码。例如：DA.CN.01.00.11001.2501.33441AZ851',
+  authOperatTimeRange2:
+    '提示：指“数据资源”被授权给各级党政机关或企事业单位等进行运营、使用的具体时间范围。',
   productUsage: '提示：根据实际业务情况选择公共数据产品和服务的用途。',
   // 委托代理信息
   entrustedAgent:
     '提示：指当前机构是否在本平台已获委托机构登记申请权限的代理。若当前机构为“数据资源”或“公共数据产品和服务”的原始所有者，则选择“否”；若当前机构非“数据资源”或“公共数据产品和服务”的原始所有者，为被授权方且从所有权方处获得了进行登记申请的明确许可，则选择“是”。',
-  entrustedAgentName: '提示：指委托当前机构对数据进行登记申请的机构或单位名称。',
+  entrustedAgentName:
+    '提示：指委托当前机构对数据进行登记申请的机构或单位名称。',
   entrustedAgentCode: '提示：指委托机构的统一社会信用代码',
   entrustedAgentTime: '提示：指委托当前机构对数据进行登记申请的委托代理日期。',
-  entrustedAgentAgree: '提示：指委托当前机构对数据进行登记申请的委托代理法律文书。',
+  entrustedAgentAgree:
+    '提示：指委托当前机构对数据进行登记申请的委托代理法律文书。',
   // 数据场景
   ableScene:
     '提示：指描述当前“数据资源”或“数据产品和服务”可使用的场景。当为“数据资源”时显示数据场景；当为“数据产品和服务”时显示应用场景。',
@@ -357,9 +405,11 @@ export const tooltips = {
   dataStorageIncrease: '提示：仅支持输入正数，根据数据存储量选择存储单位。',
   sensitiveInformation:
     '提示：指未经授权被访问、泄露、修改或滥用，可能会对个人、组织或国家的利益、安全、隐私或权益造成不利影响的信息。如个人隐私信息、商业秘密、国家机密、知识产权信息、其他敏感信息等。',
-  sensitiveInvolvingSubject: '提示：指选择与数据直接相关或受到数据影响的主要实体。',
+  sensitiveInvolvingSubject:
+    '提示：指选择与数据直接相关或受到数据影响的主要实体。',
   sensitiveDataCoverageNumber: '提示：指的是涉及主体所覆盖的数据量。',
-  desensitizationSituation: '提示：若提供的数据集已进行脱敏处理则选择“是”；若提供的数据集未进行脱敏处理则选择“否”。',
+  desensitizationSituation:
+    '提示：若提供的数据集已进行脱敏处理则选择“是”；若提供的数据集未进行脱敏处理则选择“否”。',
   desensitizationMethod:
     '提示: 1.替换脱敏：指将数据集中的敏感信息替换为其他值或占位符的过程。例如，在电话号码中，可以将区号或后四位数字替换为特定的数字或星号（*）。 2.加密脱敏：指通过加密技术来保护敏感数据的过程。只有拥有解密密钥的人才能将密文转换回明文。 3.伪装脱敏：指通过修改数据的某些特征来隐藏其真实含义的过程。例如，可以通过在数字中添加随机噪声或改变文本数据的格式来伪装数据。 4.数据扰动：通过添加随机噪声或进行其他形式的修改来扰乱数据原始值的方法。 5.数据分割：指通过将数据集分成几个部分的过程，通常是为了满足不同的隐私、安全或合规性要求。 6.伪数据生成：指创建与原始数据集具有相似统计特性和分布，但不包含任何真实敏感信息的数据集的过程。 7.其他：除上述选项外其他的脱敏方式。',
   desensitizationOtherMethod: '请详细描述除上述选项外的脱敏方式',
@@ -375,10 +425,16 @@ export const tooltips = {
 }
 
 // 上传文件转换为字符串
-export const uploadTransform = (value: any[]) => value?.map((item) => item.response).join(',') || ''
+export const uploadTransform = (value: any[]) => {
+  if (!value?.length) {
+    return ''
+  }
+  return value?.map((item) => item.response).join(',') || ''
+}
 
 // 日期范围格式化
-export const dateRangeFormat = (value: any[]) => value?.map((item) => item?.format('YYYY-MM-DD')) || null
+export const dateRangeFormat = (value: any[]) =>
+  value?.map((item) => item?.format('YYYY-MM-DD')) || null
 
 // 模板文件提取
 const templateFilekeyName = [
@@ -400,7 +456,9 @@ export const templateFileExtract = (list: any[]) => {
         ...item,
         fileName: item?.value?.split('/').pop() || ''
       })) || []
-  const result = Object.fromEntries(templateFileList.map((item) => [item.keyName, item]))
+  const result = Object.fromEntries(
+    templateFileList.map((item) => [item.keyName, item])
+  )
   return result
 }
 

@@ -16,7 +16,9 @@ const OpenData = () => {
         rules={rules.openData.sharingType}
         options={Enum.sharingTypeEnum}
       />
-      <ProFormDependency name={['sharingType', 'sharingMethod', 'socialOpenness']}>
+      <ProFormDependency
+        name={['sharingType', 'sharingMethod', 'socialOpenness']}
+      >
         {({ sharingType, sharingMethod, socialOpenness }) => (
           <>
             {sharingType === '2' ? (

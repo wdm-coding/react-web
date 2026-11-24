@@ -12,21 +12,36 @@ import {
   ProFormUploadButton
 } from '@ant-design/pro-components'
 import { rules, Enum, tooltips, dateRangeFormat, downloadFile } from '../config'
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import CommonApi from '@/api/common'
 import { Button, Flex, Form } from 'antd'
 import useIndusTree from '../utils/useIndusTree'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import { authOperatItem } from '../types'
+import { uuid } from '@/utils/common'
+import { FormContext } from '../index.tsx'
 interface BaseDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
   templateFiles?: any
 }
-const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templateFiles = null }) => {
+const BaseData: React.FC<BaseDataProps> = ({
+  uploadOnlyId,
+  setUploadCount,
+  templateFiles = null
+}) => {
+  const { detail, setExtraParams } = useContext(FormContext)
   const formIns = Form.useFormInstance()
-  const { industryTreeData, createTreeData, industryName } = useIndusTree()
-  const [authOperatEditableKeys, setAuthOperatEditableKeys] = useState<any[]>([])
+  const {
+    industryTreeData,
+    createTreeData,
+    industryName,
+    industryList,
+    getLastLevelIndustryIds
+  } = useIndusTree()
+  const [authOperatEditableKeys, setAuthOperatEditableKeys] = useState<any[]>(
+    []
+  )
   // 被授权登记数据列表
   const authOperatColumns: ProColumns<authOperatItem>[] = [
     {
@@ -52,7 +67,10 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
         rules: rules.baseData.authOperatTimeRange,
         normalize: dateRangeFormat
       },
-      render: (_, row: authOperatItem) => (row.authOperatTimeRange?.length ? row.authOperatTimeRange.join('至') : '')
+      render: (_, row: authOperatItem) =>
+        row.authOperatTimeRange?.length
+          ? row.authOperatTimeRange.join('至')
+          : ''
     },
     {
       title: '操作',
@@ -74,7 +92,9 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
               onClick={() => {
                 const currentData = formIns?.getFieldValue('authOperatList')
                 if (currentData?.length) {
-                  const newData = currentData.filter((item) => item.id !== row.id)
+                  const newData = currentData.filter(
+                    (item) => item.id !== row.id
+                  )
                   formIns?.setFieldValue('authOperatList', newData)
                 }
               }}
@@ -107,18 +127,12 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
 
   // 行业分类改变时
   const industryChange = (value: any[]) => {
-    console.log(value)
     if (value.length > 0) {
-      createTreeData(value[0]?.value)
+      createTreeData(value)
     } else {
       createTreeData(null)
     }
   }
-
-  // 初始化授权运营情况
-  useEffect(() => {
-    authOperationStatusChange(formIns?.getFieldValue('authOperationStatus'))
-  }, [])
 
   // 覆盖地区改变时
   const coverageAreaChange = async (value: any[], selectedOptions: any[]) => {
@@ -136,6 +150,17 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
   useEffect(() => {
     formIns?.setFieldValue('industryName', industryName || '')
   }, [industryName])
+  // 行业分类改变时
+  useEffect(() => {
+    setExtraParams({ industryList })
+  }, [industryList])
+  useEffect(() => {
+    if (detail?.industryList?.length) {
+      const ids = getLastLevelIndustryIds(detail?.industryList)
+      createTreeData(ids)
+    }
+    console.log('detail', detail)
+  }, [detail])
   return (
     <>
       <ProFormCascader
@@ -150,7 +175,8 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
             children: 'children'
           },
           changeOnSelect: true,
-          onChange: (value, selectedOptions) => coverageAreaChange(value, selectedOptions)
+          onChange: (value, selectedOptions) =>
+            coverageAreaChange(value, selectedOptions)
         }}
         request={async () => {
           const { code, data } = await CommonApi.getAreaTree()
@@ -176,9 +202,7 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
         secondary
         rules={rules.baseData.industry}
         fieldProps={{
-          onChange: (value) => {
-            industryChange(value)
-          },
+          onChange: industryChange,
           popupClassName: 'industryTreeSelectPopup',
           treeData: industryTreeData,
           filterTreeNode: true,
@@ -203,7 +227,8 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
       >
         <ProFormDependency name={['industryName', 'coverageAreaName']}>
           {({ industryName, coverageAreaName }) => {
-            const usedLength = (industryName?.length || 0) + (coverageAreaName?.length || 0)
+            const usedLength =
+              (industryName?.length || 0) + (coverageAreaName?.length || 0)
             const maxLength = 148 - usedLength
             return (
               <Flex gap={12} style={{ width: '100%' }}>
@@ -239,9 +264,19 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
         options={Enum.dataRegistTypeEnum}
       />
       <ProFormDependency
-        name={['dataRegistType', 'authOperationStatus', 'authResourceDevelop', 'dataProductAndServicesType']}
+        name={[
+          'dataRegistType',
+          'authOperationStatus',
+          'authResourceDevelop',
+          'dataProductAndServicesType'
+        ]}
       >
-        {({ dataRegistType, authOperationStatus, authResourceDevelop, dataProductAndServicesType }) =>
+        {({
+          dataRegistType,
+          authOperationStatus,
+          authResourceDevelop,
+          dataProductAndServicesType
+        }) =>
           dataRegistType === '1' ? (
             <>
               <ProFormDateRangePicker
@@ -322,7 +357,11 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
                 rules={rules.baseData.authResourceDevelop}
               />
               {authResourceDevelop === '1' ? (
-                <ProForm.Item name='authOperatList' label='被授权资源信息' rules={rules.baseData.authOperatList}>
+                <ProForm.Item
+                  name='authOperatList'
+                  label='被授权资源信息'
+                  rules={rules.baseData.authOperatList}
+                >
                   <EditableProTable<authOperatItem>
                     rowKey='id'
                     columns={authOperatColumns}
@@ -331,8 +370,9 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
                     className='editableProTable'
                     recordCreatorProps={{
                       position: 'bottom',
+                      newRecordType: 'dataSource',
                       record: () => ({
-                        id: new Date().getTime() + Math.random()
+                        id: uuid()
                       }),
                       creatorButtonText: '新增一行'
                     }}
@@ -356,11 +396,16 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
                     支持上传jpg、png、pdf、jpeg格式，文件大小不能超过5M，支持上传1个文件
                     {templateFiles?.productAndServiceDetails?.value && (
                       <Button
-                        onClick={() => downloadFile(templateFiles?.productAndServiceDetails?.value)}
+                        onClick={() =>
+                          downloadFile(
+                            templateFiles?.productAndServiceDetails?.value
+                          )
+                        }
                         type='link'
                         style={{ marginLeft: 16 }}
                       >
-                        {templateFiles?.productAndServiceDetails?.fileName || ''}
+                        {templateFiles?.productAndServiceDetails?.fileName ||
+                          ''}
                       </Button>
                     )}
                   </div>
@@ -400,7 +445,9 @@ const BaseData: React.FC<BaseDataProps> = ({ uploadOnlyId, setUploadCount, templ
             支持上传jpg、png、pdf、jpeg格式，每个文件大小不能超过20M，最多支持5个
             {templateFiles?.infoSecurityAssessReport?.value && (
               <Button
-                onClick={() => downloadFile(templateFiles?.infoSecurityAssessReport?.value)}
+                onClick={() =>
+                  downloadFile(templateFiles?.infoSecurityAssessReport?.value)
+                }
                 type='link'
                 style={{ marginLeft: 16 }}
               >

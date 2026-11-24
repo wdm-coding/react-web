@@ -15,3 +15,8 @@ export const getEnvConfig = (): EnvConfig => {
   }
   return config
 }
+
+export const uuid = () => {
+  // 生成唯一 整数id
+  return crypto.randomUUID()
+}
