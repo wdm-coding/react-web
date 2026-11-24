@@ -69,11 +69,24 @@ const RegForm = ({ dataRegistId }: { dataRegistId: string }) => {
   }
   // 保存草稿
   const onSaveDraft = async () => {
+    const values = formRef.current?.getFieldsValue()
+    if (!values?.coverageArea) {
+      window.$message.error('请选择覆盖区域')
+      return
+    }
+    if (!values?.industry) {
+      window.$message.error('请选择行业')
+      return
+    }
+    if (!values?.dataRegistName) {
+      window.$message.error('请输入数据登记名称')
+      return
+    }
     const baseParams = {
-      ...formRef.current?.getFieldsValue(),
+      ...values,
+      ...extraParams,
       registerSubjectId: userInfo?.currentIns?.subjectRegistrationId || '',
-      dataRegistCode,
-      ...extraParams
+      dataRegistCode
     }
     if (dataRegistId) {
       baseParams.dataRegistId = dataRegistId
@@ -192,7 +205,12 @@ const RegForm = ({ dataRegistId }: { dataRegistId: string }) => {
             >
               重置
             </Button>
-            <Button type='primary' onClick={() => formRef.current?.submit()}>
+            <Button
+              type='primary'
+              onClick={() => {
+                formRef.current?.submit()
+              }}
+            >
               提交
             </Button>
             <Button type='default' onClick={onSaveDraft}>
