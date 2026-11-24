@@ -1,3 +1,5 @@
+import { Color } from 'antd/es/color-picker'
+
 // 字典key联合类型
 export type EnumKey = keyof typeof EnumMap
 // 是否
@@ -162,6 +164,123 @@ export const desensitizationMethodEnum = [
   { label: '数据分割', value: '5' },
   { label: '伪数据生成', value: '6' },
   { label: '其他', value: '7' }
+]
+// 审核类型
+export const regApplyTypeEnum = [
+  {
+    label: '登记通过',
+    value: 9,
+    btn: ['detail', 'seeConfim'],
+    color: '#52C41A'
+  },
+  {
+    label: '主体驳回',
+    value: -1,
+    btn: ['detail'],
+    color: '#FF4D4F'
+  },
+  {
+    label: '退回补正',
+    value: -5,
+    btn: ['edit', 'detail'],
+    color: '#FF4D4F'
+  },
+  {
+    label: '不通过',
+    value: 11,
+    btn: ['detail'],
+    color: '#FF4D4F'
+  },
+  {
+    label: '制证',
+    value: 8,
+    btn: ['detail'],
+    color: '#52C41A'
+  },
+  {
+    label: '公示挂起',
+    value: 10,
+    btn: ['detail'],
+    color: '#52C41A'
+  },
+  {
+    label: '注销成功',
+    value: -7,
+    btn: ['detail'],
+    color: '#FF4D4F'
+  },
+  {
+    label: '已撤销',
+    value: -3,
+    btn: ['detail'],
+    color: '#FF4D4F'
+  },
+  {
+    label: '已作废',
+    value: -4,
+    btn: ['detail'],
+    color: '#FF4D4F'
+  },
+  {
+    label: '草稿',
+    value: -8,
+    btn: ['edit', 'delete'],
+    color: '#000'
+  },
+  {
+    label: '主体审核',
+    value: 1,
+    btn: ['detail', 'cancelReg'],
+    color: '#52C41A'
+  },
+  {
+    label: '已提交',
+    value: -6,
+    btn: ['detail', 'cancelReg'],
+    color: '#52C41A'
+  },
+  {
+    label: '待受理',
+    value: 2,
+    btn: ['detail', 'cancelReg'],
+    color: '#1677FF'
+  },
+  {
+    label: '受理中',
+    value: 3,
+    btn: ['detail', 'cancelReg'],
+    color: '#52C41A'
+  },
+  {
+    label: '拒绝登记',
+    value: -2,
+    btn: ['detail', 'cancelReg'],
+    color: '#FF4D4F'
+  },
+  {
+    label: '待审批',
+    value: 4,
+    btn: ['detail', 'cancelReg'],
+    color: '#52C41A'
+  },
+  {
+    label: '审批中',
+    value: 5,
+    btn: ['detail'],
+    color: '#52C41A'
+  },
+  {
+    label: '复审中',
+    value: 6,
+    btn: ['detail'],
+    color: '#52C41A'
+  },
+  {
+    label: '公示中',
+    value: 7,
+    btn: ['detail', 'cancelReg'],
+    color: '#52C41A'
+  }
 ]
 const EnumMap = {
   whetherEnum,

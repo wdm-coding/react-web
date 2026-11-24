@@ -15,5 +15,11 @@ class RegApplyApi {
   // 登记申请提交或保存草稿
   @Post('registration/firstRegistration')
   static submitOrSaveRegApplyDraft: RequestFn<any, any>
+  // 删除登记申请草稿
+  @Post('registration/deleteDraft')
+  static deleteRegApplyDraft: RequestFn<{ dataRegistId: string }, Response<any>>
+  // 撤销登记申请
+  @Post('cancelData/withdrawDataRegistration')
+  static cancelRegApply: RequestFn<{ dataRegistId: string }, Response<any>>
 }
 export default RegApplyApi
