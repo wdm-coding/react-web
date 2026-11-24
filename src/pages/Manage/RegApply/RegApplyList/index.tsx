@@ -193,7 +193,11 @@ const RegApplyList = () => {
                     <Button
                       key='create'
                       type='primary'
-                      onClick={() => navigate('/manage/firstReg')}
+                      onClick={() =>
+                        navigate('/manage/firstReg', {
+                          state: { regApproType: activeKey }
+                        })
+                      }
                     >
                       申请{getEnumLabel('regApproTypeEnum', activeKey)}
                     </Button>,

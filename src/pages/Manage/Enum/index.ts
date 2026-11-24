@@ -19,19 +19,23 @@ export const regApproTypeEnum = [
   },
   {
     label: '变更登记',
-    value: '2'
+    value: '2',
+    subTitle: '变更'
   },
   {
     label: '更正登记',
-    value: '3'
+    value: '3',
+    subTitle: '更正'
   },
   {
     label: '注销登记',
-    value: '4'
+    value: '4',
+    subTitle: '注销'
   },
   {
     label: '续展登记',
-    value: '5'
+    value: '5',
+    subTitle: '续展'
   }
 ]
 // 数据登记类型

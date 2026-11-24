@@ -21,5 +21,8 @@ class RegApplyApi {
   // 撤销登记申请
   @Post('cancelData/withdrawDataRegistration')
   static cancelRegApply: RequestFn<{ dataRegistId: string }, Response<any>>
+  // 获取可操作的登记数据
+  @Post('registration/screeningData')
+  static getScreeningData: RequestFn<any, Response<any>>
 }
 export default RegApplyApi

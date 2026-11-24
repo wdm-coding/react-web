@@ -12,13 +12,22 @@ import { useEffect, useMemo, useRef, useState, createContext } from 'react'
 import FileApi from '@/api/file'
 import regApplyApi from '@/api/regApply'
 import { useRequest } from '@/hooks/useRequest'
-import { Button, Flex } from 'antd'
+import { Button, Descriptions, Flex } from 'antd'
 import { templateFileExtract, initialValues } from './config'
 import { submitTransform, getFullFieldParams } from './utils/index'
 import { useNavigate } from 'react-router-dom'
 import useModal from '@/hooks/useModal'
+import { regApproTypeEnum } from '@/pages/Manage/Enum'
+import UpdateReason from './group/UpdateReason'
+import UpdateInfo from './group/UpdateInfo'
 export const FormContext = createContext(null)
-const RegForm = ({ dataRegistId }: { dataRegistId: string }) => {
+const RegForm = ({
+  dataRegistId,
+  regApproType
+}: {
+  dataRegistId: string
+  regApproType: string
+}) => {
   const navigate = useNavigate()
   const { userInfo } = useModal('user')
   const [detail, setDetail] = useState<any>(null)
@@ -116,6 +125,12 @@ const RegForm = ({ dataRegistId }: { dataRegistId: string }) => {
       fillForm()
     }
   }, [dataRegistId])
+  const regApproTypeSubTitle = useMemo(
+    () =>
+      regApproTypeEnum.find((item) => item.value === regApproType)?.subTitle ||
+      '',
+    [regApproType]
+  )
   return (
     <FormContext.Provider value={{ detail, extraParams, setExtraParams }}>
       <div className={styles.regFormContainer}>
@@ -132,69 +147,94 @@ const RegForm = ({ dataRegistId }: { dataRegistId: string }) => {
           initialValues={initialValues}
           submitter={false}
         >
-          <ProForm.Group title={groupTitle('数据基本信息')}>
-            <BaseData
-              uploadOnlyId={uploadOnlyId}
-              setUploadCount={setUploadCount}
-              templateFiles={{
-                productAndServiceDetails:
-                  templateFileRecord?.productAndServiceDetails,
-                infoSecurityAssessReport:
-                  templateFileRecord?.infoSecurityAssessReport
-              }}
-            />
-          </ProForm.Group>
-          <ProForm.Group title={groupTitle('委托代理信息')}>
-            <ProxyData
-              uploadOnlyId={uploadOnlyId}
-              setUploadCount={setUploadCount}
-              templateFiles={{
-                entrustedAgentAgree: templateFileRecord?.entrustedAgentAgree
-              }}
-            />
-          </ProForm.Group>
-          <ProForm.Group title={groupTitle('数据存储信息')}>
-            <StorageData
-              uploadOnlyId={uploadOnlyId}
-              setUploadCount={setUploadCount}
-              templateFiles={{
-                depositProofDocument: templateFileRecord?.depositProofDocument
-              }}
-            />
-          </ProForm.Group>
-          <ProForm.Group title={groupTitle('数据场景说明')}>
-            <SceneData />
-          </ProForm.Group>
-          <ProForm.Group title={groupTitle('数据共享开放信息')}>
-            <OpenData />
-          </ProForm.Group>
-          <ProForm.Group title={groupTitle('共有数据信息')}>
-            <ShareData
-              uploadOnlyId={uploadOnlyId}
-              setUploadCount={setUploadCount}
-            />
-          </ProForm.Group>
-          <ProForm.Group title={groupTitle('数据目录信息')}>
-            <DirecData
-              uploadOnlyId={uploadOnlyId}
-              setUploadCount={setUploadCount}
-              templateFiles={{
-                demandFile2017: templateFileRecord?.demandFile2017,
-                demandFile2022: templateFileRecord?.demandFile2022,
-                demandFile: templateFileRecord?.demandFile,
-                sampleData: templateFileRecord?.sampleData
-              }}
-            />
-          </ProForm.Group>
-          <ProForm.Group title={groupTitle('数据合规性来源及承诺')}>
-            <DataSource
-              uploadOnlyId={uploadOnlyId}
-              setUploadCount={setUploadCount}
-              templateFiles={{
-                dataSourceCommitment: templateFileRecord?.dataSourceCommitment
-              }}
-            />
-          </ProForm.Group>
+          {['2', '3', '4', '5'].includes(regApproType) ? (
+            <>
+              <ProForm.Group title={groupTitle(`${regApproTypeSubTitle}数据`)}>
+                <UpdateInfo />
+              </ProForm.Group>
+              <ProForm.Group title={groupTitle(`${regApproTypeSubTitle}原因`)}>
+                <UpdateReason
+                  uploadOnlyId={uploadOnlyId}
+                  setUploadCount={setUploadCount}
+                  templateFiles={{
+                    productAndServiceDetails:
+                      templateFileRecord?.productAndServiceDetails,
+                    infoSecurityAssessReport:
+                      templateFileRecord?.infoSecurityAssessReport
+                  }}
+                />
+              </ProForm.Group>
+            </>
+          ) : null}
+          {['1', '2', '3'].includes(regApproType) || !regApproType ? (
+            <>
+              <ProForm.Group title={groupTitle('数据基本信息')}>
+                <BaseData
+                  uploadOnlyId={uploadOnlyId}
+                  setUploadCount={setUploadCount}
+                  templateFiles={{
+                    productAndServiceDetails:
+                      templateFileRecord?.productAndServiceDetails,
+                    infoSecurityAssessReport:
+                      templateFileRecord?.infoSecurityAssessReport
+                  }}
+                />
+              </ProForm.Group>
+              <ProForm.Group title={groupTitle('委托代理信息')}>
+                <ProxyData
+                  uploadOnlyId={uploadOnlyId}
+                  setUploadCount={setUploadCount}
+                  templateFiles={{
+                    entrustedAgentAgree: templateFileRecord?.entrustedAgentAgree
+                  }}
+                />
+              </ProForm.Group>
+              <ProForm.Group title={groupTitle('数据存储信息')}>
+                <StorageData
+                  uploadOnlyId={uploadOnlyId}
+                  setUploadCount={setUploadCount}
+                  templateFiles={{
+                    depositProofDocument:
+                      templateFileRecord?.depositProofDocument
+                  }}
+                />
+              </ProForm.Group>
+              <ProForm.Group title={groupTitle('数据场景说明')}>
+                <SceneData />
+              </ProForm.Group>
+              <ProForm.Group title={groupTitle('数据共享开放信息')}>
+                <OpenData />
+              </ProForm.Group>
+              <ProForm.Group title={groupTitle('共有数据信息')}>
+                <ShareData
+                  uploadOnlyId={uploadOnlyId}
+                  setUploadCount={setUploadCount}
+                />
+              </ProForm.Group>
+              <ProForm.Group title={groupTitle('数据目录信息')}>
+                <DirecData
+                  uploadOnlyId={uploadOnlyId}
+                  setUploadCount={setUploadCount}
+                  templateFiles={{
+                    demandFile2017: templateFileRecord?.demandFile2017,
+                    demandFile2022: templateFileRecord?.demandFile2022,
+                    demandFile: templateFileRecord?.demandFile,
+                    sampleData: templateFileRecord?.sampleData
+                  }}
+                />
+              </ProForm.Group>
+              <ProForm.Group title={groupTitle('数据合规性来源及承诺')}>
+                <DataSource
+                  uploadOnlyId={uploadOnlyId}
+                  setUploadCount={setUploadCount}
+                  templateFiles={{
+                    dataSourceCommitment:
+                      templateFileRecord?.dataSourceCommitment
+                  }}
+                />
+              </ProForm.Group>
+            </>
+          ) : null}
         </ProForm>
         <div style={{ height: 40 }}></div>
         <div className={styles.customSubmitter}>

@@ -170,7 +170,6 @@ const BaseData: React.FC<BaseDataProps> = ({
       const ids = getLastLevelIndustryIds(detail?.industryList)
       createTreeData(ids)
     }
-    console.log('detail', detail)
   }, [detail])
   return (
     <>

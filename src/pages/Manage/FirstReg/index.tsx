@@ -8,7 +8,9 @@ const FirstReg = () => {
   const location = useLocation()
   const { dataRegistId, regApproType } = location?.state || {}
   // regApproType 不存在时弹出登记须知
-  const [mattersOpen, setMattersOpen] = useState(!regApproType)
+  const [mattersOpen, setMattersOpen] = useState(
+    regApproType === '1' || !regApproType
+  )
   return (
     <PageContainer
       title='登记申请'
@@ -20,7 +22,7 @@ const FirstReg = () => {
       }
     >
       <div className={styles.firstRegWrapper}>
-        <RegForm dataRegistId={dataRegistId} />
+        <RegForm dataRegistId={dataRegistId} regApproType={regApproType} />
         <RegMatters open={mattersOpen} onClose={() => setMattersOpen(false)} />
       </div>
     </PageContainer>
