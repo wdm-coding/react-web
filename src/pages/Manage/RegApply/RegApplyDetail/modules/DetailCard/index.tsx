@@ -7,9 +7,9 @@ interface DetailCardProps {
   columns: {
     key: string
     label: string
-    content?: string | number | ReactNode
     span?: number
     visible?: (record: any) => boolean
+    render?: (record: any) => ReactNode
   }[]
 }
 const DetailCard = ({ title, detailData, columns }: DetailCardProps) => {
@@ -21,7 +21,7 @@ const DetailCard = ({ title, detailData, columns }: DetailCardProps) => {
       style={{ width: '100%', borderRadius: 0 }}
     >
       {Object.keys(detailData || {}).length > 0 && columns.length > 0 ? (
-        <Row gutter={[16, 16]}>
+        <Row gutter={[10, 15]}>
           {columns.map(
             (item) =>
               (item.visible?.(detailData) === true || !item.visible) && (
@@ -29,7 +29,9 @@ const DetailCard = ({ title, detailData, columns }: DetailCardProps) => {
                   <Flex>
                     <div className={styles.title}>{item.label}：</div>
                     <div className={styles.content}>
-                      {item?.content || detailData?.[item.key] || '-'}
+                      {item?.render
+                        ? item.render(detailData) || '-'
+                        : detailData?.[item.key] || '-'}
                     </div>
                   </Flex>
                 </Col>

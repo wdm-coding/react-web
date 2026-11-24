@@ -9,7 +9,7 @@ const RegApplyDetail = () => {
   const location = useLocation()
   const { dataRegistId, regApproType } = location?.state || {}
   console.log(dataRegistId, regApproType)
-  const { data: detail, loading } = useRequest(() =>
+  const { data: detail } = useRequest(() =>
     regApplyApi.getRegApplyDetail({
       dataRegistId
     })
