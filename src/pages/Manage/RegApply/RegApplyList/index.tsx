@@ -194,7 +194,7 @@ const RegApplyList = () => {
                       key='create'
                       type='primary'
                       onClick={() =>
-                        navigate('/manage/firstReg', {
+                        navigate('/manage/firstReg/add', {
                           state: { regApproType: activeKey }
                         })
                       }
