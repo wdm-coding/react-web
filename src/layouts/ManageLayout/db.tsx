@@ -48,11 +48,11 @@ const siderMenus = [
     children: [
       {
         label: '个人基本信息',
-        key: '/manage/personAccount/personBasicInfo'
+        key: '/manage/personAccount/personInfo'
       },
       {
         label: '申请邀请记录',
-        key: '/manage/personAccount/applyInviteRecord'
+        key: '/manage/personAccount/personApplyRecord'
       }
     ]
   },
@@ -87,7 +87,7 @@ const siderMenus = [
       },
       {
         label: '申请邀请记录',
-        key: '/manage/userManage/applyInviteRecord'
+        key: '/manage/userManage/applyRecord'
       }
     ]
   },

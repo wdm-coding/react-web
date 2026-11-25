@@ -216,11 +216,41 @@ export const list: RouterItem[] = [
         ]
       },
       {
+        path: 'personAccount',
+        name: 'PersonAccount',
+        componentPath: 'Outlet',
+        icon: 'person-info',
+        title: '个人信息',
+        children: [
+          {
+            path: 'personInfo',
+            name: 'PersonInfo',
+            componentPath: '/Manage/PersonInfo/index.tsx',
+            icon: 'person-info',
+            title: '个人信息'
+          },
+          {
+            path: 'personApplyRecord',
+            name: 'PersonApplyRecord',
+            componentPath: '/Manage/UserManage/ApplyRecord/index.tsx',
+            icon: 'apply-record',
+            title: '申请邀请记录'
+          }
+        ]
+      },
+      {
+        path: 'regSubjectInfo',
+        name: 'RegSubjectInfo',
+        componentPath: '/Manage/RegSubjectInfo/index.tsx',
+        icon: 'reg-subject-info',
+        title: '登记主体信息'
+      },
+      {
         path: 'approvalManage',
         name: 'ApprovalManage',
         componentPath: 'Outlet',
         icon: 'approval-manage',
-        title: '业务审批待办',
+        title: '审批待办',
         children: [
           {
             path: 'todoApproval',
@@ -235,6 +265,29 @@ export const list: RouterItem[] = [
             componentPath: '/Manage/ApprovalManage/CompleteApproval/index.tsx',
             icon: 'complete-approval',
             title: '我的办结'
+          }
+        ]
+      },
+      {
+        path: 'userManage',
+        name: 'UserManage',
+        componentPath: 'Outlet',
+        icon: 'user-manage',
+        title: '用户管理',
+        children: [
+          {
+            path: 'instUserList',
+            name: 'InstUserList',
+            componentPath: '/Manage/UserManage/InstUserList/index.tsx',
+            icon: 'inst-user-list',
+            title: '机构用户管理'
+          },
+          {
+            path: 'applyRecord',
+            name: 'ApplyRecord',
+            componentPath: '/Manage/UserManage/ApplyRecord/index.tsx',
+            icon: 'apply-record',
+            title: '申请邀请记录'
           }
         ]
       },
