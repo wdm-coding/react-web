@@ -170,10 +170,10 @@ export const list: RouterItem[] = [
             title: '登记数据申请'
           },
           {
-            path: 'regApplyData',
-            name: 'RegApplyData',
-            componentPath: '/Manage/RegApply/RegApplyData/index.tsx',
-            icon: 'reg-apply-data',
+            path: 'regDataQuery',
+            name: 'RegDataQuery',
+            componentPath: '/Manage/RegApply/RegDataQuery/index.tsx',
+            icon: 'reg-query',
             title: '登记数据查询'
           },
           {
@@ -212,6 +212,29 @@ export const list: RouterItem[] = [
             componentPath: '/Manage/Objection/MyReceive/index.tsx',
             icon: 'my-receive',
             title: '我接收的'
+          }
+        ]
+      },
+      {
+        path: 'approvalManage',
+        name: 'ApprovalManage',
+        componentPath: 'Outlet',
+        icon: 'approval-manage',
+        title: '业务审批待办',
+        children: [
+          {
+            path: 'todoApproval',
+            name: 'TodoApproval',
+            componentPath: '/Manage/ApprovalManage/TodoApproval/index.tsx',
+            icon: 'todo-approval',
+            title: '我的待办'
+          },
+          {
+            path: 'completeApproval',
+            name: 'CompleteApproval',
+            componentPath: '/Manage/ApprovalManage/CompleteApproval/index.tsx',
+            icon: 'complete-approval',
+            title: '我的办结'
           }
         ]
       },

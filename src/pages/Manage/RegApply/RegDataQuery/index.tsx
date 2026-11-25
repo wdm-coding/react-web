@@ -22,7 +22,7 @@ import icon2 from '@/assets/images/manage/icon2.png'
 import EllipsisText from '@/components/EllipsisText'
 import useTableScroll from '@/hooks/useTableScroll'
 
-const RegApplyData = () => {
+const RegDataQuery = () => {
   const actionRef = useRef<ActionType>(null)
   const { scroll, updateScrollY } = useTableScroll(1500)
   const navigate = useNavigate()
@@ -96,7 +96,7 @@ const RegApplyData = () => {
     {
       title: '登记数据类型',
       dataIndex: 'dataRegistType',
-      width: 140,
+      width: 180,
       valueType: 'select',
       fieldProps: {
         options: dataRegistTypeEnum
@@ -190,11 +190,11 @@ const RegApplyData = () => {
   ]
   return (
     <PageContainer title='登记数据查询'>
-      <div className={styles.regApplyDataWrapper}>
+      <div className={styles.regDataQueryWrapper}>
         <div className={styles.content}>
           <ProTable<RegDataItem>
             actionRef={actionRef}
-            name='regApplyData'
+            name='regDataQuery'
             rowKey='dataRegistId'
             columns={regDataColumns}
             request={(params, filters) =>
@@ -227,4 +227,4 @@ const RegApplyData = () => {
     </PageContainer>
   )
 }
-export default RegApplyData
+export default RegDataQuery

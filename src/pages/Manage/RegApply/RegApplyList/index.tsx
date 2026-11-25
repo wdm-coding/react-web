@@ -109,7 +109,7 @@ const RegApplyList = () => {
     {
       title: '登记数据类型',
       dataIndex: 'dataRegistType',
-      width: 160,
+      width: 180,
       valueType: 'select',
       fieldProps: {
         options: dataRegistTypeEnum
