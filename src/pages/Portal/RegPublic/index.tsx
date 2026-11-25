@@ -6,7 +6,10 @@ import { GANSU_AREA_CODE } from '@/api/portal/common'
 import useAuth from '@/hooks/useAuth'
 import useModal from '@/hooks/useModal'
 import bannerBg from '@/assets/images/portal/rg_bg_01.png'
-import FilterConditions, { DEFAULT_FILTERS, type RegPublicFilters } from './modules/FilterConditions'
+import FilterConditions, {
+  DEFAULT_FILTERS,
+  type RegPublicFilters
+} from './modules/FilterConditions'
 import PublicityTable from './modules/PublicityTable'
 import ObjectionModal from './modules/ObjectionModal'
 import styles from './index.module.scss'
@@ -26,7 +29,9 @@ const RegPublic = () => {
   const [pageSize, setPageSize] = useState(10)
   const [loading, setLoading] = useState(false)
   const [objectionOpen, setObjectionOpen] = useState(false)
-  const [objectionRecord, setObjectionRecord] = useState<RegPublicItem | null>(null)
+  const [objectionRecord, setObjectionRecord] = useState<RegPublicItem | null>(
+    null
+  )
 
   // 公示列表
   useEffect(() => {
@@ -39,7 +44,9 @@ const RegPublic = () => {
           pageSize,
           dataRegistName: queryKeyword,
           dataRegistType: filters.dataRegistType,
-          coverageArea: filters.coverageArea ? JSON.stringify([GANSU_AREA_CODE, filters.coverageArea]) : null,
+          coverageArea: filters.coverageArea
+            ? JSON.stringify([GANSU_AREA_CODE, filters.coverageArea])
+            : null,
           industry: filters.industry,
           sortDirection: 'ASC',
           sortField: 'CREATE_TIME'
@@ -88,7 +95,10 @@ const RegPublic = () => {
 
   return (
     <div className={styles.container}>
-      <div className={styles.bg} style={{ backgroundImage: `url(${bannerBg})` }} />
+      <div
+        className={styles.bg}
+        style={{ backgroundImage: `url(${bannerBg})` }}
+      />
       <div className={styles.box}>
         <div className={styles.head}>
           <div className={styles.title}>

@@ -55,10 +55,17 @@ const RegQueryDetail = () => {
             </div>
           ) : detail ? (
             <>
-              <DetailHeader name={detail.dataRegistName} dataRegistType={detail.dataRegistType} />
+              <DetailHeader
+                name={detail.dataRegistName}
+                dataRegistType={detail.dataRegistType}
+              />
               <DetailDescriptions detail={detail} />
               <div className={styles.button}>
-                <Button type='primary' className={styles.back} onClick={() => navigate(-1)}>
+                <Button
+                  type='primary'
+                  className={styles.back}
+                  onClick={() => navigate(-1)}
+                >
                   返回资源列表
                 </Button>
               </div>

@@ -19,7 +19,13 @@ interface Props {
 }
 
 /** 手工录入查验表单 */
-const ManualFormPanel = ({ form, submitting, captcha, onRefreshCaptcha, onSubmit }: Props) => (
+const ManualFormPanel = ({
+  form,
+  submitting,
+  captcha,
+  onRefreshCaptcha,
+  onSubmit
+}: Props) => (
   <div className={styles.formWrap}>
     <Form form={form} layout='vertical' onFinish={onSubmit}>
       <Row gutter={16} align='bottom'>
@@ -33,7 +39,11 @@ const ManualFormPanel = ({ form, submitting, captcha, onRefreshCaptcha, onSubmit
           </Form.Item>
         </Col>
         <Col xs={24} sm={12} lg={5}>
-          <Form.Item label='登记名称' name='dataRegistName' rules={[{ required: true, message: '请输入登记名称！' }]}>
+          <Form.Item
+            label='登记名称'
+            name='dataRegistName'
+            rules={[{ required: true, message: '请输入登记名称！' }]}
+          >
             <Input placeholder='登记名称' />
           </Form.Item>
         </Col>
@@ -47,7 +57,11 @@ const ManualFormPanel = ({ form, submitting, captcha, onRefreshCaptcha, onSubmit
           </Form.Item>
         </Col>
         <Col xs={24} sm={12} lg={5}>
-          <Form.Item label='验证码' name='verificationCode' rules={[{ required: true, message: '请输入验证码!' }]}>
+          <Form.Item
+            label='验证码'
+            name='verificationCode'
+            rules={[{ required: true, message: '请输入验证码!' }]}
+          >
             <CaptchaField captcha={captcha} onRefresh={onRefreshCaptcha} />
           </Form.Item>
         </Col>
@@ -55,7 +69,12 @@ const ManualFormPanel = ({ form, submitting, captcha, onRefreshCaptcha, onSubmit
           <Button type='primary' htmlType='submit' loading={submitting}>
             立即查询
           </Button>
-          <Button htmlType='button' style={{ marginLeft: 16 }} loading={submitting} onClick={() => form.resetFields()}>
+          <Button
+            htmlType='button'
+            style={{ marginLeft: 16 }}
+            loading={submitting}
+            onClick={() => form.resetFields()}
+          >
             重置
           </Button>
         </Col>

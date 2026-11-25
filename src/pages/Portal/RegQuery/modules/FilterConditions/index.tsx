@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react'
-import FilterPanel, { type FilterOption, type FilterRow } from '@/pages/Portal/components/FilterPanel'
-import PortalCommonApi, { GANSU_AREA_CODE, type PortalAreaItem } from '@/api/portal/common'
+import FilterPanel, {
+  type FilterOption,
+  type FilterRow
+} from '@/pages/Portal/components/FilterPanel'
+import PortalCommonApi, {
+  GANSU_AREA_CODE,
+  type PortalAreaItem
+} from '@/api/portal/common'
 import { DATA_REGIST_TYPE_OPTIONS } from '@/dict'
 
 /** 资源查询条件 */
@@ -39,7 +45,9 @@ const FilterConditions = ({ value, onChange }: Props) => {
           PortalCommonApi.getIndustryList()
         ])
         if (ignore) return
-        const gansu = areaRes?.data?.find((item: PortalAreaItem) => item.code === GANSU_AREA_CODE)
+        const gansu = areaRes?.data?.find(
+          (item: PortalAreaItem) => item.code === GANSU_AREA_CODE
+        )
         setAreaOptions(
           (gansu?.children ?? []).map((item) => ({
             label: item.name,
@@ -48,7 +56,9 @@ const FilterConditions = ({ value, onChange }: Props) => {
         )
         setIndustryOptions(
           (industryRes?.data ?? []).map((item) => ({
-            label: item.successCount ? `${item.name}(${item.successCount})` : item.name,
+            label: item.successCount
+              ? `${item.name}(${item.successCount})`
+              : item.name,
             value: item.industryId
           }))
         )

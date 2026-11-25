@@ -15,7 +15,13 @@ interface Props {
 const CaptchaField = ({ captcha, onRefresh, value, onChange }: Props) => (
   <div className={styles.captcha}>
     <Input placeholder='验证码' value={value} onChange={onChange} />
-    {captcha && <img src={`data:image/jpeg;base64,${captcha}`} alt='验证码' onClick={onRefresh} />}
+    {captcha && (
+      <img
+        src={`data:image/jpeg;base64,${captcha}`}
+        alt='验证码'
+        onClick={onRefresh}
+      />
+    )}
   </div>
 )
 

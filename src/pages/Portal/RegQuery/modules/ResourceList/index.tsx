@@ -15,7 +15,15 @@ interface Props {
 }
 
 /** 资源查询结果列表：卡片式列表 + 分页 */
-const ResourceList = ({ list, loading = false, pageNum, pageSize, total, onPageChange, onItemClick }: Props) => (
+const ResourceList = ({
+  list,
+  loading = false,
+  pageNum,
+  pageSize,
+  total,
+  onPageChange,
+  onItemClick
+}: Props) => (
   <div className={styles.listBox}>
     <div className={styles.title}>
       共有<span className={styles.number}>{total}</span>条数据资源
@@ -36,12 +44,20 @@ const ResourceList = ({ list, loading = false, pageNum, pageSize, total, onPageC
       renderItem={(item) => {
         const introduction = item.dataContentIntroduction || '-'
         return (
-          <List.Item className={styles.listItem} onClick={() => onItemClick?.(item)}>
+          <List.Item
+            className={styles.listItem}
+            onClick={() => onItemClick?.(item)}
+          >
             <div className={styles.itemMain}>
               <div className={styles.itemTitle}>
                 <span className={styles.itemName}>{item.dataRegistName}</span>
-                <Tag variant='filled' color={item.dataRegistType === '1' ? 'purple' : 'blue'} className={styles.tag}>
-                  {DATA_REGIST_TYPE_MAP[item.dataRegistType] ?? item.dataRegistType}
+                <Tag
+                  variant='filled'
+                  color={item.dataRegistType === '1' ? 'purple' : 'blue'}
+                  className={styles.tag}
+                >
+                  {DATA_REGIST_TYPE_MAP[item.dataRegistType] ??
+                    item.dataRegistType}
                 </Tag>
               </div>
               <div className={styles.itemDesc}>
@@ -52,13 +68,19 @@ const ResourceList = ({ list, loading = false, pageNum, pageSize, total, onPageC
                   color='#ffffff'
                   styles={{
                     root: { maxWidth: 'none' },
-                    container: { width: 'min(1046px, 70vw)', padding: '12px 16px', lineHeight: '22px' }
+                    container: {
+                      width: 'min(1046px, 70vw)',
+                      padding: '12px 16px',
+                      lineHeight: '22px'
+                    }
                   }}
                 >
                   <div className={styles.ellipsis}>{introduction}</div>
                 </Tooltip>
               </div>
-              <div className={styles.itemDesc}>登记主体：{item.institutionName}</div>
+              <div className={styles.itemDesc}>
+                登记主体：{item.institutionName}
+              </div>
             </div>
           </List.Item>
         )

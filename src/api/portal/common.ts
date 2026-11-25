@@ -27,11 +27,17 @@ export interface PortalApiResponse<T> {
 class PortalCommonApi {
   // 登记地区（甘肃省及下辖地区）
   @Post('common/portal/area')
-  static getPortalAreaList: RequestFn<undefined, PortalApiResponse<PortalAreaItem[]>>
+  static getPortalAreaList: RequestFn<
+    undefined,
+    PortalApiResponse<PortalAreaItem[]>
+  >
 
   // 行业列表
   @Post('common/industryList')
-  static getIndustryList: RequestFn<undefined, PortalApiResponse<PortalIndustryItem[]>>
+  static getIndustryList: RequestFn<
+    undefined,
+    PortalApiResponse<PortalIndustryItem[]>
+  >
 }
 
 export default PortalCommonApi

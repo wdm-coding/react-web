@@ -15,7 +15,11 @@ const DetailHeader = ({ name, dataRegistType }: Props) => (
     <img className={styles.icon} src={resourceIcon} alt='' />
     <span>{name || '-'}</span>
     {dataRegistType && (
-      <Tag variant='filled' color={dataRegistType === '1' ? 'purple' : 'blue'} className={styles.tag}>
+      <Tag
+        variant='filled'
+        color={dataRegistType === '1' ? 'purple' : 'blue'}
+        className={styles.tag}
+      >
         {DATA_REGIST_TYPE_MAP[dataRegistType] ?? dataRegistType}
       </Tag>
     )}

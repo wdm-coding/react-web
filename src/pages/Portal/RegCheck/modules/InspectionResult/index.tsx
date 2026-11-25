@@ -9,7 +9,8 @@ interface Props {
   onClose: () => void
 }
 
-const formatTime = (value?: string) => (value ? dayjs(value).format('YYYY-MM-DD HH:mm:ss') : '-')
+const formatTime = (value?: string) =>
+  value ? dayjs(value).format('YYYY-MM-DD HH:mm:ss') : '-'
 
 /** 登记结果查验弹窗 */
 const InspectionResult = ({ open, result, onClose }: Props) => {
@@ -30,7 +31,9 @@ const InspectionResult = ({ open, result, onClose }: Props) => {
       title={
         <div>
           查验结果：{success ? '查询成功' : '未查到登记确认单'}
-          <span className={styles.subTitle}>查验时间：{formatTime(result?.inspectionTime)}</span>
+          <span className={styles.subTitle}>
+            查验时间：{formatTime(result?.inspectionTime)}
+          </span>
         </div>
       }
     >

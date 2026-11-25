@@ -62,11 +62,17 @@ export interface ResourceDetailQuery {
 class RegQueryApi {
   // 资源查询列表
   @Post('unifiedPortal/dataList')
-  static getResourceList: RequestFn<ResourceListQuery, PortalApiResponse<ResourcePageResult>>
+  static getResourceList: RequestFn<
+    ResourceListQuery,
+    PortalApiResponse<ResourcePageResult>
+  >
 
   // 资源详情
   @Post('unifiedPortal/dataDetails')
-  static getResourceDetail: RequestFn<ResourceDetailQuery, PortalApiResponse<ResourceDetail>>
+  static getResourceDetail: RequestFn<
+    ResourceDetailQuery,
+    PortalApiResponse<ResourceDetail>
+  >
 }
 
 export default RegQueryApi

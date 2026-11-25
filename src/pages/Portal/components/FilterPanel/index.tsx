@@ -27,7 +27,9 @@ const FilterPanel = ({ rows, allLabel = '全部', className }: Props) => {
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <div className={`${styles.categoryBox} ${expanded ? styles.expanded : ''} ${className ?? ''}`}>
+    <div
+      className={`${styles.categoryBox} ${expanded ? styles.expanded : ''} ${className ?? ''}`}
+    >
       <div className={styles.category}>
         {rows.map((row) => (
           <div className={styles.row} key={row.key}>
@@ -55,7 +57,10 @@ const FilterPanel = ({ rows, allLabel = '全部', className }: Props) => {
           </div>
         ))}
       </div>
-      <div className={styles.expandBtn} onClick={() => setExpanded((prev) => !prev)}>
+      <div
+        className={styles.expandBtn}
+        onClick={() => setExpanded((prev) => !prev)}
+      >
         {expanded ? '收起' : '展开'}
       </div>
     </div>

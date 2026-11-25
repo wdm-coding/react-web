@@ -4,7 +4,9 @@ import type { UploadProps } from 'antd'
 import RegCheckApi, { type DataInspectionResult } from '@/api/portal/regCheck'
 import bannerBg from '@/assets/images/portal/rc_bg_01.png'
 import InspectionResult from './modules/InspectionResult'
-import ManualFormPanel, { type ManualFormValues } from './modules/ManualFormPanel'
+import ManualFormPanel, {
+  type ManualFormValues
+} from './modules/ManualFormPanel'
 import FileFormPanel, { type FileFormValues } from './modules/FileFormPanel'
 import styles from './index.module.scss'
 
@@ -49,7 +51,10 @@ const RegCheck = () => {
   const submitInspection = async (formData: FormData) => {
     setSubmitting(true)
     try {
-      const res = await RegCheckApi.dataInspection(formData, sessionStorage.getItem('imgCaptchaId') || '')
+      const res = await RegCheckApi.dataInspection(
+        formData,
+        sessionStorage.getItem('imgCaptchaId') || ''
+      )
       if (!res?.data) {
         window.$message.error('数据检查失败')
         refreshCaptcha()
@@ -77,7 +82,8 @@ const RegCheck = () => {
 
   // 文件上传查验提交
   const handleFileSubmit = (values: FileFormValues) => {
-    const response = values.ofdFile?.[0]?.response as { resultUrl?: string } | undefined
+    const response = values.ofdFile?.[0]?.response as
+      { resultUrl?: string } | undefined
     if (!response?.resultUrl) {
       window.$message.error('文件上传未完成，请稍后重试')
       return
@@ -107,14 +113,22 @@ const RegCheck = () => {
   }
 
   // 自定义文件上传请求
-  const uploadOfd: UploadProps['customRequest'] = async ({ file, onSuccess, onError }) => {
+  const uploadOfd: UploadProps['customRequest'] = async ({
+    file,
+    onSuccess,
+    onError
+  }) => {
     if (!dataRegistCode) {
       window.$message.error('上传目录初始化失败，请刷新页面重试')
       onError?.(new Error('缺少上传目录标识'))
       return
     }
     try {
-      const res = await RegCheckApi.uploadFile(dataRegistCode, 'ofdFile', file as File)
+      const res = await RegCheckApi.uploadFile(
+        dataRegistCode,
+        'ofdFile',
+        file as File
+      )
       if (res?.code === 20000 && res.data?.resultUrl) {
         onSuccess?.(res.data)
       } else {
@@ -163,7 +177,10 @@ const RegCheck = () => {
 
   return (
     <div className={styles.wrap}>
-      <div className={styles.bg} style={{ backgroundImage: `url(${bannerBg})` }}>
+      <div
+        className={styles.bg}
+        style={{ backgroundImage: `url(${bannerBg})` }}
+      >
         <div className={styles.bannerTitle}>登记结果查验</div>
       </div>
       <div className={styles.content}>
@@ -176,7 +193,11 @@ const RegCheck = () => {
           onChange={handleTabChange}
         />
       </div>
-      <InspectionResult open={resultOpen} result={result} onClose={handleResultClose} />
+      <InspectionResult
+        open={resultOpen}
+        result={result}
+        onClose={handleResultClose}
+      />
     </div>
   )
 }

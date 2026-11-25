@@ -4,7 +4,10 @@ import { useNavigate } from 'react-router-dom'
 import RegQueryApi, { type ResourceItem } from '@/api/portal/regQuery'
 import { GANSU_AREA_CODE } from '@/api/portal/common'
 import bannerBg from '@/assets/images/ResourceQuery/rq_bg_01.png'
-import FilterConditions, { DEFAULT_FILTERS, type RegQueryFilters } from './modules/FilterConditions'
+import FilterConditions, {
+  DEFAULT_FILTERS,
+  type RegQueryFilters
+} from './modules/FilterConditions'
 import ResourceList from './modules/ResourceList'
 import styles from './index.module.scss'
 
@@ -31,7 +34,9 @@ const RegQuery = () => {
           pageSize,
           dataRegistType: filters.dataRegistType,
           industry: filters.industry,
-          coverageArea: filters.coverageArea ? JSON.stringify([GANSU_AREA_CODE, filters.coverageArea]) : null,
+          coverageArea: filters.coverageArea
+            ? JSON.stringify([GANSU_AREA_CODE, filters.coverageArea])
+            : null,
           dataOrinstitutionName: queryKeyword
         })
         if (!ignore && res?.code === 20000) {
@@ -59,7 +64,10 @@ const RegQuery = () => {
 
   return (
     <div className={styles.container}>
-      <div className={styles.bg} style={{ backgroundImage: `url(${bannerBg})` }} />
+      <div
+        className={styles.bg}
+        style={{ backgroundImage: `url(${bannerBg})` }}
+      />
       <div className={styles.box}>
         <div className={styles.head}>
           <div className={styles.title}>
@@ -101,7 +109,9 @@ const RegQuery = () => {
             setPageNum(page)
             setPageSize(size)
           }}
-          onItemClick={(item) => navigate(`/portal/regQueryDetail?dataRegistId=${item.dataRegistId}`)}
+          onItemClick={(item) =>
+            navigate(`/portal/regQueryDetail?dataRegistId=${item.dataRegistId}`)
+          }
         />
       </div>
     </div>
