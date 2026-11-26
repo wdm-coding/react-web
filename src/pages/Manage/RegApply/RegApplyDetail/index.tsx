@@ -5,6 +5,7 @@ import DetailCard from './modules/DetailCard'
 import columns from './columns'
 import regApplyApi from '@/api/regApply'
 import { useRequest } from '@/hooks/useRequest'
+import ProcessRecord from './modules/ProcessRecord'
 const RegApplyDetail = () => {
   const location = useLocation()
   const { dataRegistId, regApproType } = location?.state || {}
@@ -18,6 +19,10 @@ const RegApplyDetail = () => {
   return (
     <PageContainer title='登记详情'>
       <div className={styles.regApplyDetailWrapper}>
+        <ProcessRecord
+          regApproType={regApproType}
+          taskDetails={detail?.taskDetails || []}
+        />
         <DetailCard
           title='数据基本信息'
           detailData={detail}

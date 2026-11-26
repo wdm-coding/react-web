@@ -120,7 +120,7 @@ export const getFullFieldParams = (originData: any) => {
   const baseData = {
     coverageArea:
       originData?.coverageAreaList?.[0]?.map((item: any) => item.code) || [],
-    orgArea: originData?.orgArea || '甘肃省大数据中心',
+    orgArea: originData?.orgArea,
     industry: getIndustryIds(originData?.industryList || []),
     industryName,
     coverageAreaName,
@@ -265,7 +265,7 @@ export const submitTransform = (params: any, draft: boolean) => {
     coverageArea: params.coverageArea
       ? [JSON.stringify(params.coverageArea || '')]
       : [], // 数据覆盖区域
-    orgArea: params?.orgArea || '兰州市大数据中心', // 登记机构
+    orgArea: params?.orgArea, // 登记机构
     industry: params?.industry?.map((item: any) => item?.value || '') || [], // 行业类型
     industryList: params?.industryList || [], // 行业分类
     dataRegistName: transformDataRegistName(params), // 登记数据名称
