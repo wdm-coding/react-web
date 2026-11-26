@@ -8,8 +8,15 @@ interface Props {
   values: Record<string, any> | null
   onClose: () => void
   onConfirm: () => void
+  loading: boolean
 }
-const ConfirmInfo: React.FC<Props> = ({ open, values, onClose, onConfirm }) => {
+const ConfirmInfo: React.FC<Props> = ({
+  open,
+  values,
+  onClose,
+  onConfirm,
+  loading
+}) => {
   const { userInfo } = useModal('user')
   const onCancel = () => {
     onClose()
@@ -90,13 +97,13 @@ const ConfirmInfo: React.FC<Props> = ({ open, values, onClose, onConfirm }) => {
     <Modal
       title='注册信息确认'
       open={open}
-      width={960}
+      width={760}
       onCancel={onCancel}
       mask={{ closable: false }}
       footer={
-        <div className={styles.mattersFooter}>
+        <div className={styles.confirmFooter}>
           <Button onClick={onCancel}>取消</Button>
-          <Button type='primary' onClick={onConfirm}>
+          <Button type='primary' onClick={onConfirm} loading={loading}>
             我已知晓
           </Button>
         </div>
@@ -106,7 +113,7 @@ const ConfirmInfo: React.FC<Props> = ({ open, values, onClose, onConfirm }) => {
         <div className={styles.confirmTip}>
           登记数据提交成功且审批通过后将进入公示阶段，公示数据如下:
         </div>
-        <Descriptions bordered column={1} items={items} />
+        <Descriptions bordered column={1} items={items} size='small' />
       </div>
     </Modal>
   )

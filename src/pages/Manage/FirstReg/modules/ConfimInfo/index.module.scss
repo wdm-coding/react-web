@@ -1,12 +1,13 @@
 .confirmInfoWrapper {
   .confirmTip {
-    margin-bottom: 16px;
+    margin: 20px 0;
     color: #fa8c16;
     text-align: center;
   }
 }
-.mattersFooter {
+.confirmFooter {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+  margin-top: 24px;
 }

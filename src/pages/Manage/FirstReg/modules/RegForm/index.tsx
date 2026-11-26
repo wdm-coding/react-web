@@ -33,6 +33,7 @@ const RegForm = ({
   const [isDraft, setIsDraft] = useState<boolean>(false)
   const [confirmOpen, setConfirmOpen] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false)
+  const [submitLoading, setSubmitLoading] = useState<boolean>(false)
   const { userInfo } = useModal('user')
   const [detail, setDetail] = useState<any>(null)
   const [extraParams, setExtraParams] = useState<any>(null)
@@ -60,58 +61,7 @@ const RegForm = ({
   const dataRegistCode = useMemo(() => {
     return detail?.dataRegistCode || uploadOnlyId || ''
   }, [detail, uploadOnlyId])
-  // 表单校验通过后提交表单
-  const onFinish = async (values: any) => {
-    const baseParams = {
-      ...values,
-      registerSubjectId: userInfo?.currentIns?.subjectRegistrationId || '',
-      dataRegistCode,
-      ...extraParams
-    }
-    if (dataRegistId) {
-      baseParams.dataRegistId = dataRegistId
-    }
-    const afterValues = await submitTransform(baseParams, false)
-    console.log('onFinish', afterValues)
-    const { code, data } =
-      await regApplyApi.submitOrSaveRegApplyDraft(afterValues)
-    if (code === 20000 && data) {
-      navigate('/manage/regApply/regApplyList')
-      window.$message.success('登记申请提交成功')
-    }
-  }
-  // 保存草稿
-  const onSaveDraft = async (values: any) => {
-    const baseParams = {
-      ...values,
-      ...extraParams,
-      registerSubjectId: userInfo?.currentIns?.subjectRegistrationId || '',
-      dataRegistCode
-    }
-    if (dataRegistId) {
-      baseParams.dataRegistId = dataRegistId
-    }
-    const afterValues = await submitTransform(baseParams, true)
-    const { code, data } =
-      await regApplyApi.submitOrSaveRegApplyDraft(afterValues)
-    if (code === 20000 && data) {
-      navigate('/manage/regApply/regApplyList')
-      window.$message.success('保存草稿成功')
-    }
-  }
-  // 表单回填
-  const fillForm = async () => {
-    const { code, data } = await regApplyApi.getRegApplyDetail({
-      dataRegistId
-    })
-    if (code === 20000) {
-      setDetail(data)
-      setTimeout(() => {
-        formRef.current?.setFieldsValue(getFullFieldParams(data))
-      }, 500)
-    }
-    setLoading(false)
-  }
+
   // 保存草稿前校验
   const onBeforeSave = () => {
     const values = formRef.current?.getFieldsValue()
@@ -129,16 +79,54 @@ const RegForm = ({
     }
     return values
   }
-  // 确认信息提交
-  const onConfirm = () => {
-    if (isDraft) {
-      const values = onBeforeSave()
-      if (values) {
-        onSaveDraft(values)
-      }
-    } else {
-      formRef.current?.submit()
+
+  // 表单校验通过
+  const onFinish = async () => {
+    setIsDraft(false) // 提交时默认不是草稿
+    setConfirmOpen(true) // 打开确认弹窗
+  }
+  // 提交表单
+  const onSubmit = async (values: any) => {
+    const baseParams = {
+      ...values,
+      registerSubjectId: userInfo?.currentIns?.subjectRegistrationId || '',
+      dataRegistCode,
+      ...extraParams
     }
+    if (dataRegistId) {
+      baseParams.dataRegistId = dataRegistId
+    }
+    const afterValues = await submitTransform(baseParams, isDraft)
+    console.log('onSubmit', afterValues)
+    const { code, data } =
+      await regApplyApi.submitOrSaveRegApplyDraft(afterValues)
+    if (code === 20000 && data) {
+      setConfirmOpen(false)
+      navigate('/manage/regApply/regApplyList')
+      window.$message.success(isDraft ? '草稿保存成功' : '登记申请提交成功')
+    }
+  }
+  // 表单回填
+  const fillForm = async () => {
+    const { code, data } = await regApplyApi.getRegApplyDetail({
+      dataRegistId
+    })
+    if (code === 20000) {
+      setDetail(data)
+      setTimeout(() => {
+        formRef.current?.setFieldsValue(getFullFieldParams(data))
+      }, 500)
+    }
+    setLoading(false)
+  }
+  // 确认信息提交
+  const onConfirm = async () => {
+    setSubmitLoading(true)
+    const values = onBeforeSave()
+    if (values) {
+      await onSubmit(values)
+    }
+    setSubmitLoading(false)
   }
   // 加载表单时回填数据
   useEffect(() => {
@@ -276,14 +264,12 @@ const RegForm = ({
               </Button>
               <Button
                 type='primary'
-                loading={loading}
                 onClick={() => {
                   if (uploadCount !== 0) {
                     window.$message.warning('请等待文件上传完成')
                     return
                   }
-                  setIsDraft(false)
-                  setConfirmOpen(true)
+                  formRef.current?.submit()
                 }}
               >
                 提交
@@ -295,13 +281,12 @@ const RegForm = ({
                     window.$message.warning('请等待文件上传完成')
                     return
                   }
-                  setIsDraft(true)
-                  const values = onBeforeSave()
+                  setIsDraft(true) // 保存草稿时设置为草稿
+                  const values = onBeforeSave() // 校验草稿前信息
                   if (values) {
                     setConfirmOpen(true)
                   }
                 }}
-                loading={loading}
               >
                 保存
               </Button>
@@ -314,6 +299,7 @@ const RegForm = ({
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={onConfirm}
+        loading={submitLoading}
       />
     </FormContext.Provider>
   )
