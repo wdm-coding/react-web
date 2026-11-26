@@ -10,7 +10,8 @@ import {
   regApproTypeEnum,
   dataRegistTypeEnum,
   getEnumLabel,
-  regApplyTypeEnum
+  regApplyTypeEnum,
+  approvalStatusEnum
 } from '@/pages/Manage/Enum/index'
 import RegApplyApi from '@/api/regApply'
 import { RegApplyItem } from '@/api/types/regApply'
@@ -22,6 +23,7 @@ import icon2 from '@/assets/images/manage/icon2.png'
 import EllipsisText from '@/components/EllipsisText'
 import useTableScroll from '@/hooks/useTableScroll'
 import Action from './Action'
+import StatusView from '@/components/StatusView'
 
 const RegApplyList = () => {
   const actionRef = useRef<ActionType>(null)
@@ -130,7 +132,15 @@ const RegApplyList = () => {
       dataIndex: 'status',
       width: 80,
       search: false,
-      render: (_, row) => <CheckStatus statusName={row.status}></CheckStatus>
+      render: (_, row) => (
+        <StatusView
+          statusName={row.status}
+          color={
+            regApplyTypeEnum.find((item) => item.label === row.status)?.color ||
+            '#000'
+          }
+        />
+      )
     },
     {
       title: '更新时间',

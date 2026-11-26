@@ -2,12 +2,15 @@ import { Button, Popconfirm } from 'antd'
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import RegApplyApi from '@/api/regApply'
+import useModal from '@/hooks/useModal'
+import { processPublicRegistData } from '@/api/common'
 interface ActionProps {
   row: any
   btn: string[]
   onReloadList: () => void
 }
 const Action = ({ row, btn, onReloadList }: ActionProps) => {
+  const { env } = useModal('global')
   const navigate = useNavigate()
   const deleteRegApplyDraft = async () => {
     const { code, data } = await RegApplyApi.deleteRegApplyDraft({
@@ -84,6 +87,15 @@ const Action = ({ row, btn, onReloadList }: ActionProps) => {
           cancelText: '取消'
         },
         visible: () => btn.includes('cancelReg')
+      },
+      {
+        key: 'processPublicRegistData',
+        label: '处理公示',
+        danger: true,
+        onClick: async () => {
+          processPublicRegistData(row?.dataRegistId || null)
+        },
+        visible: () => env === 'dev' && row?.status === '公示中'
       }
     ],
     [btn]

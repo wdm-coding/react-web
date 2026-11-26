@@ -5,6 +5,7 @@ type ProcessItem = {
   title: string
   subTitle?: string
   description?: string
+  taskDetailsId?: string | number
 }
 const splitTime = (data: string) => {
   const [day, time] = dayjs(data)
@@ -87,9 +88,17 @@ const useProcess = (regApproType: string, status: string) => {
       const lastElement = list.pop()
       concatList.push({
         title: status,
-        subTitle: lastElement.subTitle,
-        description: lastElement.description,
+        subTitle: lastElement?.subTitle || '',
+        description: lastElement?.description || '',
         status: 'error'
+      })
+    } else if (status === '登记通过') {
+      const lastElement = list.pop()
+      concatList.push({
+        title: '发放确认单',
+        subTitle: lastElement?.subTitle || '',
+        description: lastElement?.description || '',
+        status: 'finish'
       })
     } else {
       concatList = beseProcess

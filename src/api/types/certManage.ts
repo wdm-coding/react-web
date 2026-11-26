@@ -27,7 +27,7 @@ export interface ProofItem {
   /** 确认单状态 */
   certificateStatus: string
   /** 有效期起 */
-  validStartTime: string
+  validityPeriodStartTime: string
   /** 有效期止 */
-  validEndTime: string
+  cvalidityDeadline: string
 }
