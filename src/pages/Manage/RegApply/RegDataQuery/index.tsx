@@ -68,15 +68,6 @@ const RegDataQuery = () => {
       total: Number(data?.totalElements) || 0
     }
   }
-  // 登记状态
-  const ChangeStatus = ({ changeStatus }: { changeStatus: string }) => {
-    return (
-      <span className={styles.statusCell}>
-        <i className={styles.dot} style={{ backgroundColor: '#1577ff' }} />
-        {getEnumLabel('changeStatusEnum', changeStatus)}
-      </span>
-    )
-  }
   const regDataColumns: ProColumns<RegDataItem>[] = [
     {
       title: '序号',

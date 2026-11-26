@@ -48,7 +48,12 @@ const FirstReg = () => {
       }
     >
       <div className={styles.firstRegWrapper}>
-        <RegForm dataRegistId={dataRegId} regApproType={regApproType} />
+        <RegForm
+          key={dataRegId}
+          dataRegistId={dataRegId}
+          regApproType={regApproType}
+          openChangeModal={(open) => setApplyChangeOpen(open)}
+        />
         <RegMatters open={mattersOpen} onClose={() => setMattersOpen(false)} />
         {/* 获取变更数据弹窗 */}
         <ApplyChangeModal

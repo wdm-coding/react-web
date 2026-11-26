@@ -24,10 +24,12 @@ import ConfirmInfo from '../ConfimInfo'
 export const FormContext = createContext(null)
 const RegForm = ({
   dataRegistId,
-  regApproType
+  regApproType,
+  openChangeModal
 }: {
   dataRegistId: string
   regApproType: string
+  openChangeModal: (open: boolean) => void
 }) => {
   const navigate = useNavigate()
   // 变更登记弹窗确认按钮状态
@@ -101,13 +103,14 @@ const RegForm = ({
     }
     const afterValues = await submitTransform(baseParams, isDraft)
     console.log('onSubmit', afterValues)
-    const { code, data } =
-      await regApplyApi.submitOrSaveRegApplyDraft(afterValues)
-    if (code === 20000 && data) {
-      setConfirmOpen(false)
-      navigate('/manage/regApply/regApplyList')
-      window.$message.success(isDraft ? '草稿保存成功' : '登记申请提交成功')
-    }
+    console.log('regApproType', regApproType)
+    // const { code, data } =
+    //   await regApplyApi.submitOrSaveRegApplyDraft(afterValues)
+    // if (code === 20000 && data) {
+    //   setConfirmOpen(false)
+    //   navigate('/manage/regApply/regApplyList')
+    //   window.$message.success(isDraft ? '草稿保存成功' : '登记申请提交成功')
+    // }
   }
   // 表单回填
   const fillForm = async () => {
@@ -166,6 +169,14 @@ const RegForm = ({
               <>
                 <ProForm.Group
                   title={groupTitle(`${regApproTypeSubTitle}数据`)}
+                  extra={
+                    <Button
+                      type='primary'
+                      onClick={() => openChangeModal(true)}
+                    >
+                      选择数据
+                    </Button>
+                  }
                 >
                   <UpdateInfo detail={detail} />
                 </ProForm.Group>

@@ -118,7 +118,7 @@ const RegApplyList = () => {
     {
       title: '审核状态',
       dataIndex: 'status',
-      width: 80,
+      width: 100,
       search: false,
       render: (_, row) => (
         <StatusView
