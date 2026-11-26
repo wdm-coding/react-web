@@ -17,12 +17,12 @@ import EllipsisText from '@/components/EllipsisText'
 import useTableScroll from '@/hooks/useTableScroll'
 import dayjs from 'dayjs'
 import StatusView from '@/components/StatusView'
+import { useNavigate } from 'react-router-dom'
 
 const CertManage = () => {
+  const navigate = useNavigate()
   const actionRef = useRef<ActionType>(null)
   const { scroll, updateScrollY } = useTableScroll(1400)
-  // TODO: 待查看功能就绪后接入
-  const handleView = () => {}
   // 查询确认单列表
   const fetchProofList = async (params: any) => {
     const {
@@ -132,8 +132,19 @@ const CertManage = () => {
       valueType: 'option',
       width: 80,
       fixed: 'right',
-      render: () => (
-        <Button type='link' size='small' onClick={handleView}>
+      render: (_, row: ProofItem) => (
+        <Button
+          type='link'
+          size='small'
+          onClick={() => {
+            navigate(`/manage/regApply/regApplyDetail`, {
+              state: {
+                dataRegistId: row?.dataRegistId || null,
+                certificateId: row?.certificateId || null
+              }
+            })
+          }}
+        >
           查看
         </Button>
       )

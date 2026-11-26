@@ -329,7 +329,7 @@ export const changeStatusEnum = [
   { label: '拒绝登记', value: '-4', color: '#FF4D4F' },
   { label: '正常', value: '9', color: '#52C41A' },
   { label: '已撤销', value: '-3', color: '#FF4D4F' },
-  { label: '已作废', value: '-4', color: '#FF4D4F' }
+  { label: '拒绝登记', value: '-4', color: '#FF4D4F' }
 ]
 // 审核待办-审核状态
 export const approvalStatusEnum = [

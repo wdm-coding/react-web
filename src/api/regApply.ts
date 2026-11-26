@@ -42,5 +42,11 @@ class RegApplyApi {
     RegDataListQuery,
     Response<PageListResult<RegDataItem>>
   >
+  // 撤销更正登记申请
+  @Post('correctionData/cancelCorrection')
+  static cancelRegApplyCorrect: RequestFn<
+    { dataRegistId: string },
+    Response<any>
+  >
 }
 export default RegApplyApi

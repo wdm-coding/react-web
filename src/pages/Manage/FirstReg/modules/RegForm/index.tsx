@@ -30,10 +30,13 @@ const RegForm = ({
   regApproType: string
 }) => {
   const navigate = useNavigate()
+  // 变更登记弹窗确认按钮状态
   const [isDraft, setIsDraft] = useState<boolean>(false)
+  // 确认登记弹弹窗状态
   const [confirmOpen, setConfirmOpen] = useState<boolean>(false)
-  const [loading, setLoading] = useState<boolean>(false)
   const [submitLoading, setSubmitLoading] = useState<boolean>(false)
+  // 加载详情状态
+  const [loading, setLoading] = useState<boolean>(false)
   const { userInfo } = useModal('user')
   const [detail, setDetail] = useState<any>(null)
   const [extraParams, setExtraParams] = useState<any>(null)
@@ -164,7 +167,7 @@ const RegForm = ({
                 <ProForm.Group
                   title={groupTitle(`${regApproTypeSubTitle}数据`)}
                 >
-                  <UpdateInfo />
+                  <UpdateInfo detail={detail} />
                 </ProForm.Group>
                 <ProForm.Group
                   title={groupTitle(`${regApproTypeSubTitle}原因`)}
@@ -294,6 +297,7 @@ const RegForm = ({
           </div>
         </div>
       </Spin>
+      {/* 确认登记信息弹窗 */}
       <ConfirmInfo
         values={formRef.current?.getFieldsValue() || null}
         open={confirmOpen}

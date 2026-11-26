@@ -21,12 +21,23 @@ const Action = ({ row, btn, onReloadList }: ActionProps) => {
       onReloadList()
     }
   }
+  // 撤销登记申请
   const cancelRegApply = async () => {
     const { code, data } = await RegApplyApi.cancelRegApply({
       dataRegistId: row?.dataRegistId || null
     })
     if (code === 20000 && data) {
       window.$message.success('撤销登记成功')
+      onReloadList()
+    }
+  }
+  // 撤销更正登记申请
+  const cancelRegCorrect = async () => {
+    const { code, data } = await RegApplyApi.cancelRegApplyCorrect({
+      dataRegistId: row?.dataRegistId || null
+    })
+    if (code === 20000 && data) {
+      window.$message.success('撤销更正成功')
       onReloadList()
     }
   }
@@ -87,6 +98,20 @@ const Action = ({ row, btn, onReloadList }: ActionProps) => {
           cancelText: '取消'
         },
         visible: () => btn.includes('cancelReg')
+      },
+      {
+        key: 'cancelRegCorrect',
+        label: '撤销更正',
+        danger: true,
+        popconfirm: {
+          title: '温馨提示',
+          description: '撤销更正后将无法恢复，是否继续？',
+          onConfirm: cancelRegCorrect,
+          onCancel: () => {},
+          okText: '确认',
+          cancelText: '取消'
+        },
+        visible: () => btn.includes('cancelRegCorrect')
       },
       {
         key: 'processPublicRegistData',

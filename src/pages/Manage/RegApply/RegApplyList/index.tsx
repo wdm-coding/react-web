@@ -66,18 +66,6 @@ const RegApplyList = () => {
       total: Number(data?.totalElements) || 0
     }
   }
-  // 审核状态
-  const CheckStatus = ({ statusName }: { statusName: string }) => {
-    const color =
-      regApplyTypeEnum?.find((item) => item.label === statusName)?.color ||
-      '#000'
-    return (
-      <span className={styles.statusCell} style={{ color }}>
-        <i className={styles.dot} />
-        {statusName || '-'}
-      </span>
-    )
-  }
   const regApplyColumns: ProColumns<RegApplyItem>[] = [
     {
       title: '序号',
@@ -205,7 +193,10 @@ const RegApplyList = () => {
                       type='primary'
                       onClick={() =>
                         navigate('/manage/firstReg/add', {
-                          state: { regApproType: activeKey }
+                          state: {
+                            applyChange: activeKey !== '1',
+                            regApproType: activeKey
+                          }
                         })
                       }
                     >

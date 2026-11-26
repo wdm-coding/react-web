@@ -20,43 +20,68 @@ const processEnum = [
   {
     regApproType: '1',
     list: ['首次登记申请', '业务受理', '业务审核', '数据公示', '发放确认单']
+  },
+  {
+    regApproType: '3',
+    list: ['更正登记申请', '业务受理', '业务审核', '数据公示', '发放确认单']
   }
 ]
 const tabColumns = [
   {
     title: '处理时间',
     dataIndex: 'processingTime',
-    key: 'processingTime'
+    key: 'processingTime',
+    render: (text: string) => {
+      return text || '-'
+    }
   },
   {
     title: '流程进度',
     dataIndex: 'processType',
-    key: 'processType'
+    key: 'processType',
+    render: (text: string) => {
+      return text || '-'
+    }
   },
   {
     title: '审批机构',
     dataIndex: 'institutionName',
-    key: 'institutionName'
+    key: 'institutionName',
+    render: (text: string) => {
+      return text || '-'
+    }
   },
   {
     title: '操作人',
     dataIndex: 'operatorName',
-    key: 'operatorName'
+    key: 'operatorName',
+    render: (text: string) => {
+      return text || '-'
+    }
   },
   {
     title: '处理结果',
     dataIndex: 'result',
-    key: 'result'
+    key: 'result',
+    render: (text: string) => {
+      return text || '-'
+    }
   },
   {
     title: '意见',
     dataIndex: 'description',
-    key: 'description'
+    key: 'description',
+    render: (text: string) => {
+      return text || '-'
+    }
   },
   {
     title: '处理用时',
     dataIndex: 'operationTime',
-    key: 'operationTime'
+    key: 'operationTime',
+    render: (text: string) => {
+      return text || '-'
+    }
   }
 ]
 const useProcess = (regApproType: string, status: string) => {
@@ -109,6 +134,8 @@ const useProcess = (regApproType: string, status: string) => {
           description: ''
         }))
     }
+
+    console.log('list', list, concatList)
     const resultList = list.concat(concatList)
     setCurrent(taskDetails.length - 1)
     setItems(resultList)
