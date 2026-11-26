@@ -11,12 +11,14 @@ const ApplyChangeModal = ({
   open,
   onCancel,
   onConfirm,
-  loading
+  loading,
+  regApproType
 }: {
   open: boolean
   onCancel: () => void
   onConfirm: (selectedRow?: any) => void
   loading: boolean
+  regApproType: string
 }) => {
   const { userInfo } = useModal('user')
   const [dataSource, setDataSource] = useState<any[]>([])
@@ -32,7 +34,7 @@ const ApplyChangeModal = ({
       pageNum: page,
       pageSize: size,
       personage: userInfo?.personage,
-      regApproType: '2'
+      regApproType
     })
     if (code === 20000) {
       setDataSource(data?.content || [])

@@ -42,11 +42,26 @@ class RegApplyApi {
     RegDataListQuery,
     Response<PageListResult<RegDataItem>>
   >
+  // 变更提交登记申请
+  @Post('changeData/changeDataRegistration')
+  static changeRegApply: RequestFn<any, any>
+  // 撤销变更提交登记申请
+  @Post('changeData/cancelChange')
+  static cancelChangeRegApply: RequestFn<
+    { dataRegistId: string },
+    Response<any>
+  >
+  // 更正登记申请
+  @Post('correctionData/correctionDataRegistration')
+  static correctRegApply: RequestFn<any, any>
   // 撤销更正登记申请
   @Post('correctionData/cancelCorrection')
   static cancelRegApplyCorrect: RequestFn<
     { dataRegistId: string },
     Response<any>
   >
+  // 注销登记申请
+  @Post('cancelData/cancelDataRegistration')
+  static logoutRegApply: RequestFn<any, any>
 }
 export default RegApplyApi

@@ -22,6 +22,10 @@ const processEnum = [
     list: ['首次登记申请', '业务受理', '业务审核', '数据公示', '发放确认单']
   },
   {
+    regApproType: '2',
+    list: ['变更提交登记申请', '业务受理', '业务审核', '数据公示', '发放确认单']
+  },
+  {
     regApproType: '3',
     list: ['更正登记申请', '业务受理', '业务审核', '数据公示', '发放确认单']
   }
@@ -118,12 +122,25 @@ const useProcess = (regApproType: string, status: string) => {
         status: 'error'
       })
     } else if (status === '登记通过') {
-      const lastElement = list.pop()
+      concatList = beseProcess
+        .slice(taskDetails.length)
+        .map((item: string) => ({
+          title: item,
+          subTitle: '',
+          description: ''
+        }))
       concatList.push({
         title: '发放确认单',
-        subTitle: lastElement?.subTitle || '',
-        description: lastElement?.description || '',
+        subTitle: '',
+        description: '',
         status: 'finish'
+      })
+    } else if (status === '已撤销') {
+      concatList.push({
+        title: status,
+        subTitle: '',
+        description: '',
+        status: 'error'
       })
     } else {
       concatList = beseProcess
@@ -137,7 +154,11 @@ const useProcess = (regApproType: string, status: string) => {
 
     console.log('list', list, concatList)
     const resultList = list.concat(concatList)
-    setCurrent(taskDetails.length - 1)
+    setCurrent(
+      ['登记通过', '已撤销'].includes(status)
+        ? resultList.length - 1
+        : taskDetails.length - 1
+    )
     setItems(resultList)
     const tableList = taskDetails.map((item: any) => ({
       ...item,

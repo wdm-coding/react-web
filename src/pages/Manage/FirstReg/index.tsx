@@ -52,6 +52,7 @@ const FirstReg = () => {
         <RegMatters open={mattersOpen} onClose={() => setMattersOpen(false)} />
         {/* 获取变更数据弹窗 */}
         <ApplyChangeModal
+          regApproType={regApproType}
           open={applyChangeOpen}
           onCancel={() => setApplyChangeOpen(false)}
           onConfirm={onApplyChangeConfirm}
