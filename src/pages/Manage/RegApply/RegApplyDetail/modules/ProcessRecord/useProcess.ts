@@ -1,10 +1,10 @@
 import { getEnumLabel } from '@/pages/Manage/Enum'
 import dayjs from 'dayjs'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 type ProcessItem = {
   title: string
-  subTitle: string
-  description: string
+  subTitle?: string
+  description?: string
 }
 const splitTime = (data: string) => {
   const [day, time] = dayjs(data)
@@ -21,11 +21,54 @@ const processEnum = [
     list: ['首次登记申请', '业务受理', '业务审核', '数据公示', '发放确认单']
   }
 ]
-const useProcess = (regApproType: string) => {
+const tabColumns = [
+  {
+    title: '处理时间',
+    dataIndex: 'processingTime',
+    key: 'processingTime'
+  },
+  {
+    title: '流程进度',
+    dataIndex: 'processType',
+    key: 'processType'
+  },
+  {
+    title: '审批机构',
+    dataIndex: 'institutionName',
+    key: 'institutionName'
+  },
+  {
+    title: '操作人',
+    dataIndex: 'operatorName',
+    key: 'operatorName'
+  },
+  {
+    title: '处理结果',
+    dataIndex: 'result',
+    key: 'result'
+  },
+  {
+    title: '意见',
+    dataIndex: 'description',
+    key: 'description'
+  },
+  {
+    title: '处理用时',
+    dataIndex: 'operationTime',
+    key: 'operationTime'
+  }
+]
+const useProcess = (regApproType: string, status: string) => {
   const [items, setItems] = useState<ProcessItem[]>([])
   const [current, setCurrent] = useState<number>(0)
+  const [dataSource, setDataSource] = useState<ProcessItem[]>([])
+  const beseProcess = useMemo(
+    () =>
+      processEnum.find((item: any) => item.regApproType === regApproType)
+        ?.list || [],
+    [regApproType]
+  )
   const _setItems = (taskDetails: any[]) => {
-    setCurrent(taskDetails.length - 1)
     const list = taskDetails?.map((item: any, index: number) => {
       if (index === 0) {
         return {
@@ -39,22 +82,39 @@ const useProcess = (regApproType: string) => {
         }
       }
     })
-    const originList =
-      processEnum.find((item: any) => item.regApproType === regApproType)
-        ?.list || []
-    const concatList = originList
-      .slice(taskDetails.length)
-      .map((item: string) => ({
-        title: item,
-        subTitle: '',
-        description: ''
-      }))
-    setItems(list.concat(concatList))
+    let concatList = []
+    if (['拒绝登记', '退回补正'].includes(status)) {
+      const lastElement = list.pop()
+      concatList.push({
+        title: status,
+        subTitle: lastElement.subTitle,
+        description: lastElement.description,
+        status: 'error'
+      })
+    } else {
+      concatList = beseProcess
+        .slice(taskDetails.length)
+        .map((item: string) => ({
+          title: item,
+          subTitle: '',
+          description: ''
+        }))
+    }
+    const resultList = list.concat(concatList)
+    setCurrent(taskDetails.length - 1)
+    setItems(resultList)
+    const tableList = taskDetails.map((item: any) => ({
+      ...item,
+      processingTime: dayjs(item.processingTime)?.format('YYYY-MM-DD HH:mm:ss')
+    }))
+    setDataSource(tableList)
   }
   return {
     items,
     current,
-    setItems: _setItems
+    setItems: _setItems,
+    tabColumns,
+    dataSource
   }
 }
 export default useProcess

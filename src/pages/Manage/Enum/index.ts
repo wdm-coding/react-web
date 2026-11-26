@@ -318,10 +318,8 @@ export const certificateStatusEnum = [
 ]
 // 登记状态
 export const changeStatusEnum = [
-  { label: '申请中', value: '1' },
-  { label: '已登记', value: '2' },
-  { label: '登记不通过', value: '3' },
-  { label: '已注销', value: '4' }
+  { label: '公示中', value: '1' },
+  { label: '拒绝登记', value: '-4' }
 ]
 // 审核待办-审核状态
 export const approvalStatusEnum = [

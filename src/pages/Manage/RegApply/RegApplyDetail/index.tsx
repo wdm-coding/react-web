@@ -21,6 +21,7 @@ const RegApplyDetail = () => {
       <div className={styles.regApplyDetailWrapper}>
         <ProcessRecord
           regApproType={regApproType}
+          status={detail?.status || ''}
           taskDetails={detail?.taskDetails || []}
         />
         <DetailCard

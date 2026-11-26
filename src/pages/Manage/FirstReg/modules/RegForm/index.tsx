@@ -12,7 +12,7 @@ import { useEffect, useMemo, useRef, useState, createContext } from 'react'
 import FileApi from '@/api/file'
 import regApplyApi from '@/api/regApply'
 import { useRequest } from '@/hooks/useRequest'
-import { Button, Descriptions, Flex, Spin } from 'antd'
+import { Button, Flex, Spin } from 'antd'
 import { templateFileExtract, initialValues } from './config'
 import { submitTransform, getFullFieldParams } from './utils/index'
 import { useNavigate } from 'react-router-dom'
@@ -20,6 +20,7 @@ import useModal from '@/hooks/useModal'
 import { regApproTypeEnum } from '@/pages/Manage/Enum'
 import UpdateReason from './group/UpdateReason'
 import UpdateInfo from './group/UpdateInfo'
+import ConfirmInfo from '../ConfimInfo'
 export const FormContext = createContext(null)
 const RegForm = ({
   dataRegistId,
@@ -29,6 +30,8 @@ const RegForm = ({
   regApproType: string
 }) => {
   const navigate = useNavigate()
+  const [isDraft, setIsDraft] = useState<boolean>(false)
+  const [confirmOpen, setConfirmOpen] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false)
   const { userInfo } = useModal('user')
   const [detail, setDetail] = useState<any>(null)
@@ -38,11 +41,14 @@ const RegForm = ({
   const { data: templateFiles } = useRequest(() =>
     FileApi.getTemplateFiles({ pageSize: 999 })
   )
+  // 监测表单所有文件上传状态
+  const [uploadCount, setUploadCount] = useState<number>(0)
+  // 模板文件记录
   const templateFileRecord = useMemo(
     () => templateFileExtract(templateFiles?.content || []),
     [templateFiles]
   )
-  const [uploadCount, setUploadCount] = useState<number>(0)
+  // 表单分组标题
   const groupTitle = (title: string) => {
     return (
       <div key={title} className={styles.groupTitle}>
@@ -50,15 +56,12 @@ const RegForm = ({
       </div>
     )
   }
+  // 获取dataRegistCode
   const dataRegistCode = useMemo(() => {
     return detail?.dataRegistCode || uploadOnlyId || ''
   }, [detail, uploadOnlyId])
-  // 提交表单
+  // 表单校验通过后提交表单
   const onFinish = async (values: any) => {
-    if (uploadCount !== 0) {
-      window.$message.warning('请等待文件上传完成')
-      return
-    }
     const baseParams = {
       ...values,
       registerSubjectId: userInfo?.currentIns?.subjectRegistrationId || '',
@@ -78,20 +81,7 @@ const RegForm = ({
     }
   }
   // 保存草稿
-  const onSaveDraft = async () => {
-    const values = formRef.current?.getFieldsValue()
-    if (!values?.coverageArea) {
-      window.$message.error('请选择覆盖区域')
-      return
-    }
-    if (!values?.industry) {
-      window.$message.error('请选择行业')
-      return
-    }
-    if (!values?.dataRegistName) {
-      window.$message.error('请输入数据登记名称')
-      return
-    }
+  const onSaveDraft = async (values: any) => {
     const baseParams = {
       ...values,
       ...extraParams,
@@ -122,12 +112,42 @@ const RegForm = ({
     }
     setLoading(false)
   }
+  // 保存草稿前校验
+  const onBeforeSave = () => {
+    const values = formRef.current?.getFieldsValue()
+    if (!values?.coverageArea) {
+      window.$message.error('请选择覆盖区域')
+      return null
+    }
+    if (!values?.industry) {
+      window.$message.error('请选择行业')
+      return null
+    }
+    if (!values?.dataRegistName) {
+      window.$message.error('请输入数据登记名称')
+      return null
+    }
+    return values
+  }
+  // 确认信息提交
+  const onConfirm = () => {
+    if (isDraft) {
+      const values = onBeforeSave()
+      if (values) {
+        onSaveDraft(values)
+      }
+    } else {
+      formRef.current?.submit()
+    }
+  }
+  // 加载表单时回填数据
   useEffect(() => {
     if (dataRegistId) {
       setLoading(true)
       fillForm()
     }
   }, [dataRegistId])
+  // 获取登记类型标题
   const regApproTypeSubTitle = useMemo(
     () =>
       regApproTypeEnum.find((item) => item.value === regApproType)?.subTitle ||
@@ -258,18 +278,43 @@ const RegForm = ({
                 type='primary'
                 loading={loading}
                 onClick={() => {
-                  formRef.current?.submit()
+                  if (uploadCount !== 0) {
+                    window.$message.warning('请等待文件上传完成')
+                    return
+                  }
+                  setIsDraft(false)
+                  setConfirmOpen(true)
                 }}
               >
                 提交
               </Button>
-              <Button type='default' onClick={onSaveDraft} loading={loading}>
+              <Button
+                type='default'
+                onClick={() => {
+                  if (uploadCount !== 0) {
+                    window.$message.warning('请等待文件上传完成')
+                    return
+                  }
+                  setIsDraft(true)
+                  const values = onBeforeSave()
+                  if (values) {
+                    setConfirmOpen(true)
+                  }
+                }}
+                loading={loading}
+              >
                 保存
               </Button>
             </Flex>
           </div>
         </div>
       </Spin>
+      <ConfirmInfo
+        values={formRef.current?.getFieldsValue() || null}
+        open={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        onConfirm={onConfirm}
+      />
     </FormContext.Provider>
   )
 }
