@@ -8,7 +8,8 @@ import ApplyChangeModal from './modules/ApplyChangeModal'
 const FirstReg = () => {
   const location = useLocation()
   const { type } = useParams()
-  const [dataRegId, setDataRegId] = useState<string>('')
+  const [dataRegId, setDataRegId] = useState<string | null>(null)
+  const [orgDataRegistId, setOrgDataRegistId] = useState<string | null>(null)
   const { dataRegistId, regApproType, applyChange } = location?.state || {}
   // 变更登记弹窗状态
   const [applyChangeOpen, setApplyChangeOpen] = useState<boolean>(false)
@@ -30,8 +31,15 @@ const FirstReg = () => {
     }
   }, [applyChange])
   // 登记数据变化确认
-  const onApplyChangeConfirm = async (dataRegistId: string) => {
-    setDataRegId(dataRegistId)
+  const onApplyChangeConfirm = async ({
+    dataRegistId,
+    orgDataRegistId
+  }: {
+    dataRegistId?: string
+    orgDataRegistId?: string
+  }) => {
+    setDataRegId(dataRegistId || null)
+    setOrgDataRegistId(orgDataRegistId || null)
     setApplyChangeLoading(true)
     setApplyChangeOpen(false)
     setApplyChangeLoading(false)
@@ -51,6 +59,7 @@ const FirstReg = () => {
         <RegForm
           key={dataRegId}
           dataRegistId={dataRegId}
+          orgDataRegistId={orgDataRegistId}
           regApproType={regApproType}
           openChangeModal={(open) => setApplyChangeOpen(open)}
         />

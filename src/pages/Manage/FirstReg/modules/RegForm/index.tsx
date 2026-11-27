@@ -28,12 +28,14 @@ import UpdateInfo from './group/UpdateInfo'
 import ConfirmInfo from '../ConfimInfo'
 export const FormContext = createContext(null)
 const RegForm = ({
-  dataRegistId,
+  dataRegistId, // 登记数据ID
+  orgDataRegistId, // 原始登记数据ID
   regApproType,
   openChangeModal
 }: {
-  dataRegistId: string
-  regApproType: string
+  dataRegistId?: string
+  orgDataRegistId?: string
+  regApproType?: string
   openChangeModal: (open: boolean) => void
 }) => {
   const navigate = useNavigate()
@@ -83,7 +85,7 @@ const RegForm = ({
       window.$message.error('请选择行业')
       return null
     }
-    if (!values?.dataRegistName) {
+    if (!values?.dataName) {
       window.$message.error('请输入数据登记名称')
       return null
     }
@@ -105,6 +107,9 @@ const RegForm = ({
     }
     if (dataRegistId) {
       baseParams.dataRegistId = dataRegistId
+    }
+    if (orgDataRegistId) {
+      baseParams.orgDataRegistId = orgDataRegistId
     }
     const afterValues = await submitTransform(baseParams, isDraft)
     const { api, afterPath } = getSubmitApi(regApproType)

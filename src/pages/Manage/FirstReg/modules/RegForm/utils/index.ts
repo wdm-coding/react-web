@@ -133,14 +133,10 @@ export const transformDateRange = (dateRange: string[]) => {
 
 // 设置dataRegistName提交参数
 export const transformDataRegistName = (params: any) => {
-  if (
-    !params?.coverageAreaName ||
-    !params?.industryName ||
-    !params?.dataRegistName
-  ) {
+  if (!params?.coverageAreaName || !params?.industryName || !params?.dataName) {
     return ''
   }
-  return `${params?.coverageAreaName || ''}-${params?.industryName || ''}-${params?.dataRegistName || ''}`
+  return `${params?.coverageAreaName || ''}-${params?.industryName || ''}-${params?.dataName || ''}`
 }
 
 // 设置authOperatList提交参数
@@ -160,7 +156,7 @@ export const getAuthOperatList = (authOperatList: any[]) => {
 // 回显表单数据
 export const getFullFieldParams = (originData: any) => {
   // 获取行业名称、区域名称 、登记数据名称
-  const [coverageAreaName, industryName, dataRegistName] = getRegistName(
+  const [coverageAreaName, industryName, dataName] = getRegistName(
     originData?.industryList || [],
     originData?.coverageAreaList || [],
     originData?.dataRegistName || ''
@@ -173,7 +169,8 @@ export const getFullFieldParams = (originData: any) => {
     industry: getIndustryIds(originData?.industryList || []),
     industryName,
     coverageAreaName,
-    dataRegistName,
+    dataRegistName: originData?.dataRegistName || '',
+    dataName,
     dataRegistType: originData?.dataRegistType,
     dataCoverageTimeRange: getDateRange(
       originData?.dataCoverageTimeStart,

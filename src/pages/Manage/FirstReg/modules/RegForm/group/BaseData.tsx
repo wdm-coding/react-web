@@ -256,9 +256,9 @@ const BaseData: React.FC<BaseDataProps> = ({
                 />
                 <div style={{ paddingTop: 5 }}>-</div>
                 <ProFormText
-                  name='dataRegistName'
+                  name='dataName'
                   style={{ minWidth: 0, flex: 1, marginBottom: 0 }}
-                  rules={rules.baseData.dataRegistName}
+                  rules={rules?.baseData?.dataRegistName}
                   normalize={normalizeText}
                   fieldProps={{
                     maxLength,

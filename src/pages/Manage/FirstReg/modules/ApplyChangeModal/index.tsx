@@ -57,7 +57,10 @@ const ApplyChangeModal = ({
       window.$message.warning('请选择一条需要进行登记变更的登记记录')
       return
     }
-    onConfirm(selectedRow?.dataRegistId)
+    onConfirm({
+      dataRegistId: selectedRow?.dataRegistId || null,
+      orgDataRegistId: selectedRow?.orgDataRegistId || null
+    })
   }
   const columns = [
     {
