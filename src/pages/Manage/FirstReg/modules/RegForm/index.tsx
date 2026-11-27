@@ -13,8 +13,13 @@ import FileApi from '@/api/file'
 import regApplyApi from '@/api/regApply'
 import { useRequest } from '@/hooks/useRequest'
 import { Button, Flex, Spin } from 'antd'
-import { templateFileExtract, initialValues } from './config'
-import { submitTransform, getFullFieldParams } from './utils/index'
+import { initialValues } from './config'
+import {
+  getSubmitApi,
+  submitTransform,
+  getFullFieldParams,
+  templateFileExtract
+} from './utils/index'
 import { useNavigate } from 'react-router-dom'
 import useModal from '@/hooks/useModal'
 import { regApproTypeEnum } from '@/pages/Manage/Enum'
@@ -102,15 +107,14 @@ const RegForm = ({
       baseParams.dataRegistId = dataRegistId
     }
     const afterValues = await submitTransform(baseParams, isDraft)
-    console.log('onSubmit', afterValues)
-    console.log('regApproType', regApproType)
-    // const { code, data } =
-    //   await regApplyApi.submitOrSaveRegApplyDraft(afterValues)
-    // if (code === 20000 && data) {
-    //   setConfirmOpen(false)
-    //   navigate('/manage/regApply/regApplyList')
-    //   window.$message.success(isDraft ? '草稿保存成功' : '登记申请提交成功')
-    // }
+    const { api, afterPath } = getSubmitApi(regApproType)
+    console.log('onSubmit', api, afterPath, afterValues)
+    const { code, data } = await api(afterValues)
+    if (code === 20000 && data) {
+      setConfirmOpen(false)
+      navigate(afterPath)
+      window.$message.success(isDraft ? '草稿保存成功' : '登记申请提交成功')
+    }
   }
   // 表单回填
   const fillForm = async () => {
@@ -184,14 +188,9 @@ const RegForm = ({
                   title={groupTitle(`${regApproTypeSubTitle}原因`)}
                 >
                   <UpdateReason
+                    regApproType={regApproType}
                     uploadOnlyId={uploadOnlyId}
                     setUploadCount={setUploadCount}
-                    templateFiles={{
-                      productAndServiceDetails:
-                        templateFileRecord?.productAndServiceDetails,
-                      infoSecurityAssessReport:
-                        templateFileRecord?.infoSecurityAssessReport
-                    }}
                   />
                 </ProForm.Group>
               </>
@@ -288,22 +287,24 @@ const RegForm = ({
               >
                 提交
               </Button>
-              <Button
-                type='default'
-                onClick={() => {
-                  if (uploadCount !== 0) {
-                    window.$message.warning('请等待文件上传完成')
-                    return
-                  }
-                  setIsDraft(true) // 保存草稿时设置为草稿
-                  const values = onBeforeSave() // 校验草稿前信息
-                  if (values) {
-                    setConfirmOpen(true)
-                  }
-                }}
-              >
-                保存
-              </Button>
+              {!['4', '5'].includes(regApproType) && (
+                <Button
+                  type='default'
+                  onClick={() => {
+                    if (uploadCount !== 0) {
+                      window.$message.warning('请等待文件上传完成')
+                      return
+                    }
+                    setIsDraft(true) // 保存草稿时设置为草稿
+                    const values = onBeforeSave() // 校验草稿前信息
+                    if (values) {
+                      setConfirmOpen(true)
+                    }
+                  }}
+                >
+                  保存
+                </Button>
+              )}
             </Flex>
           </div>
         </div>

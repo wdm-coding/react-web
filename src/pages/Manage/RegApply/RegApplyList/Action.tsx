@@ -82,6 +82,13 @@ const Action = ({ row, btn, onReloadList }: ActionProps) => {
         visible: () => btn.includes('detail')
       },
       {
+        key: 'viewConfirm',
+        label: '查看确认单',
+        danger: false,
+        onClick: () => {},
+        visible: () => btn.includes('viewConfirm')
+      },
+      {
         key: 'delete',
         label: '删除',
         popconfirm: {

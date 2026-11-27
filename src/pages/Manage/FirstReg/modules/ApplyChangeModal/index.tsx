@@ -7,6 +7,7 @@ import Icon from '@/components/Icon'
 import icon1 from '@/assets/images/manage/icon1.png'
 import icon2 from '@/assets/images/manage/icon2.png'
 import useModal from '@/hooks/useModal'
+import EllipsisText from '@/components/EllipsisText'
 const ApplyChangeModal = ({
   open,
   onCancel,
@@ -61,15 +62,23 @@ const ApplyChangeModal = ({
   const columns = [
     {
       title: '流水号',
-      dataIndex: 'serialNumber'
+      dataIndex: 'serialNumber',
+      width: 150
     },
     {
       title: '登记数据名称',
-      dataIndex: 'dataRegistName'
+      dataIndex: 'dataRegistName',
+      width: 380,
+      render: (_, row) => (
+        <div style={{ width: '100%' }}>
+          <EllipsisText text={row.dataRegistName} />
+        </div>
+      )
     },
     {
       title: '登记数据类型',
       dataIndex: 'dataRegistType',
+      width: 180,
       render: (_: any, row: any) => (
         <span className={styles.typeCell}>
           <Icon
@@ -83,14 +92,15 @@ const ApplyChangeModal = ({
     },
     {
       title: '申请时间',
-      dataIndex: 'applyForTime'
+      dataIndex: 'applyForTime',
+      width: 150
     }
   ]
   return (
     <Modal
       title='选择变更数据资源'
       open={open}
-      width={760}
+      width={900}
       onCancel={onCancel}
       mask={{ closable: false }}
       footer={

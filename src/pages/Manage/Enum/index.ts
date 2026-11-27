@@ -172,7 +172,7 @@ export const regApplyTypeEnum = [
   {
     label: '登记通过',
     value: 9,
-    btn: ['detail', 'seeConfim'],
+    btn: ['detail', 'viewConfirm'],
     color: '#52C41A'
   },
   {
