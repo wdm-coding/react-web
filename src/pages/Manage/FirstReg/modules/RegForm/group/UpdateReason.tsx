@@ -100,7 +100,7 @@ const UpdateReason: React.FC<DataSourceProps> = ({
           })
         }}
       />
-      {regApproType === '5' && (
+      {(regApproType === '4' || regApproType === '5') && (
         <ProFormUploadButton
           title='上传'
           label='其他证明材料'

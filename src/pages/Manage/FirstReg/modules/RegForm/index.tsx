@@ -95,6 +95,18 @@ const RegForm = ({
   // 表单校验通过
   const onFinish = async () => {
     setIsDraft(false) // 提交时默认不是草稿
+    if (regApproType === '4' || regApproType === '5') {
+      // const values = formRef.current?.getFieldsValue()
+      // onSubmit({
+      //   applyForProof
+      //   dataRegistId
+      //   orgDataRegistName
+      //   personage
+      //   proofMaterials
+      //   supplement
+      // })
+      return
+    }
     setConfirmOpen(true) // 打开确认弹窗
   }
   // 提交表单
@@ -129,7 +141,7 @@ const RegForm = ({
     if (code === 20000) {
       setDetail(data)
       setTimeout(() => {
-        formRef.current?.setFieldsValue(getFullFieldParams(data))
+        formRef.current?.setFieldsValue(getFullFieldParams(data, regApproType))
       }, 500)
     }
     setLoading(false)
@@ -316,7 +328,7 @@ const RegForm = ({
       </Spin>
       {/* 确认登记信息弹窗 */}
       <ConfirmInfo
-        values={formRef.current?.getFieldsValue() || null}
+        values={getFullFieldParams(detail, regApproType)}
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={onConfirm}

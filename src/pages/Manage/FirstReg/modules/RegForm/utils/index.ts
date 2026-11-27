@@ -154,7 +154,7 @@ export const getAuthOperatList = (authOperatList: any[]) => {
 }
 
 // 回显表单数据
-export const getFullFieldParams = (originData: any) => {
+export const getFullFieldParams = (originData: any, regApproType: string) => {
   // 获取行业名称、区域名称 、登记数据名称
   const [coverageAreaName, industryName, dataName] = getRegistName(
     originData?.industryList || [],
@@ -290,18 +290,22 @@ export const getFullFieldParams = (originData: any) => {
     )
   }
   // 变更/更正/注销/续展信息·
-  const changeData = {
-    supplement: originData?.supplement || '',
-    proofMaterials: setUploadFileList(originData?.proofMaterials || ''),
-    applyForProof: setUploadFileList(originData?.applyForProof || ''),
-    ...(originData?.otherProofMaterials
-      ? {
-          otherProofMaterials: setUploadFileList(
-            originData?.otherProofMaterials || ''
-          )
-        }
-      : {})
+  let changeData = {}
+  if (regApproType === '2' || regApproType === '3') {
+    changeData = {
+      supplement: originData?.supplement || '',
+      proofMaterials: setUploadFileList(originData?.proofMaterials || ''),
+      applyForProof: setUploadFileList(originData?.applyForProof || ''),
+      ...(originData?.otherProofMaterials
+        ? {
+            otherProofMaterials: setUploadFileList(
+              originData?.otherProofMaterials || ''
+            )
+          }
+        : {})
+    }
   }
+  console.log('changeData', originData?.regApproType, changeData)
   return {
     ...baseData,
     ...proxyData,
