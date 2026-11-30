@@ -10,26 +10,30 @@ const FirstReg = () => {
   const { type } = useParams()
   const [dataRegId, setDataRegId] = useState<string | null>(null)
   const [orgDataRegistId, setOrgDataRegistId] = useState<string | null>(null)
-  const { dataRegistId, regApproType, applyChange } = location?.state || {}
-  // 变更登记弹窗状态
+
+  // 路径参数中：登记记录ID, 登记申请类型, 是否变更登记数据
+  const { dataRegistId, regApproType } = location?.state || {}
+
+  // 变更、更正、注销。续展登记弹窗状态
   const [applyChangeOpen, setApplyChangeOpen] = useState<boolean>(false)
   const [applyChangeLoading, setApplyChangeLoading] = useState<boolean>(false)
-  // regApproType 不存在时弹出登记须知
+
+  // regApproType 判断是否弹出登记须知
   const [mattersOpen, setMattersOpen] = useState(
     (regApproType === '1' || !regApproType) && !dataRegistId
   )
+
   useEffect(() => {
     setDataRegId(dataRegistId || '')
     if (type === 'add') {
       setMattersOpen((regApproType === '1' || !regApproType) && !dataRegistId)
+      // 变更、更正、注销、续展选择数据弹窗状态
+      if (['2', '3', '4', '5'].includes(regApproType)) {
+        setApplyChangeOpen(true)
+      }
     }
   }, [type, regApproType, dataRegistId])
-  // 打开登记数据变化弹窗
-  useEffect(() => {
-    if (applyChange) {
-      setApplyChangeOpen(true)
-    }
-  }, [applyChange])
+
   // 登记数据变化确认
   const onApplyChangeConfirm = async ({
     dataRegistId,
