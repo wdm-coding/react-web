@@ -489,6 +489,7 @@ export const submitTransform = (
   })
   if (['4', '5'].includes(regApproType)) {
     return {
+      orgDataRegistName: submitData.orgDataRegistName || '',
       supplement: submitData.supplement || '',
       proofMaterials: submitData.proofMaterials || '',
       applyForProof: submitData.applyForProof || '',
