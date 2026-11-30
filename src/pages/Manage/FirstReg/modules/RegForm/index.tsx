@@ -136,9 +136,7 @@ const RegForm = ({
     })
     if (code === 20000) {
       setDetail(data)
-      setTimeout(() => {
-        formRef.current?.setFieldsValue(getFullFieldParams(data, regApproType))
-      }, 500)
+      formRef.current?.setFieldsValue(getFullFieldParams(data, regApproType))
     }
     setLoading(false)
   }

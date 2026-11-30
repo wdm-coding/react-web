@@ -7,12 +7,13 @@ import { useLocation, useParams } from 'react-router-dom'
 import ApplyChangeModal from './modules/ApplyChangeModal'
 const FirstReg = () => {
   const location = useLocation()
-  const { type } = useParams()
-  const [dataRegId, setDataRegId] = useState<string | null>(null)
-  const [orgDataRegistId, setOrgDataRegistId] = useState<string | null>(null)
-
   // 路径参数中：登记记录ID, 登记申请类型, 是否变更登记数据
   const { dataRegistId, regApproType } = location?.state || {}
+  const { type } = useParams()
+  const [dataRegId, setDataRegId] = useState<string | null>(
+    dataRegistId || null
+  )
+  const [orgDataRegistId, setOrgDataRegistId] = useState<string | null>(null)
 
   // 变更、更正、注销。续展登记弹窗状态
   const [applyChangeOpen, setApplyChangeOpen] = useState<boolean>(false)
@@ -24,7 +25,6 @@ const FirstReg = () => {
   )
 
   useEffect(() => {
-    setDataRegId(dataRegistId || '')
     if (type === 'add') {
       setMattersOpen((regApproType === '1' || !regApproType) && !dataRegistId)
       // 变更、更正、注销、续展选择数据弹窗状态

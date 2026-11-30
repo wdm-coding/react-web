@@ -1,6 +1,6 @@
 import { getEnumLabel } from '@/pages/Manage/Enum'
 import dayjs from 'dayjs'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 type ProcessItem = {
   title: string
   subTitle?: string
@@ -8,6 +8,7 @@ type ProcessItem = {
   taskDetailsId?: string | number
 }
 const splitTime = (data: string) => {
+  if (!data) return {}
   const [day, time] = dayjs(data)
     ?.format('YYYY-MM-DD HH:mm:ss')
     ?.split(' ') || ['', '']
@@ -16,20 +17,6 @@ const splitTime = (data: string) => {
     description: time
   }
 }
-const processEnum = [
-  {
-    regApproType: '1',
-    list: ['首次登记申请', '业务受理', '业务审核', '数据公示', '发放确认单']
-  },
-  {
-    regApproType: '2',
-    list: ['变更提交登记申请', '业务受理', '业务审核', '数据公示', '发放确认单']
-  },
-  {
-    regApproType: '3',
-    list: ['更正登记申请', '业务受理', '业务审核', '数据公示', '发放确认单']
-  }
-]
 const tabColumns = [
   {
     title: '处理时间',
@@ -92,79 +79,71 @@ const useProcess = (regApproType: string, status: string) => {
   const [items, setItems] = useState<ProcessItem[]>([])
   const [current, setCurrent] = useState<number>(0)
   const [dataSource, setDataSource] = useState<ProcessItem[]>([])
-  const beseProcess = useMemo(
-    () =>
-      processEnum.find((item: any) => item.regApproType === regApproType)
-        ?.list || [],
-    [regApproType]
-  )
-  const _setItems = (taskDetails: any[]) => {
-    let list = taskDetails?.map((item: any, index: number) => {
-      if (index === 0) {
-        return {
+  const list = (status: string, regApproType: string, taskDetails: any[]) => {
+    const lastItem = taskDetails?.[taskDetails.length - 1]
+    console.log(taskDetails)
+    if (
+      status === '待受理' ||
+      status === '公示中' ||
+      status === '登记通过' ||
+      status === '待审批' ||
+      status === '受理中' ||
+      status === '制证' ||
+      status === '已作废'
+    ) {
+      return [
+        {
           title: `${getEnumLabel('regApproTypeEnum', regApproType)}申请`,
-          ...splitTime(item.processingTime)
-        }
-      } else {
-        return {
-          title: item.processType,
-          ...splitTime(item.processingTime)
-        }
-      }
-    })
-    let concatList = []
-    if (['拒绝登记', '退回补正'].includes(status)) {
-      const lastElement = list.pop()
-      concatList.push({
-        title: status,
-        subTitle: lastElement?.subTitle || '',
-        description: lastElement?.description || '',
-        status: 'error'
-      })
-    } else if (status === '登记通过') {
-      concatList = beseProcess
-        .slice(taskDetails.length)
-        .map((item: string) => ({
-          title: item,
-          subTitle: '',
-          description: ''
-        }))
-      concatList.push({
-        title: '发放确认单',
-        subTitle: '',
-        description: '',
-        status: 'finish'
-      })
-    } else if (status === '已撤销') {
-      concatList.push({
-        title: status,
-        subTitle: '',
-        description: '',
-        status: 'error'
-      })
-    } else {
-      concatList = beseProcess
-        .slice(taskDetails.length)
-        .map((item: string) => ({
-          title: item,
-          subTitle: '',
-          description: ''
-        }))
+          ...splitTime(taskDetails?.[0]?.processingTime || '')
+        },
+        {
+          title: '业务受理',
+          ...splitTime(taskDetails?.[1]?.processingTime || '')
+        },
+        {
+          title: '业务审核',
+          ...splitTime(taskDetails?.[2]?.processingTime || '')
+        },
+        {
+          title: '数据公示',
+          ...splitTime(taskDetails?.[3]?.processingTime || '')
+        },
+        {
+          title: lastItem?.result === '处理中' ? '制证' : '发放确认单',
+          ...splitTime(lastItem?.processingTime || '')
+        },
+        ...(status === '已作废' ? [{ title: '已作废', status: 'error' }] : [])
+      ]
     }
-    if (['2', '3', '4', '5'].includes(regApproType)) {
-      list = beseProcess.slice(0, 3).map((item: string) => ({
-        title: item,
-        subTitle: '',
-        description: ''
-      }))
+    if (status === '已撤销') {
+      return [
+        {
+          title: `${getEnumLabel('regApproTypeEnum', regApproType)}申请`,
+          ...splitTime(taskDetails?.[0]?.processingTime || '')
+        },
+        {
+          title: status,
+          status: 'error'
+        }
+      ]
     }
-    console.log('list', list, concatList)
-    const resultList = list.concat(concatList)
-    setCurrent(
-      ['登记通过', '已撤销'].includes(status)
-        ? resultList.length - 1
-        : taskDetails.length - 1
+    return []
+  }
+  const _setItems = (taskDetails: any[]) => {
+    const resultList = list(status, regApproType, taskDetails)
+    // 取出第一个没有subTitle的元素index
+    const firstIndex = resultList.findIndex(
+      (item: ProcessItem) => !item.subTitle
     )
+    let currentIndex = firstIndex
+    if (status === '已撤销') {
+      currentIndex = 1
+    }
+    if (status === '登记通过') {
+      currentIndex = 4
+    }
+    console.log(resultList, currentIndex)
+    setCurrent(currentIndex)
     setItems(resultList)
     const tableList = taskDetails.map((item: any) => ({
       ...item,
