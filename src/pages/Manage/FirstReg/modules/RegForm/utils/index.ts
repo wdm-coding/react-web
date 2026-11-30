@@ -482,7 +482,7 @@ export const submitTransform = (params: any, draft: boolean) => {
       delete submitData[key]
     }
   })
-  return { ...submitData, sharingMethod: submitData?.sharingMethod || '' }
+  return { ...submitData, sharingMethod: params?.sharingMethod || '' }
 }
 
 // 获取数据提交接口

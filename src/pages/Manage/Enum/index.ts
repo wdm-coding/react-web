@@ -167,7 +167,7 @@ export const desensitizationMethodEnum = [
   { label: '伪数据生成', value: '6' },
   { label: '其他', value: '7' }
 ]
-// 审核类型
+// 审核状态 + 按钮权限
 export const regApplyTypeEnum = [
   {
     label: '登记通过',
@@ -281,7 +281,7 @@ export const regApplyTypeEnum = [
     label: '公示中',
     value: 7,
     btn: ['detail', 'cancelReg'],
-    color: '#52C41A'
+    color: '#1677FF'
   }
 ]
 // 主体性质

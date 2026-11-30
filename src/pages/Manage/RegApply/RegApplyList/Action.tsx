@@ -12,6 +12,7 @@ interface ActionProps {
 const Action = ({ row, btn, onReloadList }: ActionProps) => {
   const { env } = useModal('global')
   const navigate = useNavigate()
+  // 删除登记申请草稿
   const deleteRegApplyDraft = async () => {
     const { code, data } = await RegApplyApi.deleteRegApplyDraft({
       dataRegistId: row?.dataRegistId || null
@@ -51,6 +52,34 @@ const Action = ({ row, btn, onReloadList }: ActionProps) => {
       onReloadList()
     }
   }
+  const cancelTitle = useMemo(() => {
+    switch (row?.regApproType) {
+      case '1':
+        return '撤销登记'
+      case '2':
+        return '撤销变更'
+      case '3':
+        return '撤销更正'
+      case '4':
+        return '撤销注销'
+      case '5':
+        return '撤销续展'
+      default:
+        return '撤销登记'
+    }
+  }, [row?.regApproType])
+  const cancelHandler = useMemo(() => {
+    switch (row?.regApproType) {
+      case '1':
+        return cancelRegApply
+      case '2':
+        return cancelChangeRegApply
+      case '3':
+        return cancelRegCorrect
+      default:
+        return cancelRegApply
+    }
+  }, [row?.regApproType])
   const list = useMemo(
     () => [
       {
@@ -103,13 +132,14 @@ const Action = ({ row, btn, onReloadList }: ActionProps) => {
         visible: () => btn.includes('delete')
       },
       {
+        // 权限状态：登记通过、主体驳回、退回补正、不通过、制证、公示挂起、注销成功、已撤销、已作废、草稿
         key: 'cancelReg',
-        label: '撤销登记',
+        label: cancelTitle,
         danger: true,
         popconfirm: {
           title: '温馨提示',
           description: '撤销登记后将无法恢复，是否继续？',
-          onConfirm: cancelRegApply,
+          onConfirm: cancelHandler,
           onCancel: () => {},
           okText: '确认',
           cancelText: '取消'

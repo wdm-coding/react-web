@@ -99,7 +99,7 @@ const useProcess = (regApproType: string, status: string) => {
     [regApproType]
   )
   const _setItems = (taskDetails: any[]) => {
-    const list = taskDetails?.map((item: any, index: number) => {
+    let list = taskDetails?.map((item: any, index: number) => {
       if (index === 0) {
         return {
           title: `${getEnumLabel('regApproTypeEnum', regApproType)}申请`,
@@ -151,7 +151,13 @@ const useProcess = (regApproType: string, status: string) => {
           description: ''
         }))
     }
-
+    if (['2', '3', '4', '5'].includes(regApproType)) {
+      list = beseProcess.slice(0, 3).map((item: string) => ({
+        title: item,
+        subTitle: '',
+        description: ''
+      }))
+    }
     console.log('list', list, concatList)
     const resultList = list.concat(concatList)
     setCurrent(
