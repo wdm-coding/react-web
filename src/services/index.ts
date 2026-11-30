@@ -24,6 +24,7 @@ http.interceptors.request.use(
       const { headers } = config.extraParams
       config.headers = { ...config.headers, ...headers }
     }
+    console.log('config', config)
     return config
   }
 )
@@ -31,6 +32,7 @@ http.interceptors.request.use(
 // 响应拦截
 http.interceptors.response.use(
   async (res: AxiosResponse<BaseResponse>): Promise<any> => {
+    console.log('res', res)
     const resData = res.data
     if (resData.return_code === 20000) {
       return {

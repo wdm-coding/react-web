@@ -121,7 +121,6 @@ const RegForm = ({
       userInfo?.personage
     )
     const { api, afterPath } = getSubmitApi(regApproType)
-    console.log('onSubmit', api, afterPath, afterValues)
     const { code, data } = await api(afterValues)
     if (code === 20000 && data) {
       setConfirmOpen(false)

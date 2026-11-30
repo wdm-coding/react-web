@@ -208,12 +208,10 @@ const useIndusTree = () => {
     }
     // 获取到二级行业id，三级行业id
     const indKeys = getPathIdsFromLevel1(ids, getPath)
-    console.log('indKeys', indKeys)
     const firstId = ids[0]?.value
     const path = getPath(firstId) || []
     const result = path.find((item) => item.level === 1)
     const tree = buildTreeByIds(industryTree, indKeys)
-    console.log('tree', tree)
     setIndustryList(tree)
     if (levelTwo?.key === result?.key) return
     setLevelTwo(result)

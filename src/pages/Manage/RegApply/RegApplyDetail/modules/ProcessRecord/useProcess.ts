@@ -81,7 +81,6 @@ const useProcess = (regApproType: string, status: string) => {
   const [dataSource, setDataSource] = useState<ProcessItem[]>([])
   const list = (status: string, regApproType: string, taskDetails: any[]) => {
     const lastItem = taskDetails?.[taskDetails.length - 1]
-    console.log(taskDetails)
     if (
       status === '待受理' ||
       status === '公示中' ||

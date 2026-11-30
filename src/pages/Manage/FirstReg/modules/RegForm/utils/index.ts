@@ -305,7 +305,6 @@ export const getFullFieldParams = (originData: any, regApproType: string) => {
         : {})
     }
   }
-  console.log('changeData', originData?.regApproType, changeData)
   return {
     ...baseData,
     ...proxyData,
@@ -326,7 +325,6 @@ export const submitTransform = (
   regApproType: string,
   personage: string
 ) => {
-  console.log('submitTransform', params)
   // 基础数据
   const baseData: any = {
     draft,
