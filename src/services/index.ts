@@ -33,7 +33,18 @@ http.interceptors.request.use(
 http.interceptors.response.use(
   async (res: AxiosResponse<BaseResponse>): Promise<any> => {
     console.log('res', res)
-    const resData = res.data
+    let resData: any = res.data
+    // blob响应：文件流直接返回；错误JSON体先解码再走统一业务逻辑
+    if (resData instanceof Blob) {
+      if (!resData.type?.includes('application/json')) {
+        return {
+          code: 20000,
+          data: resData,
+          msg: ''
+        }
+      }
+      resData = JSON.parse(await resData.text())
+    }
     if (resData.return_code === 20000) {
       return {
         code: 20000,
@@ -62,14 +73,22 @@ http.interceptors.response.use(
   },
   async (err) => {
     const status = err.response?.status
+    // responseType为blob时错误响应体也是Blob，解码后才能拿到后端真实错误信息
+    let respData = err.response?.data
+    if (respData instanceof Blob) {
+      try {
+        respData = JSON.parse(await respData.text())
+      } catch {
+        respData = null
+      }
+    }
     let errorMsg = ''
     switch (status) {
       case 400:
         errorMsg = '请求参数错误'
         break
       case 401:
-        const response = err.response
-        const { message } = response.data
+        const { message } = respData || {}
         errorMsg = message || 'token过期'
         window.location.href = '/login'
         // 需要重新登录
@@ -81,7 +100,7 @@ http.interceptors.response.use(
         errorMsg = '路径不存在'
         break
       case 500:
-        errorMsg = '服务器异常'
+        errorMsg = respData?.return_subMsg || respData?.message || '服务器异常'
         break
       default:
         errorMsg = '网络异常'
