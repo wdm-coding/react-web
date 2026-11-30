@@ -386,3 +386,20 @@ export const getEnumLabel = (
   const enumItems = dictToEnum(enumKey)
   return enumItems[value] || value
 }
+// 获取登记申请类型标签
+export const getRegApproTypeLabel = (value: string) => {
+  switch (value) {
+    case '1':
+      return '首次'
+    case '2':
+      return '变更'
+    case '3':
+      return '更正'
+    case '4':
+      return '注销'
+    case '5':
+      return '续展'
+    default:
+      return '首次'
+  }
+}

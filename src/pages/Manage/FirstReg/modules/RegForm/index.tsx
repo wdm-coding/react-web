@@ -77,6 +77,9 @@ const RegForm = ({
   // 保存草稿前校验
   const onBeforeSave = () => {
     const values = formRef.current?.getFieldsValue()
+    if (['4', '5'].includes(regApproType)) {
+      return values
+    }
     if (!values?.coverageArea) {
       window.$message.error('请选择覆盖区域')
       return null
@@ -95,18 +98,6 @@ const RegForm = ({
   // 表单校验通过
   const onFinish = async () => {
     setIsDraft(false) // 提交时默认不是草稿
-    if (regApproType === '4' || regApproType === '5') {
-      // const values = formRef.current?.getFieldsValue()
-      // onSubmit({
-      //   applyForProof
-      //   dataRegistId
-      //   orgDataRegistName
-      //   personage
-      //   proofMaterials
-      //   supplement
-      // })
-      return
-    }
     setConfirmOpen(true) // 打开确认弹窗
   }
   // 提交表单
@@ -123,14 +114,19 @@ const RegForm = ({
     if (orgDataRegistId) {
       baseParams.orgDataRegistId = orgDataRegistId
     }
-    const afterValues = await submitTransform(baseParams, isDraft)
+    const afterValues = await submitTransform(
+      baseParams,
+      isDraft,
+      regApproType,
+      userInfo?.personage
+    )
     const { api, afterPath } = getSubmitApi(regApproType)
     console.log('onSubmit', api, afterPath, afterValues)
     const { code, data } = await api(afterValues)
     if (code === 20000 && data) {
       setConfirmOpen(false)
       navigate(afterPath)
-      window.$message.success(isDraft ? '草稿保存成功' : '登记申请提交成功')
+      window.$message.success(isDraft ? '保存成功' : '提交成功')
     }
   }
   // 表单回填

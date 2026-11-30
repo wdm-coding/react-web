@@ -84,6 +84,34 @@ const sharedDataColumns = [
 ]
 
 const columns: Record<string, Column[]> = {
+  // 变更、更正、注销、续展信息
+  changeData: [
+    {
+      label: '原因',
+      key: 'supplement',
+      span: 24
+    },
+    {
+      label: '证明材料',
+      key: 'proofMaterials',
+      span: 24,
+      render: (record) => <FileView files={record?.proofMaterials} />
+    },
+    {
+      label: '申请承诺函',
+      key: 'applyForProof',
+      span: 24,
+      render: (record) => <FileView files={record?.applyForProof} />
+    },
+    {
+      label: '其他证明材料',
+      key: 'otherProofMaterials',
+      span: 24,
+      visible: (record) =>
+        record?.regApproType === '4' || record?.regApproType === '5',
+      render: (record) => <FileView files={record?.otherProofMaterials} />
+    }
+  ],
   // 数据基本信息
   baseData: [
     {

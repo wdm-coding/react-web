@@ -8,6 +8,7 @@ import certManageApi from '@/api/certManage'
 import { useRequest } from '@/hooks/useRequest'
 import ProcessRecord from './modules/ProcessRecord'
 import CertView from './modules/CertView'
+import { getRegApproTypeLabel } from '../../Enum'
 const RegApplyDetail = () => {
   const location = useLocation()
   const { dataRegistId, regApproType, certificateId } = location?.state || {}
@@ -46,6 +47,13 @@ const RegApplyDetail = () => {
           status={detail?.status || ''}
           taskDetails={detail?.taskDetails || []}
         />
+        {['2', '3', '4', '5'].includes(regApproType || '') && (
+          <DetailCard
+            title={`${getRegApproTypeLabel(regApproType || '')}登记信息`}
+            detailData={detail}
+            columns={columns?.changeData || []}
+          />
+        )}
         <DetailCard
           title='数据基本信息'
           detailData={detail}
