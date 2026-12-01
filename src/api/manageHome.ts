@@ -12,5 +12,19 @@ class ManageHomeApi {
   // 获取管理端首页我的消息
   @Post('home/noticeList')
   static getNoticeList: RequestFn<any, any>
+
+  // 删除我的消息
+  @Post('home/updateNotice')
+  static deleteNotice: RequestFn<
+    {
+      noticeId: string
+      recordStatus: -1
+    },
+    any
+  >
+
+  // 全部已读
+  @Post('home/readAll')
+  static readAllNotice: RequestFn<any, any>
 }
 export default ManageHomeApi

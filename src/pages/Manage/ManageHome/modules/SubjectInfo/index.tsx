@@ -6,23 +6,27 @@ import logo from '@/assets/images/manage/company-logo.png'
 
 import { getEnumLabel } from '@/pages/Manage/Enum/index'
 import { IdcardOutlined, LinkOutlined } from '@ant-design/icons'
+import { ReactNode } from 'react'
 interface SubjectInfoProps {
   title?: string
   accountInfo: {
-    institutionName: string
+    institutionName?: string
     institutionCode: string
     institutionType: string
     country: string
     region?: string
+    institutionTypeName?: string
   }
   loading: boolean
   personage: boolean
+  children?: ReactNode
 }
 const SubjectInfo = ({
   title,
   accountInfo,
   loading,
-  personage
+  personage,
+  children
 }: SubjectInfoProps) => {
   const handleUnbind = () => {}
   return (
@@ -88,7 +92,7 @@ const SubjectInfo = ({
           </Flex>
         ) : (
           // 企业账号主体信息
-          <Flex>
+          <Flex className='subject-info-content'>
             <Icon name={logo} />
             <Flex
               align='center'
@@ -107,7 +111,7 @@ const SubjectInfo = ({
               <div className={styles.fielditem}>
                 <Field
                   label='机构类型:'
-                  value={accountInfo?.institutionType || '-'}
+                  value={accountInfo?.institutionTypeName || '-'}
                 />
               </div>
               <div className={styles.fielditem}>
@@ -119,6 +123,7 @@ const SubjectInfo = ({
             </Flex>
           </Flex>
         )}
+        {children}
       </Card>
     </div>
   )

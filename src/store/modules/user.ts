@@ -21,10 +21,14 @@ const createUserSlice: StateCreator<
     if (res.code === 20000) {
       const insRes = await UserApi.getInsList()
       if (insRes.code === 20000) {
-        const currentIns =
-          get().userInfo?.currentIns || res?.data?.personage
-            ? (insRes.data || []).find((v: any) => v.setDefault === 1)
-            : insRes.data?.[0]
+        let currentIns = null
+        if (get().userInfo?.currentIns) {
+          currentIns = get().userInfo?.currentIns
+        } else {
+          currentIns = res?.data?.personage
+            ? (insRes?.data || []).find((v: any) => v?.setDefault === 1)
+            : insRes?.data?.[0]
+        }
         let menusPermissions = ['CertificateManage', 'Registration']
         if (res?.data?.personage) {
           menusPermissions = await get().fetchMenusPermissions({
@@ -33,10 +37,12 @@ const createUserSlice: StateCreator<
         }
         set((state) => {
           state.userInfo = {
-            ...res.data,
-            insList: insRes.data || [],
+            ...(res?.data || {}),
+            insList: insRes?.data || [],
             currentIns,
-            userName: res.personage ? res.userName : currentIns.institutionName,
+            userName: res?.data?.personage
+              ? res?.data?.userName
+              : currentIns?.institutionName || '',
             menuShow: res?.data?.menuShow.concat(menusPermissions || [])
           }
         })

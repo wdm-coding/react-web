@@ -9,11 +9,12 @@ const iconModules = import.meta.glob<{
   eager: true,
   query: '?react'
 })
-const svgIconNames = Object.keys(iconModules).map((key) =>
-  key
-    .replace(/^\.\/|\.svg$/g, '')
-    .split('/')
-    .pop()!
+const svgIconNames = Object.keys(iconModules).map(
+  (key) =>
+    key
+      .replace(/^\.\/|\.svg$/g, '')
+      .split('/')
+      .pop()!
 )
 
 // svg图标名称类型
