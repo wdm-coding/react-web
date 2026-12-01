@@ -129,7 +129,15 @@ const createUserSlice: StateCreator<
     try {
       const { random, publicKey } = await get().fetchSecret()
       const password = Encrypt({ random, publicKey }, params.password)
-      await UserApi[apiType + 'Register']({ ...params, password })
+      await UserApi[apiType + 'Register'](
+        { ...params, password },
+        {
+          headers: {
+            randomid: `${get().randomId}`,
+            captchaId: get().captchaId
+          }
+        }
+      )
       return Promise.resolve(true)
     } catch (error) {
       throw error

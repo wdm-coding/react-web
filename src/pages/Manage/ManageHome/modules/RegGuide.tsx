@@ -1,7 +1,6 @@
 import { Button, Tooltip } from 'antd'
 import styles from '../index.module.scss'
 import { Fragment, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import icon3 from '@/assets/images/manage/icon3.png'
 import guide1 from '@/assets/images/manage/man-home-guide1.png'
 import guide2 from '@/assets/images/manage/man-home-guide2.png'
@@ -39,7 +38,6 @@ const guideSteps = [
   }
 ]
 const RegGuide = () => {
-  const navigate = useNavigate()
   const [collapsed, setCollapsed] = useState(false)
   const onCollapse = () => {
     setCollapsed(!collapsed)

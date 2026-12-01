@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   ProForm,
   ProFormDateRangePicker,
@@ -12,17 +12,42 @@ import { idTypeEnum } from '@/pages/Manage/Enum'
 import CaptchaFormItem from './CaptchaFormItem'
 import AgreementItem from './AgreementItem'
 import styles from '../index.module.scss'
-import UserApi from '@/api/user'
+import useModal from '@/hooks/useModal'
+import { transformDateRange } from '@/pages/Manage/FirstReg/modules/RegForm/utils/index'
+import { validateIdCard } from '@/utils/validate'
 
 // 个人注册（单步）
 const PersonReg = () => {
+  const captchaRef = useRef<any>(null)
+  const { userRegister } = useModal('user')
   const navigate = useNavigate()
-  const formRef = useRef<ProFormInstance | undefined>(undefined)
+  const formRef = useRef<ProFormInstance | null>(null)
+  useEffect(() => {
+    captchaRef.current?.refresh()
+  }, [])
   // 注册提交
   const onFinish = async (values: any) => {
-    console.log('个人注册提交', values)
-    // window.$message.success('注册成功')
-    // navigate('/login')
+    try {
+      const success = await userRegister(
+        {
+          userName: values?.userName,
+          idType: values?.idType,
+          idNumber: values?.idNumber,
+          telephone: values?.telephone,
+          captchaCode: values?.captchaCode,
+          password: values?.password,
+          idStartTime: transformDateRange(values?.idTimeRange)[0],
+          idEndTime: transformDateRange(values?.idTimeRange)[1]
+        },
+        'personage'
+      )
+      if (success) {
+        window.$message.success('注册成功')
+        navigate('/login')
+      }
+    } catch (error) {
+      captchaRef.current?.refresh()
+    }
   }
   return (
     <>
@@ -34,17 +59,30 @@ const PersonReg = () => {
         formRef={formRef}
         submitter={false}
         onFinish={onFinish}
+        initialValues={{
+          userName: '若泽',
+          idType: '1',
+          idNumber: '620122199412121212',
+          idTimeRange: ['2025-12-01', '2030-12-31'],
+          telephone: '17693198620',
+          password: 'Admin123#$',
+          repassword: 'Admin123#$'
+        }}
       >
         <ProFormText
           name='userName'
           label='真实姓名'
           placeholder='请输入真实姓名'
           rules={[{ required: true, message: '请输入真实姓名' }]}
+          fieldProps={{
+            maxLength: 20
+          }}
         />
         <ProForm.Item
           label='证件信息'
           required
           name='idInfo'
+          dependencies={['idType', 'idNumber']}
           rules={[
             {
               validator: () => {
@@ -55,6 +93,11 @@ const PersonReg = () => {
                 }
                 if (!idNumber) {
                   return Promise.reject(new Error('请输入证件号'))
+                }
+                // 校验证件号格式
+                const { valid, message } = validateIdCard(idNumber)
+                if (!valid) {
+                  return Promise.reject(new Error(message))
                 }
                 return Promise.resolve()
               }
@@ -93,12 +136,15 @@ const PersonReg = () => {
             { pattern: /^1[3-9]\d{9}$/, message: '手机号格式不正确' }
           ]}
         />
-        <CaptchaFormItem name='captchaCode' />
+        <CaptchaFormItem name='captchaCode' ref={captchaRef} />
         <ProFormText.Password
           name='password'
           label='登录密码'
           placeholder='请输入用户密码'
           rules={[{ required: true, message: '请输入用户密码' }]}
+          fieldProps={{
+            maxLength: 20
+          }}
         />
         <ProFormText.Password
           name='repassword'
@@ -115,6 +161,9 @@ const PersonReg = () => {
               }
             })
           ]}
+          fieldProps={{
+            maxLength: 20
+          }}
         />
         <AgreementItem />
       </ProForm>

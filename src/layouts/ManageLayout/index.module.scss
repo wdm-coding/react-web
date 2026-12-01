@@ -17,11 +17,18 @@
       justify-content: center;
       color: #fff;
       background-color: #1471ff;
-      height: 50px;
+      height: 45px;
       line-height: 50px;
       font-size: 16px;
       border-radius: 5px;
-      cursor: pointer;
+      &:hover {
+        background-color: #1471ff;
+        color: #fff;
+      }
+      &:disabled {
+        background-color: rgb(178, 210, 252);
+        color: #fff;
+      }
     }
   }
 }

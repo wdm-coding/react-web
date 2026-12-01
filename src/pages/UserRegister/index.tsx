@@ -1,5 +1,4 @@
 import styles from './index.module.scss'
-import classnames from 'classnames'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import useModal from '@/hooks/useModal'

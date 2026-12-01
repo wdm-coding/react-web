@@ -8,6 +8,7 @@ import Field from '@/components/Field'
 import { getEnumLabel } from '@/pages/Manage/Enum/index'
 import type { AccountInfo } from '@/api/types/account'
 import SubjectInfo from '../ManageHome/modules/SubjectInfo'
+import useModal from '@/hooks/useModal'
 
 // 日期格式化：2025/12/31
 const formatDate = (value?: string) =>
@@ -17,6 +18,7 @@ const formatDateTime = (value?: string) =>
   value ? dayjs(value).format('YYYY/M/D HH:mm:ss') : '-'
 
 const PersonInfo = () => {
+  const { userInfo } = useModal('user')
   const { data, loading } = useRequest(() => accountApi.getAccountInfo())
   // 接口返回对象结构，与 useRequest 默认分页结构不同，此处断言为账号信息
   const info = data as unknown as AccountInfo | undefined
@@ -27,16 +29,18 @@ const PersonInfo = () => {
           <div style={{ padding: '20px 0' }}>
             <Flex align='center' className={styles.accountHead}>
               <Avatar size={64} className={styles.avatar}>
-                {info?.userName?.charAt(0) || '-'}
+                <span className={styles.avatarText}>
+                  {info?.userName?.charAt(0) || '-'}
+                </span>
               </Avatar>
               <div className={styles.companyInfo}>
                 <span style={{ fontSize: 18, fontWeight: 'bold' }}>
                   {info?.userName || '-'}
                 </span>
-                <Field label='账号:' value={info?.corpnIdNumber || '-'} />
+                <Field label='账号:' value={info?.idNumber || '-'} />
               </div>
             </Flex>
-            <Row gutter={[20, 20]} style={{ padding: '0 10px' }}>
+            <Row gutter={[20, 20]} style={{ padding: '0 10px', marginTop: 20 }}>
               <Col span={8}>
                 <Field label='联系电话:' value={info?.telephone || '-'} />
               </Col>
@@ -72,18 +76,20 @@ const PersonInfo = () => {
             </Row>
           </div>
         </Card>
-        <SubjectInfo
-          title='所属主体'
-          accountInfo={{
-            institutionName: info?.institutionName || '-',
-            institutionCode: info?.institutionCode || '-',
-            institutionType: info?.institutionType || '-',
-            country: info?.country || '-',
-            region: info?.region || '-'
-          }}
-          loading={loading}
-          personage={true}
-        />
+        {userInfo?.insList?.length > 0 && (
+          <SubjectInfo
+            title='所属主体'
+            accountInfo={{
+              institutionName: info?.institutionName || '-',
+              institutionCode: info?.institutionCode || '-',
+              institutionType: info?.institutionType || '-',
+              country: info?.country || '-',
+              region: info?.region || '-'
+            }}
+            loading={loading}
+            personage={true}
+          />
+        )}
       </div>
     </PageContainer>
   )
