@@ -130,8 +130,8 @@ const Login = () => {
           onFinish={onFinish}
           autoComplete='off'
           initialValues={{
-            username: '91620000MA74W8AH20',
-            password: 'Admin123#$'
+            username: '91620000MA74W8AH20', // 620122199412121212  91620000MA74W8AH21
+            password: 'Admin123#$' // Admin123#$  Wdm-shumei0620
           }}
           submitter={false}
         >
