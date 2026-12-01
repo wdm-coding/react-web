@@ -19,16 +19,6 @@ import CaptchaFormItem from './CaptchaFormItem'
 import AgreementItem from './AgreementItem'
 import styles from '../index.module.scss'
 
-// 登记主体类型选项
-const subjectTypeOptions = [
-  { label: '中国国家机关及其直属机构或中央企业', value: '1' },
-  { label: '地方国家机关', value: '2' },
-  { label: '事业单位', value: '3' },
-  { label: '社会团体', value: '4' },
-  { label: '企业', value: '5' },
-  { label: '其他', value: '6' }
-]
-
 // 第一步（主体信息）字段
 const step1Fields = [
   'country',
