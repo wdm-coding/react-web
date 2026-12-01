@@ -1,6 +1,14 @@
 import { Post, type RequestFn } from '@/services/http.decorator'
 
 class UserApi {
+  // 个人用户注册
+  @Post('signIn/personage')
+  static personageRegister: RequestFn<any, any>
+
+  // 企业用户注册
+  @Post('signIn/institution')
+  static institutionRegister: RequestFn<any, any>
+
   // 获取主体列表
   @Post('user/getInstitutionList')
   static getInsList: RequestFn<any, any>

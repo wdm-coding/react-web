@@ -301,7 +301,7 @@ export const institutionTypeEnum = [
   { value: '012', label: '其他' }
 ]
 // 证件类型
-export const idTypeEnum = [{ label: '身份证', value: '1' }]
+export const idTypeEnum = [{ label: '居民身份证', value: '1' }]
 // 国家
 export const countryEnum = [{ label: '中国', value: 'CHN' }]
 // 异议状态
@@ -339,6 +339,17 @@ export const approvalStatusEnum = [
   { label: '撤销', value: '-4' },
   { label: '拒绝', value: '-1' }
 ]
+// 登记主体性质
+export const institutionRegTypeEnum = [
+  { value: '1', label: '机关单位' },
+  { value: '2', label: '政府机构' },
+  { value: '3', label: '国有企业' },
+  { value: '4', label: '集体所有制企业' },
+  { value: '5', label: '联营企业' },
+  { value: '6', label: '私营企业' },
+  { value: '7', label: '股份制企业' },
+  { value: '8', label: '外资企业' }
+]
 const EnumMap = {
   whetherEnum,
   regApproTypeEnum,
@@ -363,7 +374,8 @@ const EnumMap = {
   approvalStatusEnum,
   institutionTypeEnum,
   idTypeEnum,
-  countryEnum
+  countryEnum,
+  institutionRegTypeEnum
 }
 // 将字典转换为枚举
 export const dictToEnum = (enumKey: EnumKey) => {

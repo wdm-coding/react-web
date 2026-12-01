@@ -60,20 +60,8 @@
         }
       }
     }
-    .captchaContainer {
-      height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      border: 1px solid #dfdede;
-      .captchaLoading {
-        font-size: 20px;
-        color: #666;
-        text-align: center;
-        line-height: 50px;
-        color: #006bd3;
-      }
+    .loginButton {
+      margin: 20px 0;
     }
   }
   .tokenLogin {

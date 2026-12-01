@@ -124,6 +124,17 @@ const createUserSlice: StateCreator<
       throw error
     }
   },
+  // 用户注册
+  userRegister: async (params: any, apiType: 'institution' | 'personage') => {
+    try {
+      const { random, publicKey } = await get().fetchSecret()
+      const password = Encrypt({ random, publicKey }, params.password)
+      await UserApi[apiType + 'Register']({ ...params, password })
+      return Promise.resolve(true)
+    } catch (error) {
+      throw error
+    }
+  },
   // 用户退出登录
   useLogout: async () => {
     try {

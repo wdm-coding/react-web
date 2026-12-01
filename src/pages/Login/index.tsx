@@ -1,10 +1,19 @@
 import styles from './index.module.scss'
 import useModal from '@/hooks/useModal'
 import { SafetyOutlined, UnlockOutlined, UserOutlined } from '@ant-design/icons'
-import { Form, Input, Button, Spin, Modal } from 'antd'
+import { Input, Button, Modal } from 'antd'
 import classnames from 'classnames'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import CaptchaFormItem, {
+  type CaptchaFormItemRef
+} from '@/pages/UserRegister/modules/CaptchaFormItem'
+import {
+  ProForm,
+  ProFormInstance,
+  ProFormText
+} from '@ant-design/pro-components'
+
 interface FieldType {
   username: string
   password: string
@@ -21,7 +30,8 @@ const loginMethodOptions = [
   }
 ]
 const Login = () => {
-  const [formRef] = Form.useForm()
+  const formRef = useRef<ProFormInstance>(null)
+  const captchaRef = useRef<CaptchaFormItemRef>(null)
   const navigate = useNavigate()
   const [loginMethod, setLoginMethod] = useState<'subject' | 'personal'>(
     'subject'
@@ -29,19 +39,7 @@ const Login = () => {
   const { siteName, env } = useModal('global')
   const [modalOpen, setModalOpen] = useState(false)
   const [tokenCookie, setTokenCookie] = useState('')
-  const { fetchCaptcha, userLogin } = useModal('user')
-  const [captcha, setCaptcha] = useState<any>({
-    loading: false,
-    captchaImg: ''
-  })
-  const getCaptch = async () => {
-    setCaptcha({ ...captcha, loading: true })
-    const base64Str = await fetchCaptcha()
-    setCaptcha({ ...captcha, loading: false, captchaImg: base64Str })
-  }
-  useEffect(() => {
-    getCaptch()
-  }, [])
+  const { userLogin } = useModal('user')
   const onFinish = async (values: FieldType) => {
     const params: any = {
       captcha: values.captcha,
@@ -59,7 +57,8 @@ const Login = () => {
       navigate(redirectUrl, { replace: true })
       window.$message.success('登录成功')
     } catch (error) {
-      getCaptch()
+      // 登录失败，刷新验证码
+      captchaRef.current?.refresh()
       console.log('账号密码-登录失败', error)
     }
   }
@@ -86,6 +85,8 @@ const Login = () => {
         navigate(redirectUrl, { replace: true })
         window.$message.success('登录成功')
       } catch (error) {
+        // 登录失败，刷新验证码
+        captchaRef.current?.refresh()
         console.log('token-登录失败', error)
       }
     }
@@ -107,9 +108,8 @@ const Login = () => {
             (item: { label: string; value: 'subject' | 'personal' }) => (
               <div
                 onClick={() => {
-                  formRef?.resetFields()
+                  formRef?.current?.resetFields()
                   setLoginMethod(item.value)
-                  getCaptch()
                 }}
                 key={item.value}
                 className={classnames(styles.segmentedItem, {
@@ -121,9 +121,9 @@ const Login = () => {
             )
           )}
         </div>
-        <Form
+        <ProForm<FieldType>
           name='loginForm'
-          form={formRef}
+          formRef={formRef}
           labelCol={{ span: 0 }}
           wrapperCol={{ span: 24 }}
           style={{ width: 400 }}
@@ -133,88 +133,67 @@ const Login = () => {
             username: '91620000MA74W8AH20',
             password: 'Admin123#$'
           }}
+          submitter={false}
         >
-          <Form.Item<FieldType>
+          <ProFormText
             label='Username'
             name='username'
             rules={[{ required: true, message: '请输入用户名' }]}
-          >
-            <Input
-              placeholder='请输入用户名'
-              style={{ height: '50px' }}
-              prefix={
+            fieldProps={{
+              style: { height: '50px' },
+              prefix: (
                 <UserOutlined style={{ fontSize: '16px', color: '#006BD3' }} />
-              }
-            />
-          </Form.Item>
+              )
+            }}
+          />
 
-          <Form.Item<FieldType>
+          <ProFormText.Password
             label='Password'
             name='password'
             rules={[{ required: true, message: '请输入密码' }]}
-          >
-            <Input.Password
-              placeholder='请输入密码'
-              style={{ height: '50px' }}
-              prefix={
+            fieldProps={{
+              style: { height: '50px' },
+              prefix: (
                 <UnlockOutlined
                   style={{ fontSize: '16px', color: '#006BD3' }}
                 />
-              }
-            />
-          </Form.Item>
-
-          <Form.Item<FieldType>
-            label='captcha'
+              )
+            }}
+          />
+          <CaptchaFormItem
             name='captcha'
-            rules={[{ required: true, message: '请输入验证码' }]}
+            ref={captchaRef}
+            fieldProps={{
+              style: { height: '50px' },
+              prefix: (
+                <SafetyOutlined
+                  style={{ fontSize: '16px', color: '#006BD3' }}
+                />
+              )
+            }}
+          />
+        </ProForm>
+        <div className={styles.loginButton}>
+          <Button
+            type='primary'
+            htmlType='submit'
+            style={{
+              width: '100%',
+              height: '50px',
+              background: 'linear-gradient( 271deg, #006BD3 0%, #0091FF 100%)'
+            }}
+            onClick={() => formRef?.current?.submit()}
           >
-            <div className='flex items-center gap-8'>
-              <Input
-                placeholder='请输入验证码'
-                style={{ width: 250, height: '50px' }}
-                prefix={
-                  <SafetyOutlined
-                    style={{ fontSize: '16px', color: '#006BD3' }}
-                  />
-                }
-              />
-              <div className={styles.captchaContainer}>
-                <Spin size='small' spinning={captcha.loading}>
-                  {captcha.loading ? (
-                    <div
-                      className={styles.captchaLoading}
-                      style={{ width: '9.38vw', height: '50px' }}
-                    >
-                      加载中
-                    </div>
-                  ) : (
-                    <img
-                      src={`data:image/png;base64,${captcha?.captchaImg}`}
-                      style={{ width: '9.38vw', height: '50px' }}
-                      onClick={() => getCaptch()}
-                      alt='验证码'
-                    />
-                  )}
-                </Spin>
-              </div>
-            </div>
-          </Form.Item>
-
-          <Form.Item label={null}>
-            <Button
-              type='primary'
-              htmlType='submit'
-              style={{
-                width: '100%',
-                height: '50px',
-                background: 'linear-gradient( 271deg, #006BD3 0%, #0091FF 100%)'
-              }}
-            >
-              登录
-            </Button>
-          </Form.Item>
-        </Form>
+            登录
+          </Button>
+        </div>
+        <div
+          className='text-center cursor-pointer'
+          style={{ color: '#006BD3', marginBottom: 20 }}
+          onClick={() => navigate('/userRegister')}
+        >
+          注册
+        </div>
         <div
           className='text-center cursor-pointer'
           style={{ color: '#006BD3' }}

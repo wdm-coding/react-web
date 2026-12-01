@@ -25,6 +25,10 @@ export interface UserSlice {
   fetchCurrentUser: () => Promise<void> // 获取当前用户信息
   fetchMenusPermissions: (params: any) => Promise<any> // 获取菜单权限
   userLogin: (params: any) => Promise<any> // 用户登录
+  userRegister: (
+    params: any,
+    apiType: 'institution' | 'personage'
+  ) => Promise<boolean> // 用户注册
   fetchCaptcha: () => Promise<any> // 获取图片验证码
   captchaId: string // 图片验证码id
   fetchSecret: () => Promise<any> // 获取加密公钥

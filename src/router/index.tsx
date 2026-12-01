@@ -9,6 +9,7 @@ export interface RouterItem {
 }
 export const whitePaths = [
   '/',
+  '/userRegister',
   '/ssoLogin',
   '/404',
   '/login',
@@ -304,6 +305,11 @@ export const list: RouterItem[] = [
     path: '/login',
     name: 'Login',
     componentPath: '/Login/index.tsx'
+  },
+  {
+    path: '/userRegister',
+    name: 'UserRegister',
+    componentPath: '/UserRegister/index.tsx'
   },
   {
     path: '/ssoLogin',
