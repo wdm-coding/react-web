@@ -1,5 +1,4 @@
-import { Avatar, Button, Card, Col, Flex, Row } from 'antd'
-import { IdcardOutlined, LinkOutlined } from '@ant-design/icons'
+import { Avatar, Card, Col, Flex, Row } from 'antd'
 import dayjs from 'dayjs'
 import accountApi from '@/api/account'
 import { useRequest } from '@/hooks/useRequest'
@@ -8,6 +7,7 @@ import styles from './index.module.scss'
 import Field from '@/components/Field'
 import { getEnumLabel } from '@/pages/Manage/Enum/index'
 import type { AccountInfo } from '@/api/types/account'
+import SubjectInfo from '../ManageHome/modules/SubjectInfo'
 
 // 日期格式化：2025/12/31
 const formatDate = (value?: string) =>
@@ -20,8 +20,6 @@ const PersonInfo = () => {
   const { data, loading } = useRequest(() => accountApi.getAccountInfo())
   // 接口返回对象结构，与 useRequest 默认分页结构不同，此处断言为账号信息
   const info = data as unknown as AccountInfo | undefined
-  // TODO: 待解绑接口就绪后接入
-  const handleUnbind = () => {}
   return (
     <PageContainer title='账号信息' showBack={false}>
       <div className={styles.wrapper}>
@@ -74,65 +72,18 @@ const PersonInfo = () => {
             </Row>
           </div>
         </Card>
-        <Card title='所属主体信息' loading={loading}>
-          <Flex
-            align='center'
-            justify='space-between'
-            style={{ padding: '10px 0' }}
-          >
-            <Flex align='center'>
-              <Avatar
-                shape='square'
-                size={56}
-                className={styles.idcard}
-                icon={<IdcardOutlined />}
-              />
-              <div className={styles.companyInfo}>
-                <Flex align='center' gap={8}>
-                  <span style={{ fontSize: 18, fontWeight: 'bold' }}>
-                    {info?.institutionName || '-'}
-                  </span>
-                  <Button
-                    type='link'
-                    size='small'
-                    icon={<LinkOutlined />}
-                    onClick={handleUnbind}
-                  >
-                    解绑
-                  </Button>
-                </Flex>
-                <Field
-                  label='统一社会信用代码:'
-                  value={info?.institutionCode || '-'}
-                />
-              </div>
-            </Flex>
-            <div className={styles.fielditem}>
-              <Field
-                label='登记主体性质:'
-                value={
-                  getEnumLabel(
-                    'institutionTypeEnum',
-                    info?.institutionType || ''
-                  ) || '-'
-                }
-              />
-            </div>
-            <div className={styles.fielditem}>
-              <Field
-                label='注册国家:'
-                value={getEnumLabel('countryEnum', info?.country || '') || '-'}
-              />
-            </div>
-            <div className={styles.fielditem}>
-              <Field label='注册地址:' value={info?.region || '-'} />
-            </div>
-            <div className={styles.stamp}>
-              已认证
-              <span className={styles.stars}>★ ★ ★</span>
-            </div>
-          </Flex>
-        </Card>
+        <SubjectInfo
+          title='所属主体'
+          accountInfo={{
+            institutionName: info?.institutionName || '-',
+            institutionCode: info?.institutionCode || '-',
+            institutionType: info?.institutionType || '-',
+            country: info?.country || '-',
+            region: info?.region || '-'
+          }}
+          loading={loading}
+          personage={true}
+        />
       </div>
     </PageContainer>
   )

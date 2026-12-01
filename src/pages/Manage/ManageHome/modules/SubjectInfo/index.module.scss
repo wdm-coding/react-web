@@ -1,0 +1,48 @@
+.subjectInfo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  :global(.ant-card) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  :global(.ant-card-body) {
+    flex: 1;
+  }
+  .companyInfo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .fielditem {
+    height: 68px;
+    display: flex;
+    align-items: flex-end;
+  }
+  .avatar {
+    background-color: #fde3cf;
+    color: #fa8c16;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .idcard {
+    background-color: #1471ff;
+    border-radius: 8px;
+    font-size: 28px;
+    margin-right: 12px;
+  }
+  .stamp {
+    background: url('@/assets/images/manage/cert-icon.png') no-repeat center
+      center;
+    background-size: cover;
+    width: 90px;
+    height: 90px;
+    margin-right: 8px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+}

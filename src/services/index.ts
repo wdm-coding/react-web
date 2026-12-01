@@ -24,7 +24,6 @@ http.interceptors.request.use(
       const { headers } = config.extraParams
       config.headers = { ...config.headers, ...headers }
     }
-    console.log('config', config)
     return config
   }
 )
@@ -32,7 +31,6 @@ http.interceptors.request.use(
 // 响应拦截
 http.interceptors.response.use(
   async (res: AxiosResponse<BaseResponse>): Promise<any> => {
-    console.log('res', res)
     let resData: any = res.data
     // blob响应：文件流直接返回；错误JSON体先解码再走统一业务逻辑
     if (resData instanceof Blob) {

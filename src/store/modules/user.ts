@@ -21,9 +21,10 @@ const createUserSlice: StateCreator<
     if (res.code === 20000) {
       const insRes = await UserApi.getInsList()
       if (insRes.code === 20000) {
-        const currentIns = res.personage
-          ? (insRes.data || []).find((v) => v.setDefault === 1)
-          : insRes.data?.[0]
+        const currentIns =
+          get().userInfo?.currentIns || res?.data?.personage
+            ? (insRes.data || []).find((v: any) => v.setDefault === 1)
+            : insRes.data?.[0]
         let menusPermissions = ['CertificateManage', 'Registration']
         if (res?.data?.personage) {
           menusPermissions = await get().fetchMenusPermissions({
