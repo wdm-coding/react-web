@@ -47,6 +47,10 @@ class ApprovalManageApi {
     },
     Response<any>
   >
+
+  // 获取审批待办计数
+  @Post('registrationApplyFor/myTodoListStatistics')
+  static getExamineCount: RequestFn<any, any>
 }
 
 export default ApprovalManageApi

@@ -148,6 +148,7 @@ const JoinSubjectModal = ({
               name='idNumber'
               label='身份证号'
               rules={[
+                { required: true, message: '请输入身份证号' },
                 {
                   validator: (_, values) => {
                     if (!values) {

@@ -1,9 +1,167 @@
-import styles from './index.module.scss'
+import { useRef, useState } from 'react'
+import {
+  ActionType,
+  ProTable,
+  type ProColumns
+} from '@ant-design/pro-components'
+import { Button } from 'antd'
+import dayjs from 'dayjs'
+import accountApi from '@/api/account'
+import type { InsUserItem } from '@/api/types/account'
+import useTableScroll from '@/hooks/useTableScroll'
+import StatusView from '@/components/StatusView'
 import PageContainer from '@/layouts/ManageLayout/PageContainer'
+import JoinSubjectModal from '@/pages/Manage/ManageHome/modules/JoinSubjectModal'
+import styles from './index.module.scss'
+
+// 账号状态
+const accountStateEnum = [
+  { label: '全部', value: 99, color: '#52C41A' },
+  { label: '申请中', value: 0, color: '#52C41A' },
+  { label: '正常', value: 5, color: '#FF4D4F' },
+  { label: '待同意', value: 2, color: '#FF4D4F' },
+  { label: '拒绝', value: -2, color: '#FF4D4F' }
+]
+
 const InstUserList = () => {
+  const actionRef = useRef<ActionType>(null)
+  const [open, setOpen] = useState(false)
+  const { scroll, updateScrollY } = useTableScroll(1200)
+  // 查询机构用户管理列表
+  const fetchUserList = async (params: any) => {
+    const { current = 1, pageSize = 10, userName, state } = params
+    const { code, data } = await accountApi.getInsUserList({
+      pageNum: current,
+      pageSize,
+      ...(userName ? { userName } : {}),
+      ...(typeof state === 'number' && state !== 99 ? { state } : {})
+    })
+    const list = data?.content || []
+    updateScrollY(list.length)
+    return {
+      success: code === 20000,
+      data: list,
+      total: Number(data?.totalElements) || 0
+    }
+  }
+  const columns: ProColumns<InsUserItem>[] = [
+    {
+      title: '序号',
+      valueType: 'index',
+      width: 80,
+      search: false
+    },
+    {
+      title: '用户姓名',
+      dataIndex: 'userName',
+      width: 160,
+      formItemProps: { label: '用户名称' },
+      fieldProps: { placeholder: '请输入' }
+    },
+    {
+      title: '所属机构',
+      dataIndex: 'institutionName',
+      width: 220,
+      search: false
+    },
+    {
+      title: '手机号',
+      dataIndex: 'telephone',
+      width: 180,
+      search: false,
+      render: (_, row) => row.telephone || '-'
+    },
+    {
+      title: '账号状态',
+      dataIndex: 'state',
+      width: 120,
+      valueType: 'select',
+      fieldProps: {
+        defaultValue: 1,
+        options: [
+          { label: '全部', value: 99 },
+          ...accountStateEnum.map((item) => ({
+            label: item.label,
+            value: item.value
+          }))
+        ]
+      },
+      render: (_, row) => {
+        const item = accountStateEnum.find((s) => s.value === row.state)
+        return (
+          <StatusView
+            statusName={item?.label || '-'}
+            color={item?.color || '#000'}
+          />
+        )
+      }
+    },
+    {
+      title: '加入时间',
+      dataIndex: 'joinTime',
+      width: 180,
+      search: false,
+      render: (_, row) =>
+        row.joinTime ? dayjs(row.joinTime).format('YYYY-MM-DD HH:mm:ss') : '-'
+    },
+    {
+      title: '操作',
+      valueType: 'option',
+      width: 150,
+      fixed: 'right',
+      // TODO: 详情/授权/移除 待后端接口提供后接入
+      render: () => [
+        <Button key='detail' type='link' size='small'>
+          详情
+        </Button>,
+        <Button key='auth' type='link' size='small'>
+          授权
+        </Button>,
+        <Button key='remove' type='link' size='small'>
+          移除
+        </Button>
+      ]
+    }
+  ]
   return (
-    <PageContainer title='机构用户管理' showBack={false}>
-      <div className={styles.instUserList}>机构用户管理</div>
+    <PageContainer title='用户管理' showBack={false}>
+      <div className={styles.instUserList}>
+        <div className={styles.tableWrapper}>
+          <ProTable<InsUserItem>
+            actionRef={actionRef}
+            name='instUserList'
+            rowKey='entityApplyForId'
+            columns={columns}
+            request={(params, filters) =>
+              fetchUserList({ ...params, ...filters })
+            }
+            scroll={scroll}
+            size='small'
+            bordered
+            options={false}
+            search={{
+              labelWidth: 'auto',
+              searchText: '搜索',
+              resetText: '重置'
+            }}
+            pagination={{
+              defaultPageSize: 10,
+              totalBoundaryShowSizeChanger: 10
+            }}
+            toolBarRender={() => [
+              <Button key='invite' onClick={() => setOpen(true)}>
+                邀请用户
+              </Button>
+            ]}
+          />
+        </div>
+        <JoinSubjectModal
+          open={open}
+          setOpen={setOpen}
+          personage={false}
+          onSuccess={() => actionRef.current?.reload()}
+        />
+      </div>
     </PageContainer>
   )
 }
