@@ -35,9 +35,9 @@ export interface JoinListQuery {
 // 审批待办-我的待办/已办-申请加入处理-列表项
 export interface JoinListItem {
   userName: string
-  mobile: string
-  approvalStatus: number
-  applyTime: string
+  telephone: string
+  state: number | string
+  entityApplyForId: string
 }
 
 /** 申请加入处理列表项（TODO: 待接口就绪后核对字段） */

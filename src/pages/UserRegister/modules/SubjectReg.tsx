@@ -148,13 +148,7 @@ const SubjectReg = () => {
             name='institutionCode'
             label='统一社会信用代码'
             placeholder='请输入统一社会信用代码'
-            rules={[
-              { required: true, message: '请输入统一社会信用代码' },
-              {
-                pattern: /^[0-9A-HJ-NPQRTUWXY]{2}\d{6}[0-9A-HJ-NPQRTUWXY]{10}$/,
-                message: '统一社会信用代码格式不正确'
-              }
-            ]}
+            rules={[{ required: true, message: '请输入统一社会信用代码' }]}
           />
           <ProFormUploadButton
             name='businessLicense'
