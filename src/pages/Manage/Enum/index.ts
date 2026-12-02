@@ -331,13 +331,17 @@ export const changeStatusEnum = [
   { label: '已撤销', value: '-3', color: '#FF4D4F' },
   { label: '拒绝登记', value: '-4', color: '#FF4D4F' }
 ]
-// 审核待办-审核状态
-export const approvalStatusEnum = [
-  { label: '同意', value: '5' },
-  { label: '拒绝', value: '-2' },
-  { label: '解绑', value: '-3' },
-  { label: '撤销', value: '-4' },
-  { label: '拒绝', value: '-1' }
+// 审核待办-申请状态
+export const approvalPendingStatusEnum = [
+  { label: '申请中', value: '0', color: '#1677FF' },
+  { label: '待同意', value: '2', color: '#52C41A' }
+]
+// 审核已办-申请状态
+export const approvalCompleteStatusEnum = [
+  { label: '同意', value: '5', color: '#52C41A' },
+  { label: '拒绝', value: '-2', color: '#FA541C' },
+  { label: '解绑', value: '-3', color: '#FF4D4F' },
+  { label: '撤销', value: '-4', color: '#FF4D4F' }
 ]
 // 登记主体性质
 export const institutionRegTypeEnum = [
@@ -371,7 +375,8 @@ const EnumMap = {
   changeStatusEnum,
   certificateStatusEnum,
   examineStatusEnum,
-  approvalStatusEnum,
+  approvalPendingStatusEnum,
+  approvalCompleteStatusEnum,
   institutionTypeEnum,
   idTypeEnum,
   countryEnum,

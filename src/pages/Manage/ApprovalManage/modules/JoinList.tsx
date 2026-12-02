@@ -1,11 +1,17 @@
 import { ProColumns, ProTable } from '@ant-design/pro-components'
 import { JoinListItem } from '@/api/types/approvalManage'
-import { approvalStatusEnum, getEnumLabel } from '../../Enum'
+import {
+  approvalPendingStatusEnum,
+  approvalCompleteStatusEnum
+} from '../../Enum'
 import useTableScroll from '@/hooks/useTableScroll'
 import ApprovalManageApi from '@/api/approvalManage'
 import StatusView from '@/components/StatusView'
 import { Button } from 'antd'
+import { useNavigate } from 'react-router-dom'
+import dayjs from 'dayjs'
 const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
+  const navigate = useNavigate()
   const { scroll, updateScrollY } = useTableScroll()
   const columns: ProColumns<JoinListItem>[] = [
     {
@@ -32,54 +38,78 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
       width: 120,
       valueType: 'select',
       fieldProps: {
-        defaultValue: 0,
+        defaultValue: type === 'todo' ? 0 : 99,
         options:
           type === 'todo'
             ? [
-                {
-                  label: '申请中',
-                  value: 0
-                },
-                {
-                  label: '待同意',
-                  value: 2
-                }
+                ...approvalPendingStatusEnum.map((item) => ({
+                  label: item.label,
+                  value: Number(item.value)
+                }))
               ]
             : [
                 {
                   label: '全部',
-                  value: '99'
+                  value: 99
                 },
-                ...approvalStatusEnum.map((item) => ({
+                ...approvalCompleteStatusEnum.map((item) => ({
                   label: item.label,
                   value: Number(item.value)
                 }))
               ]
       },
       render: (_, row) => (
-        <StatusView statusName={(row.state as string) || '-'} color='#000' />
+        <StatusView
+          statusName={
+            type === 'todo'
+              ? (row.state as string) || '-'
+              : approvalCompleteStatusEnum.find(
+                  (item) => item.value === row.state.toString()
+                )?.label || '-'
+          }
+          color={
+            type === 'todo'
+              ? approvalPendingStatusEnum.find(
+                  (item) => item.label === row.state
+                )?.color || '#000'
+              : approvalCompleteStatusEnum.find(
+                  (item) => item.value === row.state.toString()
+                )?.color || '-'
+          }
+        />
       )
     },
     {
-      title: '申请时间',
-      dataIndex: 'applyTime',
+      title: type === 'todo' ? '申请时间' : '处理时间',
+      dataIndex: 'updatedTime',
       width: 180,
       search: false,
-      sorter: true
+      sorter: true,
+      render: (_, row) =>
+        dayjs(row?.updatedTime || '').format('YYYY-MM-DD HH:mm:ss')
     },
     {
       title: '操作',
       valueType: 'option',
       width: 100,
       fixed: 'right',
-      render: () => [
-        <Button type='link' size='small'>
-          审批
+      render: (_, row) => [
+        <Button
+          type='link'
+          size='small'
+          onClick={() =>
+            navigate(
+              `/manage/approvalManage/approvalDetail/${row?.entityApplyForId}`
+            )
+          }
+        >
+          {type === 'todo' ? '审批' : '详情'}
         </Button>
       ]
     }
   ]
-  const getStatus = (state?: string | number) => {
+  const getStatus = (state?: number) => {
+    console.log(state)
     if (type === 'todo') {
       return {
         ...(typeof state === 'number'
@@ -89,14 +119,10 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
             })
       }
     } else {
-      if (state !== 0 && !state) {
-        return {}
-      } else {
-        return {
-          ...(state === '99'
-            ? { state: [5, -1, -2, -3, -4] }
-            : { state: [Number(state)] })
-        }
+      return {
+        ...(state === 99 || !state
+          ? { states: [5, -1, -2, -3, -4] }
+          : { states: [Number(state)] })
       }
     }
   }

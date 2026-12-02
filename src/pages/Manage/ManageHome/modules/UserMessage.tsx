@@ -116,20 +116,40 @@ const UserMessage = ({ ref }: Props) => {
                     </div>
                   </div>
                 </Flex>
-                <Popconfirm
-                  title='确认删除吗？'
-                  onConfirm={async () => {
-                    const { code, data } = await ManageHomeApi.deleteNotice({
-                      noticeId: item?.noticeId,
-                      recordStatus: -1
-                    })
-                    if (code === 20000 && data) {
-                      getList()
-                    }
-                  }}
-                >
-                  <Button type='link'>删除</Button>
-                </Popconfirm>
+                <Flex>
+                  <Popconfirm
+                    title='确认删除吗？'
+                    onConfirm={async () => {
+                      const { code, data } = await ManageHomeApi.updateNotice({
+                        noticeId: item?.noticeId,
+                        recordStatus: -1
+                      })
+                      if (code === 20000 && data) {
+                        getList()
+                      }
+                    }}
+                  >
+                    <Button type='link'>删除</Button>
+                  </Popconfirm>
+                  {item?.isRead === 0 && (
+                    <Popconfirm
+                      title='确认删除吗？'
+                      onConfirm={async () => {
+                        const { code, data } = await ManageHomeApi.updateNotice(
+                          {
+                            noticeId: item?.noticeId,
+                            isRead: 1
+                          }
+                        )
+                        if (code === 20000 && data) {
+                          getList()
+                        }
+                      }}
+                    >
+                      <Button type='link'>标记为已读</Button>
+                    </Popconfirm>
+                  )}
+                </Flex>
               </Flex>
             </List.Item>
           )}

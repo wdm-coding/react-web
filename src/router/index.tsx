@@ -261,10 +261,10 @@ export const list: RouterItem[] = [
         title: '审批待办',
         children: [
           {
-            path: 'todoApproval',
-            name: 'TodoApproval',
-            componentPath: '/Manage/ApprovalManage/TodoApproval/index.tsx',
-            icon: 'todo-approval',
+            path: 'pendingApproval',
+            name: 'PendingApproval',
+            componentPath: '/Manage/ApprovalManage/PendingApproval/index.tsx',
+            icon: 'pending-approval',
             title: '我的待办'
           },
           {
@@ -273,6 +273,13 @@ export const list: RouterItem[] = [
             componentPath: '/Manage/ApprovalManage/CompleteApproval/index.tsx',
             icon: 'complete-approval',
             title: '我的办结'
+          },
+          {
+            path: 'approvalDetail/:detailId',
+            name: 'ApprovalDetail',
+            componentPath: '/Manage/ApprovalManage/ApprovalDetail/index.tsx',
+            icon: 'approval-detail',
+            title: '审批详情'
           }
         ]
       },

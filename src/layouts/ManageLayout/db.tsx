@@ -68,7 +68,7 @@ const siderMenus = [
     children: [
       {
         label: <MenuLabel label='我的待办' badge={10} />,
-        key: '/manage/approvalManage/todoApproval'
+        key: '/manage/approvalManage/pendingApproval'
       },
       {
         label: <MenuLabel label='我的办结' badge={10} />,

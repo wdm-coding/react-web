@@ -19,12 +19,13 @@ class ManageHomeApi {
   @Post('home/noticeList')
   static getNoticeList: RequestFn<any, any>
 
-  // 删除我的消息
+  // 更新消息
   @Post('home/updateNotice')
-  static deleteNotice: RequestFn<
+  static updateNotice: RequestFn<
     {
       noticeId: string
-      recordStatus: -1
+      recordStatus?: number
+      isRead?: 1
     },
     any
   >

@@ -6,12 +6,13 @@ import QuicQEntry from './modules/QuicQEntry'
 import TodoItems from './modules/TodoItems'
 import UserMessage, { UserMessageRef } from './modules/UserMessage'
 import JoinSubject from './modules/JoinSubject'
-import { Alert, Flex, Statistic } from 'antd'
+import { Alert, Flex } from 'antd'
 import useModal from '@/hooks/useModal'
 import manageHomeApi from '@/api/manageHome'
 import { useRequest } from '@/hooks/useRequest'
 import { useMemo, useRef, useState } from 'react'
 import JoinSubjectModal from './modules/JoinSubjectModal'
+import SubStatistic from './modules/SubStatistic'
 
 const RegApplyList = () => {
   const { userInfo } = useModal('user')
@@ -31,28 +32,6 @@ const RegApplyList = () => {
     () => userInfo?.insList?.length > 0,
     [userInfo?.insList]
   )
-  const items = [
-    {
-      label: '用户数',
-      key: 'userCount',
-      color: '#1471ff'
-    },
-    {
-      label: '登记申请',
-      key: 'applyForCount',
-      color: '#F7A500'
-    },
-    {
-      label: '登记公示',
-      key: 'publicityCount',
-      color: '#F54747'
-    },
-    {
-      label: '登记成功',
-      key: 'successCount',
-      color: '#33C358'
-    }
-  ]
   return (
     <PageContainer title='首页' showBack={false}>
       <div className={styles.manageHomeWrapper}>
@@ -74,31 +53,7 @@ const RegApplyList = () => {
               personage={userInfo?.personage}
             >
               {!userInfo?.personage && (
-                <div className={styles.subjectStatistics}>
-                  {items.map((item, index) => (
-                    <div
-                      key={item.key}
-                      style={{
-                        borderRight:
-                          index < items.length - 1
-                            ? '1px solid rgba(0, 0, 0, 0.1)'
-                            : 'none'
-                      }}
-                      className={styles.statisticItem}
-                    >
-                      <Statistic
-                        styles={() => ({
-                          value: {
-                            color: item.color,
-                            fontWeight: 600
-                          }
-                        })}
-                        value={accountInfo?.[item.key] || 0}
-                      />
-                      <span style={{ color: '#999' }}>{item.label}</span>
-                    </div>
-                  ))}
-                </div>
+                <SubStatistic accountInfo={accountInfo} />
               )}
             </SubjectInfo>
             <QuicQEntry />

@@ -11,6 +11,18 @@
   width: 100vw;
   height: 100vh;
 }
+.detailCardTitle {
+  display: flex;
+  align-items: center;
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background-color: #0270d7;
+    margin-right: 8px;
+  }
+}
 .industryTreeSelectPopup {
   .ant-select-tree-treenode-unselectable,
   .ant-select-tree-node-content-wrapper {
