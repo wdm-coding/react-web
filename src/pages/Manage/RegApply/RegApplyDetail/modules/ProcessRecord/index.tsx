@@ -37,7 +37,7 @@ const ProcessRecord = ({
               className={styles.processTableSteps}
             />
             <Table
-              rowKey={(record, index) => record.taskDetailsId}
+              rowKey={(record) => record.taskDetailsId}
               className={styles.processTable}
               columns={tabColumns}
               dataSource={dataSource}

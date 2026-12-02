@@ -1,6 +1,6 @@
 import styles from './index.module.scss'
 import { Alert, Button, Modal, Table } from 'antd'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import regApplyApi from '@/api/regApply'
 import { getEnumLabel } from '@/pages/Manage/Enum'
 import Icon from '@/components/Icon'
@@ -99,6 +99,20 @@ const ApplyChangeModal = ({
       width: 150
     }
   ]
+  const tips = useMemo(() => {
+    switch (regApproType) {
+      case '2':
+        return '仅当前账号主体下申请过状态的登记记录可发起登记变更，请选择一条需要进行登记变更的登记记录。'
+      case '3':
+        return '仅当前账号主体下申请过状态的登记记录可发起登记变更，请选择一条需要进行登记变更的登记记录。'
+      case '4':
+        return null
+      case '5':
+        return '续展登记申请条件： 1、登记结果有效期届满的，登记主体可在期满前60天内按照规定续展。2、每次续展期最长为三年，自上一届有效期满次日计算，期满未按规定续展的，由登记机构予以注销。'
+      default:
+        return null
+    }
+  }, [regApproType])
   return (
     <Modal
       title='选择变更数据资源'
@@ -116,12 +130,14 @@ const ApplyChangeModal = ({
       }
     >
       <div className={styles.applyChangeModal}>
-        <Alert
-          className={styles.changeAlert}
-          type='warning'
-          showIcon
-          description='仅当前账号主体下申请通过状态的登记记录可发起登记变更，请选择一条需要进行登记变更的登记记录。'
-        />
+        {tips && (
+          <Alert
+            className={styles.changeAlert}
+            type='warning'
+            showIcon
+            description={tips}
+          />
+        )}
         <Table
           rowKey='dataRegistId'
           size='small'

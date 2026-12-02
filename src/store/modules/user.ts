@@ -21,9 +21,16 @@ const createUserSlice: StateCreator<
     if (res.code === 20000) {
       const insRes = await UserApi.getInsList()
       if (insRes.code === 20000) {
-        const currentIns = res.personage
-          ? (insRes.data || []).find((v) => v.setDefault === 1)
-          : insRes.data?.[0]
+        let currentIns = null
+        if (get().userInfo?.currentIns) {
+          currentIns = get().userInfo?.currentIns
+        } else {
+          currentIns = res?.data?.personage
+            ? (insRes?.data || []).find(
+                (v: any) => v?.setDefault === 1 || v?.setDefault === 0
+              )
+            : insRes?.data?.[0]
+        }
         let menusPermissions = ['CertificateManage', 'Registration']
         if (res?.data?.personage) {
           menusPermissions = await get().fetchMenusPermissions({
@@ -32,10 +39,12 @@ const createUserSlice: StateCreator<
         }
         set((state) => {
           state.userInfo = {
-            ...res.data,
-            insList: insRes.data || [],
+            ...(res?.data || {}),
+            insList: insRes?.data || [],
             currentIns,
-            userName: res.personage ? res.userName : currentIns.institutionName,
+            userName: res?.data?.personage
+              ? res?.data?.userName
+              : currentIns?.institutionName || '',
             menuShow: res?.data?.menuShow.concat(menusPermissions || [])
           }
         })
@@ -114,6 +123,25 @@ const createUserSlice: StateCreator<
       set((state) => {
         state.userInfo = null
       })
+      throw error
+    }
+  },
+  // 用户注册
+  userRegister: async (params: any, apiType: 'institution' | 'personage') => {
+    try {
+      const { random, publicKey } = await get().fetchSecret()
+      const password = Encrypt({ random, publicKey }, params.password)
+      await UserApi[apiType + 'Register'](
+        { ...params, password },
+        {
+          headers: {
+            randomid: `${get().randomId}`,
+            captchaId: get().captchaId
+          }
+        }
+      )
+      return Promise.resolve(true)
+    } catch (error) {
       throw error
     }
   },

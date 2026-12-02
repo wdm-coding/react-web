@@ -28,7 +28,7 @@ class RegApplyApi {
   @Post('registration/deleteDraft')
   static deleteRegApplyDraft: RequestFn<{ dataRegistId: string }, Response<any>>
 
-  // 撤销登记申请
+  // 撤销登记申请、撤销注销申请
   @Post('cancelData/withdrawDataRegistration')
   static cancelRegApply: RequestFn<{ dataRegistId: string }, Response<any>>
 
@@ -72,5 +72,31 @@ class RegApplyApi {
     RegDataListQuery,
     Response<PageListResult<RegDataItem>>
   >
+
+  // 登记数据导入模版下载
+  @Post('registration/exportExcelTemplate', { responseType: 'blob' })
+  static downloadRegAppTem: RequestFn<any, any>
+
+  // 登记数据导入
+  @Post('registration/importExcelFirstRegistratio')
+  static importRegAppData: RequestFn<any, any>
+
+  // 登记数据导出
+  @Post('registrationApplyFor/exportRecordExcel', { responseType: 'blob' })
+  static exportRegAppData: RequestFn<
+    {
+      checkedIdList: string[]
+      pageNum: number
+      pageSize: number
+      regApproType: string
+      sortDirection: 'ASC' | 'DESC'
+      sortField: 'updatedTime'
+    },
+    any
+  >
+
+  // 登记数据查询列表导出
+  @Post('registration/exportRecordExcel', { responseType: 'blob' })
+  static exportRegQueryData: RequestFn<any, any>
 }
 export default RegApplyApi

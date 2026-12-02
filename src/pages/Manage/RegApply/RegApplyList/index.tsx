@@ -194,7 +194,6 @@ const RegApplyList = () => {
                       onClick={() =>
                         navigate('/manage/firstReg/add', {
                           state: {
-                            applyChange: activeKey !== '1',
                             regApproType: activeKey
                           }
                         })

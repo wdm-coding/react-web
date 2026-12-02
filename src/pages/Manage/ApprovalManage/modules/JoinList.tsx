@@ -1,9 +1,17 @@
 import { ProColumns, ProTable } from '@ant-design/pro-components'
 import { JoinListItem } from '@/api/types/approvalManage'
-import { approvalStatusEnum, getEnumLabel } from '../../Enum'
+import {
+  approvalPendingStatusEnum,
+  approvalCompleteStatusEnum
+} from '../../Enum'
 import useTableScroll from '@/hooks/useTableScroll'
 import ApprovalManageApi from '@/api/approvalManage'
+import StatusView from '@/components/StatusView'
+import { Button } from 'antd'
+import { useNavigate } from 'react-router-dom'
+import dayjs from 'dayjs'
 const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
+  const navigate = useNavigate()
   const { scroll, updateScrollY } = useTableScroll()
   const columns: ProColumns<JoinListItem>[] = [
     {
@@ -20,91 +28,110 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
     },
     {
       title: '手机号',
-      dataIndex: 'mobile',
+      dataIndex: 'telephone',
       width: 180,
       search: false
     },
     {
-      title: '处理状态',
-      dataIndex: 'handleStatus',
+      title: '申请状态',
+      dataIndex: 'state',
       width: 120,
-      search: false,
-      render: (_, row) =>
-        getEnumLabel('changeStatusEnum', row.approvalStatus) || '-'
-    },
-    {
-      // 搜索区展示为「审核状态」，不在表格中显示
-      title: '审核状态',
-      dataIndex: 'approvalStatus',
       valueType: 'select',
-      hideInTable: true,
       fieldProps: {
+        defaultValue: type === 'todo' ? 0 : 99,
         options:
           type === 'todo'
             ? [
-                {
-                  label: '申请中',
-                  value: 0
-                },
-                {
-                  label: '待同意',
-                  value: 2
-                }
-              ]
-            : [
-                {
-                  label: '全部',
-                  value: '99'
-                },
-                ...approvalStatusEnum.map((item) => ({
+                ...approvalPendingStatusEnum.map((item) => ({
                   label: item.label,
                   value: Number(item.value)
                 }))
               ]
-      }
+            : [
+                {
+                  label: '全部',
+                  value: 99
+                },
+                ...approvalCompleteStatusEnum.map((item) => ({
+                  label: item.label,
+                  value: Number(item.value)
+                }))
+              ]
+      },
+      render: (_, row) => (
+        <StatusView
+          statusName={
+            type === 'todo'
+              ? (row.state as string) || '-'
+              : approvalCompleteStatusEnum.find(
+                  (item) => item.value === row.state.toString()
+                )?.label || '-'
+          }
+          color={
+            type === 'todo'
+              ? approvalPendingStatusEnum.find(
+                  (item) => item.label === row.state
+                )?.color || '#000'
+              : approvalCompleteStatusEnum.find(
+                  (item) => item.value === row.state.toString()
+                )?.color || '-'
+          }
+        />
+      )
     },
     {
-      title: '申请时间',
-      dataIndex: 'applyTime',
+      title: type === 'todo' ? '申请时间' : '处理时间',
+      dataIndex: type === 'todo' ? 'applyForTime' : 'handleTime',
       width: 180,
       search: false,
-      sorter: true
+      sorter: true,
+      render: (_, row) =>
+        row?.[type === 'todo' ? 'applyForTime' : 'handleTime']
+          ? dayjs(
+              row?.[type === 'todo' ? 'applyForTime' : 'handleTime']
+            ).format('YYYY-MM-DD HH:mm:ss')
+          : '-'
     },
     {
       title: '操作',
       valueType: 'option',
       width: 100,
       fixed: 'right',
-      render: () => []
+      render: (_, row) => [
+        <Button
+          key='approval'
+          type='link'
+          size='small'
+          onClick={() =>
+            navigate(
+              `/manage/approvalManage/approvalDetail/${row?.entityApplyForId}`
+            )
+          }
+        >
+          {type === 'todo' ? '审批' : '详情'}
+        </Button>
+      ]
     }
   ]
-  const getStatus = (approvalStatus?: string | number) => {
+  const getStatus = (state?: number) => {
     if (type === 'todo') {
       return {
-        ...(approvalStatus || approvalStatus === 0
-          ? { approvalStatus: Number(approvalStatus) }
-          : {}),
-        ...(approvalStatus || approvalStatus === 0
-          ? { state: Number(approvalStatus) }
-          : {})
+        ...(typeof state === 'number'
+          ? { state: Number(state) }
+          : {
+              state: 0
+            })
       }
     } else {
-      if (approvalStatus !== 0 && !approvalStatus) {
-        return {}
-      } else {
-        return {
-          ...(approvalStatus === '99'
-            ? { approvalStatus: [5, -1, -2, -3, -4] }
-            : { approvalStatus: [Number(approvalStatus)] }),
-          ...(approvalStatus === '99'
-            ? { state: [5, -1, -2, -3, -4] }
-            : { state: [Number(approvalStatus)] })
-        }
+      return {
+        ...(state === 99 || !state
+          ? { states: [5, -1, -2, -3, -4] }
+          : { states: [Number(state)] })
       }
     }
   }
   const fetchList = async (params?: any) => {
-    const extraParams = getStatus(params?.approvalStatus)
+    const extraParams = getStatus(params?.state)
     const ApiFun =
       type === 'todo'
         ? ApprovalManageApi.getJoinTodoList
@@ -134,7 +161,7 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
   return (
     <ProTable<JoinListItem>
       name={type === 'todo' ? 'todoJoinApplyList' : 'completeJoinApplyList'}
-      rowKey='id'
+      rowKey='entityApplyForId'
       columns={columns}
       request={(params, filters) => fetchList({ ...params, ...filters })}
       rowSelection={{ columnWidth: 50 }}

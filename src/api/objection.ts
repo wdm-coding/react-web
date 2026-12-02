@@ -9,6 +9,10 @@ class ObjectionApi {
     ObjectionListQuery,
     Response<PageListResult<ObjectionItem>>
   >
+
+  // 获取异议申诉计数
+  @Post('objectionApplyFor/getObjectionCount')
+  static getObjectionCount: RequestFn<any, any>
 }
 
 export default ObjectionApi

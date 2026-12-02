@@ -9,6 +9,7 @@ export interface RouterItem {
 }
 export const whitePaths = [
   '/',
+  '/userRegister',
   '/ssoLogin',
   '/404',
   '/login',
@@ -156,6 +157,13 @@ export const list: RouterItem[] = [
         title: '首次登记'
       },
       {
+        path: 'demandNumbersManager',
+        name: 'DemandNumbersManager',
+        componentPath: '/Manage/DemandNumbersManager/index.tsx',
+        icon: 'demand-numbers',
+        title: '用数需求'
+      },
+      {
         path: 'regApply',
         name: 'RegApply',
         componentPath: 'Outlet',
@@ -216,23 +224,23 @@ export const list: RouterItem[] = [
         ]
       },
       {
-        path: 'personAccount',
-        name: 'PersonAccount',
+        path: 'personManage',
+        name: 'PersonManage',
         componentPath: 'Outlet',
         icon: 'person-info',
-        title: '个人信息',
+        title: '个人账号管理',
         children: [
           {
             path: 'personInfo',
             name: 'PersonInfo',
-            componentPath: '/Manage/PersonInfo/index.tsx',
+            componentPath: '/Manage/PersonManage/PersonInfo/index.tsx',
             icon: 'person-info',
             title: '个人信息'
           },
           {
-            path: 'personApplyRecord',
-            name: 'PersonApplyRecord',
-            componentPath: '/Manage/UserManage/ApplyRecord/index.tsx',
+            path: 'persApplyRecord',
+            name: 'PersApplyRecord',
+            componentPath: '/Manage/PersonManage/PersApplyRecord/index.tsx',
             icon: 'apply-record',
             title: '申请邀请记录'
           }
@@ -253,10 +261,10 @@ export const list: RouterItem[] = [
         title: '审批待办',
         children: [
           {
-            path: 'todoApproval',
-            name: 'TodoApproval',
-            componentPath: '/Manage/ApprovalManage/TodoApproval/index.tsx',
-            icon: 'todo-approval',
+            path: 'pendingApproval',
+            name: 'PendingApproval',
+            componentPath: '/Manage/ApprovalManage/PendingApproval/index.tsx',
+            icon: 'pending-approval',
             title: '我的待办'
           },
           {
@@ -265,6 +273,13 @@ export const list: RouterItem[] = [
             componentPath: '/Manage/ApprovalManage/CompleteApproval/index.tsx',
             icon: 'complete-approval',
             title: '我的办结'
+          },
+          {
+            path: 'approvalDetail/:detailId',
+            name: 'ApprovalDetail',
+            componentPath: '/Manage/ApprovalManage/ApprovalDetail/index.tsx',
+            icon: 'approval-detail',
+            title: '审批详情'
           }
         ]
       },
@@ -283,9 +298,9 @@ export const list: RouterItem[] = [
             title: '机构用户管理'
           },
           {
-            path: 'applyRecord',
-            name: 'ApplyRecord',
-            componentPath: '/Manage/UserManage/ApplyRecord/index.tsx',
+            path: 'instApplyRecord',
+            name: 'InstApplyRecord',
+            componentPath: '/Manage/UserManage/InstApplyRecord/index.tsx',
             icon: 'apply-record',
             title: '申请邀请记录'
           }
@@ -304,6 +319,11 @@ export const list: RouterItem[] = [
     path: '/login',
     name: 'Login',
     componentPath: '/Login/index.tsx'
+  },
+  {
+    path: '/userRegister',
+    name: 'UserRegister',
+    componentPath: '/UserRegister/index.tsx'
   },
   {
     path: '/ssoLogin',

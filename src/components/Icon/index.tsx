@@ -20,6 +20,7 @@ interface IconProps {
   labelSize?: number | string
   labelPos?: 'top' | 'bottom' | 'left' | 'right'
   gap?: number | string
+  onClick?: () => any
 }
 const Icon: React.FC<IconProps> = ({
   name,
@@ -33,7 +34,8 @@ const Icon: React.FC<IconProps> = ({
   labelColor,
   labelSize,
   labelPos = 'right',
-  gap = 5
+  gap = 5,
+  onClick
 }) => {
   const componentNode = useMemo(() => {
     if (name.startsWith('svg-')) {
@@ -86,30 +88,41 @@ const Icon: React.FC<IconProps> = ({
   return (
     <>
       {label ? (
-        <div style={wrapperStyle}>
-          <span style={{ fontSize: labelSize, color: labelColor }}>
+        <div
+          style={{
+            ...wrapperStyle,
+            cursor: onClick ? 'pointer' : 'default'
+          }}
+          onClick={onClick}
+        >
+          <span
+            className='icon-label'
+            style={{ fontSize: labelSize, color: labelColor }}
+          >
             {label}
           </span>
-          {componentNode === 'img' ? (
-            <img
-              src={name}
-              alt={name}
-              style={{
-                width,
-                height
-              }}
-            />
-          ) : (
-            <IconComponent
-              component={componentNode as ComponentType<any>}
-              spin={spin}
-              rotate={rotate}
-              style={{
-                fontSize: size,
-                color: color
-              }}
-            />
-          )}
+          <span className='icon-content'>
+            {componentNode === 'img' ? (
+              <img
+                src={name}
+                alt={name}
+                style={{
+                  width,
+                  height
+                }}
+              />
+            ) : (
+              <IconComponent
+                component={componentNode as ComponentType<any>}
+                spin={spin}
+                rotate={rotate}
+                style={{
+                  fontSize: size,
+                  color: color
+                }}
+              />
+            )}
+          </span>
         </div>
       ) : (
         <>

@@ -2,33 +2,21 @@
 export interface InsUserListQuery {
   pageNum: number
   pageSize: number
-  /** 记录类型 0：申请加入机构 1：机构邀请加入 -3：解绑记录 */
-  type: string
-  /** 用户姓名 */
-  userName?: string
+  state?: number // 账号状态:
+  userName?: string // 用户名称
 }
 
 /** 机构用户管理列表项 */
 export interface InsUserItem {
-  id: string
-  /** 用户账号（证件号码） */
-  idNumber: string
-  /** 用户姓名 */
+  entityApplyForId: string
   userName: string
-  /** 申请/邀请状态 */
-  status: string
-  /** 不通过说明 */
-  refuseReason?: string
-  /** 申请时间 */
-  applyTime?: string
-  /** 审核时间 */
-  examineTime?: string
-  /** 邀请时间 */
-  inviteTime?: string
-  /** 确认时间 */
-  confirmTime?: string
-  /** 解绑时间 */
-  unbindTime?: string
+  institutionName: string
+  telephone: string
+  state: number
+  joinTime?: string
+  userId?: string
+  userType?: number
+  updatedTime?: string
 }
 
 /** 主体账号信息/个人账号基本信息 */
@@ -69,4 +57,42 @@ export interface AccountInfo {
   createdTime: string
   /** 最后登录时间 */
   lastLoginTime: string
+}
+
+// 主体-申请邀请记录列表查询参数
+export interface SubjectInviteRecordListQuery {
+  pageNum: number
+  pageSize: number
+  joinType?: string
+  userName?: string
+  state?: string
+}
+
+// 主体-申请邀请记录列表项
+export interface SubjectInviteRecordItem {
+  entityApplyForId: string
+  userName: string
+  state: string
+  examineTime: string
+  refuseReason: string
+  applyForTime: string
+  idNumber: string
+}
+// 个人-申请邀请记录列表查询参数
+export interface PersonInviteRecordListQuery {
+  pageNum: number
+  pageSize: number
+  joinType?: string
+  userName?: string
+  institutionName?: string
+  state?: string
+}
+
+// 个人-申请邀请记录列表项
+export interface PersonInviteRecordItem {
+  entityApplyForId: string
+  state: string
+  examineTime: string
+  refuseReason: string
+  applyForTime: string
 }

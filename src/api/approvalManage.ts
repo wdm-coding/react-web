@@ -32,6 +32,25 @@ class ApprovalManageApi {
     JoinListQuery,
     Response<PageListResult<JoinListItem>>
   >
+
+  // 审批详情
+  @Post('waitToBeDone/details')
+  static getJoinDetail: RequestFn<{ entityApplyForId: string }, Response<any>>
+
+  // 主体审批用户加入申请
+  @Post('waitToBeDone/examineState')
+  static subjectApproveJoinApply: RequestFn<
+    {
+      entityApplyForId: string
+      refuseReason: string
+      type: 1 | -1
+    },
+    Response<any>
+  >
+
+  // 获取审批待办计数
+  @Post('registrationApplyFor/myTodoListStatistics')
+  static getExamineCount: RequestFn<any, any>
 }
 
 export default ApprovalManageApi

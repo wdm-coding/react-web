@@ -1,0 +1,30 @@
+.wrapper {
+  padding: 20px;
+  :global(.ant-card-head) {
+    border-bottom: none;
+    font-size: 16px;
+  }
+  :global(.ant-card-body) {
+    padding: 0 10px 20px 10px;
+  }
+  .avatar {
+    background-color: #fff4e8;
+    .avatarText {
+      color: #fa6d28;
+      font-size: 30px;
+      font-weight: bold;
+    }
+  }
+  .companyInfo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 60px;
+    padding-left: 20px;
+  }
+  .fielditem {
+    height: 68px;
+    display: flex;
+    align-items: flex-end;
+  }
+}

@@ -14,7 +14,7 @@ class FileApi {
   static getTemplateFiles: RequestFn<any, any>
 
   // 下载文件
-  @Post('/file/download')
+  @Post('/file/download', { responseType: 'blob' })
   static downloadFile: RequestFn<any, any>
 }
 export default FileApi

@@ -305,7 +305,6 @@ export const getFullFieldParams = (originData: any, regApproType: string) => {
         : {})
     }
   }
-  console.log('changeData', originData?.regApproType, changeData)
   return {
     ...baseData,
     ...proxyData,
@@ -320,8 +319,12 @@ export const getFullFieldParams = (originData: any, regApproType: string) => {
 }
 
 // 提交时转换字段
-export const submitTransform = (params: any, draft: boolean) => {
-  console.log('submitTransform', params)
+export const submitTransform = (
+  params: any,
+  draft: boolean,
+  regApproType: string,
+  personage: string
+) => {
   // 基础数据
   const baseData: any = {
     draft,
@@ -482,7 +485,19 @@ export const submitTransform = (params: any, draft: boolean) => {
       delete submitData[key]
     }
   })
-  return { ...submitData, sharingMethod: submitData?.sharingMethod || '' }
+  if (['4', '5'].includes(regApproType)) {
+    return {
+      orgDataRegistName: submitData.orgDataRegistName || '',
+      supplement: submitData.supplement || '',
+      proofMaterials: submitData.proofMaterials || '',
+      applyForProof: submitData.applyForProof || '',
+      ohterProofMaterials: submitData.otherProofMaterials || '',
+      dataRegistId: submitData.dataRegistId || '',
+      personage
+    }
+  } else {
+    return { ...submitData, sharingMethod: params?.sharingMethod || '' }
+  }
 }
 
 // 获取数据提交接口

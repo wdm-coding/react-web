@@ -167,7 +167,7 @@ export const desensitizationMethodEnum = [
   { label: '伪数据生成', value: '6' },
   { label: '其他', value: '7' }
 ]
-// 审核类型
+// 审核状态 + 按钮权限
 export const regApplyTypeEnum = [
   {
     label: '登记通过',
@@ -281,7 +281,7 @@ export const regApplyTypeEnum = [
     label: '公示中',
     value: 7,
     btn: ['detail', 'cancelReg'],
-    color: '#52C41A'
+    color: '#1677FF'
   }
 ]
 // 主体性质
@@ -301,7 +301,7 @@ export const institutionTypeEnum = [
   { value: '012', label: '其他' }
 ]
 // 证件类型
-export const idTypeEnum = [{ label: '身份证', value: '1' }]
+export const idTypeEnum = [{ label: '居民身份证', value: '1' }]
 // 国家
 export const countryEnum = [{ label: '中国', value: 'CHN' }]
 // 异议状态
@@ -331,13 +331,30 @@ export const changeStatusEnum = [
   { label: '已撤销', value: '-3', color: '#FF4D4F' },
   { label: '拒绝登记', value: '-4', color: '#FF4D4F' }
 ]
-// 审核待办-审核状态
-export const approvalStatusEnum = [
-  { label: '同意', value: '5' },
-  { label: '拒绝', value: '-2' },
-  { label: '解绑', value: '-3' },
-  { label: '撤销', value: '-4' },
-  { label: '拒绝', value: '-1' }
+// 审核待办-申请状态
+export const approvalPendingStatusEnum = [
+  { label: '申请中', value: '0', color: '#1677FF' },
+  { label: '待同意', value: '2', color: '#52C41A' }
+]
+// 审核已办-申请状态
+export const approvalCompleteStatusEnum = [
+  { label: '同意', value: '5', color: '#52C41A' },
+  { label: '拒绝', value: '-2', color: '#FA541C' },
+  { label: '解绑', value: '-3', color: '#FF4D4F' },
+  { label: '撤销', value: '-4', color: '#FF4D4F' },
+  { label: '申请中', value: '0', color: '#1677FF' },
+  { label: '待同意', value: '2', color: '#1677FF' }
+]
+// 登记主体性质
+export const institutionRegTypeEnum = [
+  { value: '1', label: '机关单位' },
+  { value: '2', label: '政府机构' },
+  { value: '3', label: '国有企业' },
+  { value: '4', label: '集体所有制企业' },
+  { value: '5', label: '联营企业' },
+  { value: '6', label: '私营企业' },
+  { value: '7', label: '股份制企业' },
+  { value: '8', label: '外资企业' }
 ]
 const EnumMap = {
   whetherEnum,
@@ -360,10 +377,12 @@ const EnumMap = {
   changeStatusEnum,
   certificateStatusEnum,
   examineStatusEnum,
-  approvalStatusEnum,
+  approvalPendingStatusEnum,
+  approvalCompleteStatusEnum,
   institutionTypeEnum,
   idTypeEnum,
-  countryEnum
+  countryEnum,
+  institutionRegTypeEnum
 }
 // 将字典转换为枚举
 export const dictToEnum = (enumKey: EnumKey) => {
@@ -385,4 +404,21 @@ export const getEnumLabel = (
   }
   const enumItems = dictToEnum(enumKey)
   return enumItems[value] || value
+}
+// 获取登记申请类型标签
+export const getRegApproTypeLabel = (value: string) => {
+  switch (value) {
+    case '1':
+      return '首次'
+    case '2':
+      return '变更'
+    case '3':
+      return '更正'
+    case '4':
+      return '注销'
+    case '5':
+      return '续展'
+    default:
+      return '首次'
+  }
 }
