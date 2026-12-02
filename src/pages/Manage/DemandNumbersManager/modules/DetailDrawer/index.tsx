@@ -10,8 +10,13 @@ interface DetailDrawerProps {
 }
 
 const DetailDrawer = ({ open, record, onClose }: DetailDrawerProps) => {
+  // 详情抽屉内容
   const items: DescriptionsProps['items'] = [
-    { key: 'demandNo', label: '需求编号', children: record?.demandNo || '-' },
+    {
+      key: 'demandNo',
+      label: '需求编号',
+      children: record?.demandNo || '-'
+    },
     {
       key: 'demandName',
       label: '需求名称',
