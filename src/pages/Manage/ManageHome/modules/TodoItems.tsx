@@ -81,7 +81,7 @@ const TodoItems = ({ openJoinSubjectModal }: TodoItemsProps) => {
                     <Button
                       type='link'
                       onClick={() => {
-                        navigate(`/manage/approvalManage/todoApproval?tab=2`)
+                        navigate(`/manage/approvalManage/pendingApproval?tab=2`)
                       }}
                     >
                       前往处理

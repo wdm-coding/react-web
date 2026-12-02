@@ -81,15 +81,13 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
     },
     {
       title: type === 'todo' ? '申请时间' : '处理时间',
-      dataIndex: type === 'todo' ? 'applyForTime' : 'handleTime',
+      dataIndex: 'updatedTime',
       width: 180,
       search: false,
       sorter: true,
       render: (_, row) =>
-        row?.[type === 'todo' ? 'applyForTime' : 'handleTime']
-          ? dayjs(
-              row?.[type === 'todo' ? 'applyForTime' : 'handleTime']
-            ).format('YYYY-MM-DD HH:mm:ss')
+        row?.updatedTime
+          ? dayjs(row?.updatedTime).format('YYYY-MM-DD HH:mm:ss')
           : '-'
     },
     {

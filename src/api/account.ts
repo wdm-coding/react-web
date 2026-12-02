@@ -20,6 +20,13 @@ class AccountApi {
     Response<PageListResult<InsUserItem>>
   >
 
+  // 主体-移除机构用户
+  @Post('user/delete')
+  static removeInsUser: RequestFn<
+    { entityApplyForIds: string[] },
+    Response<any>
+  >
+
   // 主体-申请邀请记录
   @Post('home/bodyUserList')
   static getBodyInviteRecord: RequestFn<
