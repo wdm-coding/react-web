@@ -7,7 +7,7 @@ import styles from './index.module.scss'
 import Field from '@/components/Field'
 import { getEnumLabel } from '@/pages/Manage/Enum/index'
 import type { AccountInfo } from '@/api/types/account'
-import SubjectInfo from '../ManageHome/modules/SubjectInfo'
+import SubjectInfo from '../../ManageHome/modules/SubjectInfo'
 import useModal from '@/hooks/useModal'
 
 // 日期格式化：2025/12/31

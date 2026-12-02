@@ -43,16 +43,16 @@ const siderMenus = [
   },
   {
     label: '个人账号管理',
-    key: '/manage/personAccount',
+    key: '/manage/personManage',
     icon: 'AndroidOutlined',
     children: [
       {
         label: '个人基本信息',
-        key: '/manage/personAccount/personInfo'
+        key: '/manage/personManage/personInfo'
       },
       {
         label: '申请邀请记录',
-        key: '/manage/personAccount/personApplyRecord'
+        key: '/manage/personManage/persApplyRecord'
       }
     ]
   },
@@ -87,7 +87,7 @@ const siderMenus = [
       },
       {
         label: '申请邀请记录',
-        key: '/manage/userManage/applyRecord'
+        key: '/manage/userManage/instApplyRecord'
       }
     ]
   },

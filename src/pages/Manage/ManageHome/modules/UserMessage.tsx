@@ -1,11 +1,19 @@
 import { Badge, Button, Card, Flex, List, Popconfirm, Popover } from 'antd'
 import styles from '../index.module.scss'
-import { useEffect, useState } from 'react'
+import { useEffect, useImperativeHandle, useState } from 'react'
+import type { Ref } from 'react'
 import ManageHomeApi from '@/api/manageHome'
 import dayjs from 'dayjs'
 import EllipsisText from '@/components/EllipsisText'
 
-const UserMessage = () => {
+export interface UserMessageRef {
+  refresh: () => void
+}
+interface Props {
+  ref?: Ref<UserMessageRef>
+}
+
+const UserMessage = ({ ref }: Props) => {
   const [pageConfig, setPageConfig] = useState<{
     current: number
     pageSize: number
@@ -19,8 +27,11 @@ const UserMessage = () => {
       console.log(page, pageSize)
     }
   })
+
   const [loading, setLoading] = useState(false)
   const [data, setData] = useState([])
+
+  // 获取消息列表
   const getList = async () => {
     setLoading(true)
     const { code, data } = await ManageHomeApi.getNoticeList({
@@ -36,9 +47,23 @@ const UserMessage = () => {
     }
     setLoading(false)
   }
+
+  // 初始化时获取列表
   useEffect(() => {
     getList()
   }, [pageConfig.current, pageConfig.pageSize])
+
+  // 刷新列表
+  const onRefresh = () => {
+    setPageConfig({
+      ...pageConfig,
+      current: 1
+    })
+    getList()
+  }
+
+  // 暴露给父组件通过 ref 调用
+  useImperativeHandle(ref, () => ({ refresh: onRefresh }))
   return (
     <Card title='我的消息' extra={<Button type='primary'>全部已读</Button>}>
       <div className={styles.userMessage}>
@@ -63,7 +88,7 @@ const UserMessage = () => {
             <List.Item key={item?.noticeId}>
               <Flex justify='space-between' style={{ width: '100%' }}>
                 <Flex>
-                  <Badge color='#999' />
+                  <Badge color={item?.isRead !== 0 ? '#999' : '#1471ff'} />
                   <div style={{ marginLeft: 10 }}>
                     <div
                       style={{

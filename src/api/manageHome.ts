@@ -6,8 +6,14 @@ class ManageHomeApi {
   static getBodyInfo: RequestFn<any, any>
 
   // 获取管理端首页业务待办
-  @Post('home/handleNotice')
-  static getHandleItems: RequestFn<any, any>
+  @Post('home/handle')
+  static getHandleItems: RequestFn<
+    {
+      pageNum: number
+      pageSize: number
+    },
+    any
+  >
 
   // 获取管理端首页我的消息
   @Post('home/noticeList')
@@ -26,5 +32,15 @@ class ManageHomeApi {
   // 全部已读
   @Post('home/readAll')
   static readAllNotice: RequestFn<any, any>
+
+  // 个人-申请加入主体
+  @Post('home/entityApplyFor')
+  static personApplyJoinSubject: RequestFn<
+    {
+      institutionName: string
+      institutionCode: string
+    },
+    any
+  >
 }
 export default ManageHomeApi

@@ -1,9 +1,7 @@
 import { Button, Card } from 'antd'
-import { useNavigate } from 'react-router-dom'
 import styles from '../index.module.scss'
 
-const JoinSubject = () => {
-  const navigate = useNavigate()
+const JoinSubject = ({ openJoinSubjectModal }) => {
   return (
     <Card title='当前加入主体' className={styles.joinSubject}>
       <div className={styles.joinSubjectContent}>
@@ -27,13 +25,7 @@ const JoinSubject = () => {
               <div className={styles.joinWayDesc}>
                 发送加入申请，主体管理员通过之后即可加入主体组织
               </div>
-              <Button
-                type='primary'
-                size='small'
-                onClick={() =>
-                  navigate('/manage/personAccount/personApplyRecord')
-                }
-              >
+              <Button type='primary' onClick={openJoinSubjectModal}>
                 申请加入
               </Button>
             </div>

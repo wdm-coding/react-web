@@ -5,7 +5,7 @@
  */
 export type ValidateResult = { valid: boolean; message: string }
 
-export const validateIdCard = (id?: string): ValidateResult => {
+export const validateIdNumber = (id?: string): ValidateResult => {
   if (!id) return { valid: false, message: '请输入身份证号' }
 
   const value = String(id).trim()

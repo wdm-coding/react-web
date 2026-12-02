@@ -122,22 +122,21 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 30px 20px 20px;
       .emptyImg {
-        width: 400px;
+        width: 464px;
         height: 238px;
         background: url('@/assets/images/manage/join-subject-bg.png') no-repeat
           center / contain;
       }
       .joinWayPanel {
-        width: 100%;
+        width: 70%;
         margin-top: 10px;
         padding: 20px 40px 24px;
         background: #f0f2f7;
         .joinWayTitle {
           margin-bottom: 16px;
           text-align: center;
-          font-size: 16px;
+          font-size: 24px;
           font-weight: 600;
           color: #000;
         }
@@ -151,17 +150,24 @@
             align-items: center;
             gap: 8px;
             .joinWayName {
-              font-size: 14px;
+              font-size: 18px;
               font-weight: 600;
               color: #000;
             }
             .joinWayDesc {
-              font-size: 12px;
+              font-size: 14px;
               color: #666;
             }
           }
         }
       }
+    }
+  }
+  .handleItemWrapper {
+    padding: 10px;
+    .handleItem {
+      border: 1px solid #e5e5e5;
+      padding: 15px;
     }
   }
 }

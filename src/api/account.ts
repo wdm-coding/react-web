@@ -6,7 +6,7 @@ class AccountApi {
   @Post('accountInfo/getAccountInfo')
   static getAccountInfo: RequestFn<any, any>
 
-  // 机构用户管理列表
+  // 主体-机构用户管理列表
   @Post('user/list')
   static getInsUserList: RequestFn<
     InsUserListQuery,

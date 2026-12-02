@@ -39,12 +39,14 @@ const ManageHeader = () => {
         <BellOutlined
           style={{ marginRight: 15, fontSize: 18, cursor: 'pointer' }}
         />
-        <Popover content={<InsSelect />}>
-          <div className={styles.currentIns}>
-            <SwapOutlined style={{ marginRight: 10, fontSize: 18 }} />
-            当前登记主体：{userInfo?.currentIns?.institutionName}
-          </div>
-        </Popover>
+        {userInfo?.insList?.length > 0 && (
+          <Popover content={<InsSelect />}>
+            <div className={styles.currentIns}>
+              <SwapOutlined style={{ marginRight: 10, fontSize: 18 }} />
+              当前登记主体：{userInfo?.currentIns?.institutionName}
+            </div>
+          </Popover>
+        )}
         <Dropdown
           menu={{
             items: [{ label: '退出登录', key: 'logout' }],

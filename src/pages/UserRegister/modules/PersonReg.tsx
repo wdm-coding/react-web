@@ -14,7 +14,7 @@ import AgreementItem from './AgreementItem'
 import styles from '../index.module.scss'
 import useModal from '@/hooks/useModal'
 import { transformDateRange } from '@/pages/Manage/FirstReg/modules/RegForm/utils/index'
-import { validateIdCard } from '@/utils/validate'
+import { validateIdNumber } from '@/utils/validate'
 
 // 个人注册（单步）
 const PersonReg = () => {
@@ -95,7 +95,7 @@ const PersonReg = () => {
                   return Promise.reject(new Error('请输入证件号'))
                 }
                 // 校验证件号格式
-                const { valid, message } = validateIdCard(idNumber)
+                const { valid, message } = validateIdNumber(idNumber)
                 if (!valid) {
                   return Promise.reject(new Error(message))
                 }

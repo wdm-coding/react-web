@@ -16,13 +16,13 @@
         // 查询区
         .ant-pro-table-search {
           background-color: #f8f8f8;
-          margin-bottom: 0;
+          margin-bottom: 20px;
         }
         // 工具栏（操作栏）：表体内部滚动时保持可见
         .ant-pro-table-list-toolbar {
           background-color: #fff;
           .ant-pro-table-list-toolbar-container {
-            padding: 16px 20px;
+            padding: 0 0 16px 0;
             .ant-btn {
               border-radius: 0;
             }
@@ -50,9 +50,6 @@
               border-radius: 0;
             }
           }
-        }
-        .ant-pro-table-list-toolbar-container {
-          padding: 16px 0px !important;
         }
         .ant-pro-table-list-toolbar-right {
           justify-content: flex-start;

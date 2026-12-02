@@ -3,6 +3,8 @@ import { JoinListItem } from '@/api/types/approvalManage'
 import { approvalStatusEnum, getEnumLabel } from '../../Enum'
 import useTableScroll from '@/hooks/useTableScroll'
 import ApprovalManageApi from '@/api/approvalManage'
+import StatusView from '@/components/StatusView'
+import { Button } from 'antd'
 const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
   const { scroll, updateScrollY } = useTableScroll()
   const columns: ProColumns<JoinListItem>[] = [
@@ -20,25 +22,17 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
     },
     {
       title: '手机号',
-      dataIndex: 'mobile',
+      dataIndex: 'telephone',
       width: 180,
       search: false
     },
     {
-      title: '处理状态',
-      dataIndex: 'handleStatus',
+      title: '申请状态',
+      dataIndex: 'state',
       width: 120,
-      search: false,
-      render: (_, row) =>
-        getEnumLabel('changeStatusEnum', row.approvalStatus) || '-'
-    },
-    {
-      // 搜索区展示为「审核状态」，不在表格中显示
-      title: '审核状态',
-      dataIndex: 'approvalStatus',
       valueType: 'select',
-      hideInTable: true,
       fieldProps: {
+        defaultValue: 0,
         options:
           type === 'todo'
             ? [
@@ -61,7 +55,10 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
                   value: Number(item.value)
                 }))
               ]
-      }
+      },
+      render: (_, row) => (
+        <StatusView statusName={(row.state as string) || '-'} color='#000' />
+      )
     },
     {
       title: '申请时间',
@@ -75,36 +72,36 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
       valueType: 'option',
       width: 100,
       fixed: 'right',
-      render: () => []
+      render: () => [
+        <Button type='link' size='small'>
+          审批
+        </Button>
+      ]
     }
   ]
-  const getStatus = (approvalStatus?: string | number) => {
+  const getStatus = (state?: string | number) => {
     if (type === 'todo') {
       return {
-        ...(approvalStatus || approvalStatus === 0
-          ? { approvalStatus: Number(approvalStatus) }
-          : {}),
-        ...(approvalStatus || approvalStatus === 0
-          ? { state: Number(approvalStatus) }
-          : {})
+        ...(typeof state === 'number'
+          ? { state: Number(state) }
+          : {
+              state: 0
+            })
       }
     } else {
-      if (approvalStatus !== 0 && !approvalStatus) {
+      if (state !== 0 && !state) {
         return {}
       } else {
         return {
-          ...(approvalStatus === '99'
-            ? { approvalStatus: [5, -1, -2, -3, -4] }
-            : { approvalStatus: [Number(approvalStatus)] }),
-          ...(approvalStatus === '99'
+          ...(state === '99'
             ? { state: [5, -1, -2, -3, -4] }
-            : { state: [Number(approvalStatus)] })
+            : { state: [Number(state)] })
         }
       }
     }
   }
   const fetchList = async (params?: any) => {
-    const extraParams = getStatus(params?.approvalStatus)
+    const extraParams = getStatus(params?.state)
     const ApiFun =
       type === 'todo'
         ? ApprovalManageApi.getJoinTodoList

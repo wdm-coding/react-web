@@ -4,16 +4,19 @@ import RegGuide from './modules/RegGuide'
 import SubjectInfo from './modules/SubjectInfo'
 import QuicQEntry from './modules/QuicQEntry'
 import TodoItems from './modules/TodoItems'
-import UserMessage from './modules/UserMessage'
+import UserMessage, { UserMessageRef } from './modules/UserMessage'
 import JoinSubject from './modules/JoinSubject'
 import { Alert, Flex, Statistic } from 'antd'
 import useModal from '@/hooks/useModal'
 import manageHomeApi from '@/api/manageHome'
 import { useRequest } from '@/hooks/useRequest'
-import { useMemo } from 'react'
+import { useMemo, useRef, useState } from 'react'
+import JoinSubjectModal from './modules/JoinSubjectModal'
 
 const RegApplyList = () => {
   const { userInfo } = useModal('user')
+  const userMessageRef = useRef<UserMessageRef>(null)
+  const [open, setOpen] = useState(false)
   const { data: subInfo, loading } = useRequest(
     () => manageHomeApi.getBodyInfo(),
     {
@@ -101,11 +104,19 @@ const RegApplyList = () => {
             <QuicQEntry />
           </Flex>
         ) : (
-          <JoinSubject />
+          <JoinSubject openJoinSubjectModal={() => setOpen(true)} />
         )}
-        {!userInfo?.personage && <TodoItems />}
-        <UserMessage />
+        {!userInfo?.personage && (
+          <TodoItems openJoinSubjectModal={() => setOpen(true)} />
+        )}
+        <UserMessage ref={userMessageRef} />
       </div>
+      <JoinSubjectModal
+        open={open}
+        setOpen={setOpen}
+        personage={userInfo?.personage}
+        onSuccess={userMessageRef.current?.refresh}
+      />
     </PageContainer>
   )
 }
