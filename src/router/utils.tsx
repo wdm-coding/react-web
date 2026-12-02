@@ -4,7 +4,7 @@ import { RouterItem } from '@/router'
 import LoginGuard from './Guard/LoginGuard'
 
 const modules = import.meta.glob('@/pages/**/index.tsx')
-
+// 根据路由项获取组件
 const getElement = (
   item: RouterItem
 ): (() => Promise<{
@@ -30,7 +30,7 @@ const getElement = (
     }
   }
 }
-
+// 路由项转换为路由配置
 export const transformRoutes = (menuItems: RouterItem[]) => {
   return menuItems.map((item: RouterItem) => {
     const route: any = {

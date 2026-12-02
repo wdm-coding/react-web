@@ -157,6 +157,13 @@ export const list: RouterItem[] = [
         title: '首次登记'
       },
       {
+        path: 'demandNumbersManager',
+        name: 'DemandNumbersManager',
+        componentPath: '/Manage/DemandNumbersManager/index.tsx',
+        icon: 'demand-numbers',
+        title: '用数需求'
+      },
+      {
         path: 'regApply',
         name: 'RegApply',
         componentPath: 'Outlet',
