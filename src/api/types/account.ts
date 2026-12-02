@@ -70,3 +70,41 @@ export interface AccountInfo {
   /** 最后登录时间 */
   lastLoginTime: string
 }
+
+// 主体-申请邀请记录列表查询参数
+export interface SubjectInviteRecordListQuery {
+  pageNum: number
+  pageSize: number
+  joinType?: string
+  userName?: string
+  state?: string
+}
+
+// 主体-申请邀请记录列表项
+export interface SubjectInviteRecordItem {
+  entityApplyForId: string
+  userName: string
+  state: string
+  examineTime: string
+  refuseReason: string
+  applyForTime: string
+  idNumber: string
+}
+// 个人-申请邀请记录列表查询参数
+export interface PersonInviteRecordListQuery {
+  pageNum: number
+  pageSize: number
+  joinType?: string
+  userName?: string
+  institutionName?: string
+  state?: string
+}
+
+// 个人-申请邀请记录列表项
+export interface PersonInviteRecordItem {
+  entityApplyForId: string
+  state: string
+  examineTime: string
+  refuseReason: string
+  applyForTime: string
+}

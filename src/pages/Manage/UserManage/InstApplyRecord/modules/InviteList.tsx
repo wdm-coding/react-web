@@ -5,21 +5,23 @@ import {
 } from '@ant-design/pro-components'
 import { useRef } from 'react'
 import accountApi from '@/api/account'
-import { InsUserItem } from '@/api/types/account'
-import { getEnumLabel } from '@/pages/Manage/Enum/index'
+import { SubjectInviteRecordItem } from '@/api/types/account'
+import { approvalCompleteStatusEnum } from '@/pages/Manage/Enum/index'
 import useTableScroll from '@/hooks/useTableScroll'
 import styles from '../index.module.scss'
+import StatusView from '@/components/StatusView'
+import dayjs from 'dayjs'
 
 const InviteList = () => {
   const actionRef = useRef<ActionType>(null)
   const { scroll, updateScrollY } = useTableScroll(1300)
-  // 查询机构邀请加入列表
+  // 查询邀请加入列表
   const fetchInviteList = async (params: any) => {
     const { current = 1, pageSize = 10, userName } = params
-    const { code, data } = await accountApi.getInsUserList({
+    const { code, data } = await accountApi.getBodyInviteRecord({
       pageNum: current,
       pageSize,
-      type: '1',
+      joinType: '1',
       ...(userName ? { userName } : {})
     })
     const list = data?.content || []
@@ -30,7 +32,7 @@ const InviteList = () => {
       total: Number(data?.totalElements) || 0
     }
   }
-  const columns: ProColumns<InsUserItem>[] = [
+  const columns: ProColumns<SubjectInviteRecordItem>[] = [
     {
       title: '序号',
       valueType: 'index',
@@ -40,7 +42,7 @@ const InviteList = () => {
     {
       title: '用户账号（证件号码）',
       dataIndex: 'idNumber',
-      width: 220,
+      width: 150,
       search: false
     },
     {
@@ -50,11 +52,19 @@ const InviteList = () => {
       fieldProps: { placeholder: '请输入' }
     },
     {
-      title: '邀请状态',
+      title: '申请状态',
       dataIndex: 'status',
-      width: 120,
+      width: 100,
       search: false,
-      render: (_, row) => getEnumLabel('approvalStatusEnum', row.status)
+      render: (_, row) => (
+        <StatusView
+          statusName={row.state}
+          color={
+            approvalCompleteStatusEnum.find((item) => item.label === row.state)
+              ?.color || '-'
+          }
+        />
+      )
     },
     {
       title: '不通过说明',
@@ -65,25 +75,31 @@ const InviteList = () => {
     },
     {
       title: '邀请时间',
-      dataIndex: 'inviteTime',
-      width: 160,
+      dataIndex: 'applyForTime',
+      width: 130,
       search: false,
-      render: (_, row) => row.inviteTime || '-'
+      render: (_, row) =>
+        row.applyForTime
+          ? dayjs(row.applyForTime).format('YYYY-MM-DD HH:mm:ss')
+          : '-'
     },
     {
-      title: '确认时间',
-      dataIndex: 'confirmTime',
-      width: 160,
+      title: '审核时间',
+      dataIndex: 'examineTime',
+      width: 130,
       search: false,
-      render: (_, row) => row.confirmTime || '-'
+      render: (_, row) =>
+        row.examineTime
+          ? dayjs(row.examineTime).format('YYYY-MM-DD HH:mm:ss')
+          : '-'
     }
   ]
   return (
     <div className={styles.tableWrapper}>
-      <ProTable<InsUserItem>
+      <ProTable<SubjectInviteRecordItem>
         actionRef={actionRef}
         name='inviteList'
-        rowKey='id'
+        rowKey='entityApplyForId'
         columns={columns}
         request={(params, filters) =>
           fetchInviteList({ ...params, ...filters })

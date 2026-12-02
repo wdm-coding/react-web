@@ -5,25 +5,27 @@ import {
 } from '@ant-design/pro-components'
 import { useRef, useState } from 'react'
 import accountApi from '@/api/account'
-import { InsUserItem } from '@/api/types/account'
-import { getEnumLabel } from '@/pages/Manage/Enum/index'
+import { PersonInviteRecordItem } from '@/api/types/account'
+import { approvalCompleteStatusEnum } from '@/pages/Manage/Enum/index'
 import useTableScroll from '@/hooks/useTableScroll'
 import styles from '../index.module.scss'
 import { Button } from 'antd'
 import JoinSubjectModal from '@/pages/Manage/ManageHome/modules/JoinSubjectModal'
+import StatusView from '@/components/StatusView'
+import dayjs from 'dayjs'
 
 const ApplyJoinList = () => {
   const actionRef = useRef<ActionType>(null)
   const [open, setOpen] = useState(false)
-  const { scroll, updateScrollY } = useTableScroll(1300)
+  const { scroll, updateScrollY } = useTableScroll(1200)
   // 查询申请加入机构列表
   const fetchApplyJoinList = async (params: any) => {
-    const { current = 1, pageSize = 10, userName } = params
+    const { current = 1, pageSize = 10, institutionName } = params
     const { code, data } = await accountApi.getPersonInviteRecord({
       pageNum: current,
       pageSize,
       joinType: '0',
-      ...(userName ? { userName } : {})
+      ...(institutionName ? { institutionName } : {})
     })
     const list = data?.content || []
     updateScrollY(list.length)
@@ -36,7 +38,7 @@ const ApplyJoinList = () => {
   const onRefresh = () => {
     actionRef.current?.reload()
   }
-  const columns: ProColumns<InsUserItem>[] = [
+  const columns: ProColumns<PersonInviteRecordItem>[] = [
     {
       title: '序号',
       valueType: 'index',
@@ -44,23 +46,30 @@ const ApplyJoinList = () => {
       search: false
     },
     {
-      title: '用户账号（证件号码）',
-      dataIndex: 'idNumber',
-      width: 220,
-      search: false
+      title: '机构名称',
+      dataIndex: 'institutionName',
+      width: 200
     },
     {
-      title: '用户姓名',
-      dataIndex: 'userName',
-      width: 160,
-      fieldProps: { placeholder: '请输入' }
+      title: '机构编码',
+      dataIndex: 'institutionCode',
+      width: 100,
+      search: false
     },
     {
       title: '申请状态',
       dataIndex: 'status',
-      width: 120,
+      width: 80,
       search: false,
-      render: (_, row) => getEnumLabel('approvalStatusEnum', row.status)
+      render: (_, row) => (
+        <StatusView
+          statusName={row.state}
+          color={
+            approvalCompleteStatusEnum.find((item) => item.label === row.state)
+              ?.color || '-'
+          }
+        />
+      )
     },
     {
       title: '不通过说明',
@@ -71,25 +80,31 @@ const ApplyJoinList = () => {
     },
     {
       title: '申请时间',
-      dataIndex: 'applyTime',
-      width: 160,
+      dataIndex: 'applyForTime',
+      width: 130,
       search: false,
-      render: (_, row) => row.applyTime || '-'
+      render: (_, row) =>
+        row.applyForTime
+          ? dayjs(row.applyForTime).format('YYYY-MM-DD HH:mm:ss')
+          : '-'
     },
     {
       title: '审核时间',
       dataIndex: 'examineTime',
-      width: 160,
+      width: 130,
       search: false,
-      render: (_, row) => row.examineTime || '-'
+      render: (_, row) =>
+        row.examineTime
+          ? dayjs(row.examineTime).format('YYYY-MM-DD HH:mm:ss')
+          : '-'
     }
   ]
   return (
     <div className={styles.tableWrapper}>
-      <ProTable<InsUserItem>
+      <ProTable<PersonInviteRecordItem>
         actionRef={actionRef}
         name='applyJoinList'
-        rowKey='id'
+        rowKey='entityApplyForId'
         columns={columns}
         request={(params, filters) =>
           fetchApplyJoinList({ ...params, ...filters })

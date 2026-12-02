@@ -133,7 +133,7 @@ const UserMessage = ({ ref }: Props) => {
                   </Popconfirm>
                   {item?.isRead === 0 && (
                     <Popconfirm
-                      title='确认删除吗？'
+                      title='确认标记为已读吗？'
                       onConfirm={async () => {
                         const { code, data } = await ManageHomeApi.updateNotice(
                           {

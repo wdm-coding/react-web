@@ -1,6 +1,13 @@
 import { Post, type RequestFn } from '@/services/http.decorator'
 import type { Response, PageListResult } from '@/api/types/common'
-import type { InsUserListQuery, InsUserItem } from '@/api/types/account'
+import type {
+  InsUserListQuery,
+  InsUserItem,
+  SubjectInviteRecordListQuery,
+  SubjectInviteRecordItem,
+  PersonInviteRecordListQuery,
+  PersonInviteRecordItem
+} from '@/api/types/account'
 class AccountApi {
   // 登记主体信息 - 获取主体账号信息/个人账号基本信息
   @Post('accountInfo/getAccountInfo')
@@ -15,11 +22,17 @@ class AccountApi {
 
   // 主体-申请邀请记录
   @Post('home/bodyUserList')
-  static getBodyInviteRecord: RequestFn<any, any>
+  static getBodyInviteRecord: RequestFn<
+    SubjectInviteRecordListQuery,
+    Response<PageListResult<SubjectInviteRecordItem>>
+  >
 
   // 个人-申请邀请记录
   @Post('home/bodyList')
-  static getPersonInviteRecord: RequestFn<any, any>
+  static getPersonInviteRecord: RequestFn<
+    PersonInviteRecordListQuery,
+    Response<PageListResult<PersonInviteRecordItem>>
+  >
 }
 
 export default AccountApi

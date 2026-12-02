@@ -341,7 +341,9 @@ export const approvalCompleteStatusEnum = [
   { label: '同意', value: '5', color: '#52C41A' },
   { label: '拒绝', value: '-2', color: '#FA541C' },
   { label: '解绑', value: '-3', color: '#FF4D4F' },
-  { label: '撤销', value: '-4', color: '#FF4D4F' }
+  { label: '撤销', value: '-4', color: '#FF4D4F' },
+  { label: '申请中', value: '0', color: '#1677FF' },
+  { label: '待同意', value: '2', color: '#1677FF' }
 ]
 // 登记主体性质
 export const institutionRegTypeEnum = [

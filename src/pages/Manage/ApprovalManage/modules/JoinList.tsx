@@ -81,12 +81,16 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
     },
     {
       title: type === 'todo' ? '申请时间' : '处理时间',
-      dataIndex: 'updatedTime',
+      dataIndex: type === 'todo' ? 'applyForTime' : 'handleTime',
       width: 180,
       search: false,
       sorter: true,
       render: (_, row) =>
-        dayjs(row?.updatedTime || '').format('YYYY-MM-DD HH:mm:ss')
+        row?.[type === 'todo' ? 'applyForTime' : 'handleTime']
+          ? dayjs(
+              row?.[type === 'todo' ? 'applyForTime' : 'handleTime']
+            ).format('YYYY-MM-DD HH:mm:ss')
+          : '-'
     },
     {
       title: '操作',
@@ -95,6 +99,7 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
       fixed: 'right',
       render: (_, row) => [
         <Button
+          key='approval'
           type='link'
           size='small'
           onClick={() =>
@@ -109,7 +114,6 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
     }
   ]
   const getStatus = (state?: number) => {
-    console.log(state)
     if (type === 'todo') {
       return {
         ...(typeof state === 'number'
@@ -157,7 +161,7 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
   return (
     <ProTable<JoinListItem>
       name={type === 'todo' ? 'todoJoinApplyList' : 'completeJoinApplyList'}
-      rowKey='id'
+      rowKey='entityApplyForId'
       columns={columns}
       request={(params, filters) => fetchList({ ...params, ...filters })}
       rowSelection={{ columnWidth: 50 }}

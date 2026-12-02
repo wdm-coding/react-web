@@ -5,21 +5,22 @@ import {
 } from '@ant-design/pro-components'
 import { useRef } from 'react'
 import accountApi from '@/api/account'
-import { InsUserItem } from '@/api/types/account'
+import { PersonInviteRecordItem } from '@/api/types/account'
 import useTableScroll from '@/hooks/useTableScroll'
 import styles from '../index.module.scss'
+import dayjs from 'dayjs'
 
 const UnbindList = () => {
   const actionRef = useRef<ActionType>(null)
-  const { scroll, updateScrollY } = useTableScroll(900)
-  // 查询解绑记录列表
+  const { scroll, updateScrollY } = useTableScroll(1200)
+  // 查询解绑机构列表
   const fetchUnbindList = async (params: any) => {
-    const { current = 1, pageSize = 10, userName } = params
+    const { current = 1, pageSize = 10, institutionName } = params
     const { code, data } = await accountApi.getPersonInviteRecord({
       pageNum: current,
       pageSize,
-      joinType: '-3',
-      ...(userName ? { userName } : {})
+      state: '-3',
+      ...(institutionName ? { institutionName } : {})
     })
     const list = data?.content || []
     updateScrollY(list.length)
@@ -29,7 +30,7 @@ const UnbindList = () => {
       total: Number(data?.totalElements) || 0
     }
   }
-  const columns: ProColumns<InsUserItem>[] = [
+  const columns: ProColumns<PersonInviteRecordItem>[] = [
     {
       title: '序号',
       valueType: 'index',
@@ -37,31 +38,31 @@ const UnbindList = () => {
       search: false
     },
     {
-      title: '用户账号（证件号码）',
-      dataIndex: 'idNumber',
-      width: 300,
+      title: '机构名称',
+      dataIndex: 'institutionName',
+      width: 200
+    },
+    {
+      title: '机构编码',
+      dataIndex: 'institutionCode',
+      width: 100,
       search: false
     },
     {
-      title: '用户姓名',
-      dataIndex: 'userName',
-      width: 240,
-      fieldProps: { placeholder: '请输入' }
-    },
-    {
       title: '解绑时间',
-      dataIndex: 'unbindTime',
-      width: 200,
+      dataIndex: 'examineTime',
+      width: 130,
       search: false,
-      render: (_, row) => row.unbindTime || '-'
+      render: (_, row) =>
+        dayjs(row.examineTime).format('YYYY-MM-DD HH:mm:ss') || '-'
     }
   ]
   return (
     <div className={styles.tableWrapper}>
-      <ProTable<InsUserItem>
+      <ProTable<PersonInviteRecordItem>
         actionRef={actionRef}
         name='unbindList'
-        rowKey='id'
+        rowKey='entityApplyForId'
         columns={columns}
         request={(params, filters) =>
           fetchUnbindList({ ...params, ...filters })
@@ -77,7 +78,6 @@ const UnbindList = () => {
           defaultPageSize: 10,
           totalBoundaryShowSizeChanger: 10
         }}
-        toolBarRender={false}
       />
     </div>
   )

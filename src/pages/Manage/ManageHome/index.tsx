@@ -13,6 +13,7 @@ import { useRequest } from '@/hooks/useRequest'
 import { useMemo, useRef, useState } from 'react'
 import JoinSubjectModal from './modules/JoinSubjectModal'
 import SubStatistic from './modules/SubStatistic'
+import SubInviteList from './modules/SubInviteList'
 
 const RegApplyList = () => {
   const { userInfo } = useModal('user')
@@ -48,6 +49,7 @@ const RegApplyList = () => {
         {isJoinSub ? (
           <Flex gap={20} align='stretch' style={{ margin: '20px 0' }}>
             <SubjectInfo
+              title={userInfo?.personage ? '所属主体' : '当前登记主体'}
               accountInfo={accountInfo}
               loading={loading}
               personage={userInfo?.personage}
@@ -59,7 +61,10 @@ const RegApplyList = () => {
             <QuicQEntry />
           </Flex>
         ) : (
-          <JoinSubject openJoinSubjectModal={() => setOpen(true)} />
+          <>
+            <JoinSubject openJoinSubjectModal={() => setOpen(true)} />
+            <SubInviteList />
+          </>
         )}
         {!userInfo?.personage && (
           <TodoItems openJoinSubjectModal={() => setOpen(true)} />

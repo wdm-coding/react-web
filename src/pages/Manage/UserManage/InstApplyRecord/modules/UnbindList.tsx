@@ -5,20 +5,21 @@ import {
 } from '@ant-design/pro-components'
 import { useRef } from 'react'
 import accountApi from '@/api/account'
-import { InsUserItem } from '@/api/types/account'
+import { SubjectInviteRecordItem } from '@/api/types/account'
 import useTableScroll from '@/hooks/useTableScroll'
 import styles from '../index.module.scss'
+import dayjs from 'dayjs'
 
 const UnbindList = () => {
   const actionRef = useRef<ActionType>(null)
-  const { scroll, updateScrollY } = useTableScroll(900)
-  // 查询解绑记录列表
+  const { scroll, updateScrollY } = useTableScroll(1300)
+  // 查询解绑列表
   const fetchUnbindList = async (params: any) => {
     const { current = 1, pageSize = 10, userName } = params
-    const { code, data } = await accountApi.getInsUserList({
+    const { code, data } = await accountApi.getBodyInviteRecord({
       pageNum: current,
       pageSize,
-      type: '-3',
+      state: '-3',
       ...(userName ? { userName } : {})
     })
     const list = data?.content || []
@@ -29,7 +30,7 @@ const UnbindList = () => {
       total: Number(data?.totalElements) || 0
     }
   }
-  const columns: ProColumns<InsUserItem>[] = [
+  const columns: ProColumns<SubjectInviteRecordItem>[] = [
     {
       title: '序号',
       valueType: 'index',
@@ -39,29 +40,32 @@ const UnbindList = () => {
     {
       title: '用户账号（证件号码）',
       dataIndex: 'idNumber',
-      width: 300,
+      width: 150,
       search: false
     },
     {
       title: '用户姓名',
       dataIndex: 'userName',
-      width: 240,
+      width: 160,
       fieldProps: { placeholder: '请输入' }
     },
     {
       title: '解绑时间',
-      dataIndex: 'unbindTime',
-      width: 200,
+      dataIndex: 'examineTime',
+      width: 130,
       search: false,
-      render: (_, row) => row.unbindTime || '-'
+      render: (_, row) =>
+        row.examineTime
+          ? dayjs(row.examineTime).format('YYYY-MM-DD HH:mm:ss')
+          : '-'
     }
   ]
   return (
     <div className={styles.tableWrapper}>
-      <ProTable<InsUserItem>
+      <ProTable<SubjectInviteRecordItem>
         actionRef={actionRef}
         name='unbindList'
-        rowKey='id'
+        rowKey='entityApplyForId'
         columns={columns}
         request={(params, filters) =>
           fetchUnbindList({ ...params, ...filters })

@@ -66,7 +66,15 @@ const ApprovalDetail = () => {
     }
   ]
   const onFinish = async (values: any) => {
-    console.log('审批提交', values)
+    const { code, data } = await approvalManageApi.subjectApproveJoinApply({
+      entityApplyForId: detailId,
+      refuseReason: values.refuseReason,
+      type: values.type
+    })
+    if (code === 20000 && data) {
+      window.$message.success('审批成功')
+      navigate(-1)
+    }
   }
   return (
     <PageContainer title='审批详情'>
@@ -89,19 +97,19 @@ const ApprovalDetail = () => {
               onFinish={onFinish}
             >
               <ProFormRadio.Group
-                name='approvalResult'
+                name='type'
                 label='审批结果'
                 options={[
-                  { label: '通过', value: 'pass' },
-                  { label: '驳回', value: 'reject' }
+                  { label: '同意', value: 1 },
+                  { label: '拒绝', value: -1 }
                 ]}
                 rules={[{ required: true, message: '请选择审批结果' }]}
               />
               <ProFormTextArea
-                name='approvalOpinion'
-                label='审批意见'
-                placeholder='请输入审批意见'
-                rules={[{ required: true, message: '请输入审批意见' }]}
+                name='refuseReason'
+                label='意见'
+                placeholder='请输入意见'
+                rules={[{ required: true, message: '请输入意见' }]}
                 fieldProps={{ maxLength: 500, showCount: true, rows: 4 }}
               />
               <Flex justify='end' gap={12}>

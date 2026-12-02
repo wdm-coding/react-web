@@ -26,7 +26,9 @@ const createUserSlice: StateCreator<
           currentIns = get().userInfo?.currentIns
         } else {
           currentIns = res?.data?.personage
-            ? (insRes?.data || []).find((v: any) => v?.setDefault === 1)
+            ? (insRes?.data || []).find(
+                (v: any) => v?.setDefault === 1 || v?.setDefault === 0
+              )
             : insRes?.data?.[0]
         }
         let menusPermissions = ['CertificateManage', 'Registration']
