@@ -1,15 +1,19 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   Button,
-  Cascader,
   Descriptions,
   Drawer,
   Form,
-  Input,
   Modal,
-  Select,
   type DescriptionsProps
 } from 'antd'
+import {
+  ProForm,
+  ProFormCascader,
+  ProFormSelect,
+  ProFormText,
+  ProFormTextArea
+} from '@ant-design/pro-components'
 import { CheckOutlined } from '@ant-design/icons'
 import DemandNumbersApi, {
   type DemandCreateParams,
@@ -197,111 +201,99 @@ const PublishDrawer = ({
           </div>
         }
       >
-        <Form
+        <ProForm
           form={form}
           labelCol={{ span: 6 }}
           layout='horizontal'
           initialValues={{ usingUnitName }}
+          submitter={false}
         >
-          <Form.Item
+          <ProFormText
             label='用数单位名称'
             name='usingUnitName'
+            placeholder='请输入用数单位名称'
+            fieldProps={{ disabled: true }}
             rules={[{ required: true, message: '请输入用数单位名称' }]}
-          >
-            <Input placeholder='请输入用数单位名称' disabled />
-          </Form.Item>
-          <Form.Item
+          />
+          <ProFormSelect
             label='登记机构'
             name='organizationId'
+            placeholder='请选择登记机构'
+            options={organizationList.map((item) => ({
+              label: item.organizationName,
+              value: item.organizationId
+            }))}
             rules={[{ required: true, message: '请选择登记机构' }]}
-          >
-            <Select
-              placeholder='请选择登记机构'
-              options={organizationList.map((item) => ({
-                label: item.organizationName,
-                value: item.organizationId
-              }))}
-            />
-          </Form.Item>
-          <Form.Item
+          />
+          <ProFormText
             label='需求名称'
             name='demandName'
+            placeholder='请输入需求名称'
             rules={[
               { required: true, message: '请输入需求名称' },
               { max: 128, message: '需求名称不能超过128个字符' }
             ]}
-          >
-            <Input placeholder='请输入需求名称' />
-          </Form.Item>
-          <Form.Item
+          />
+          <ProFormSelect
             label='数据类型'
             name='dataType'
+            placeholder='请选择数据类型'
+            options={DEMAND_DATA_TYPE_OPTIONS}
             rules={[{ required: true, message: '请选择数据类型' }]}
-          >
-            <Select
-              placeholder='请选择数据类型'
-              options={DEMAND_DATA_TYPE_OPTIONS}
-            />
-          </Form.Item>
-          <Form.Item
+          />
+          <ProFormSelect
             label='行业分类'
             name='industryId'
+            placeholder='请选择行业分类'
+            options={industryList.map((item) => ({
+              label: item.name,
+              value: item.industryId
+            }))}
             rules={[{ required: true, message: '请选择行业分类' }]}
-          >
-            <Select
-              placeholder='请选择行业分类'
-              options={industryList.map((item) => ({
-                label: item.name,
-                value: item.industryId
-              }))}
-            />
-          </Form.Item>
-          <Form.Item
+          />
+          <ProFormCascader
             label='区域范围'
             name='regionCode'
-            rules={[{ required: true, message: '请选择区域范围' }]}
-          >
-            <Cascader
-              placeholder='请选择区域范围'
-              options={areaList}
-              fieldNames={{
+            placeholder='请选择区域范围'
+            fieldProps={{
+              options: areaList,
+              fieldNames: {
                 label: 'name',
                 value: 'code',
                 children: 'children'
-              }}
-            />
-          </Form.Item>
-          <Form.Item
+              }
+            }}
+            rules={[{ required: true, message: '请选择区域范围' }]}
+          />
+          <ProFormText
             label='联系人'
             name='contactPerson'
+            placeholder='请输入联系人'
             rules={[
               { required: true, message: '请输入联系人' },
               { max: 128, message: '联系人不能超过128个字符' }
             ]}
-          >
-            <Input placeholder='请输入联系人' />
-          </Form.Item>
-          <Form.Item
+          />
+          <ProFormText
             label='联系电话'
             name='contactPhone'
+            placeholder='请输入联系电话'
             rules={[
               { required: true, message: '请输入联系电话' },
               { max: 128, message: '联系电话不能超过128个字符' }
             ]}
-          >
-            <Input placeholder='请输入联系电话' />
-          </Form.Item>
-          <Form.Item
+          />
+          <ProFormTextArea
             label='需求描述'
             name='description'
+            placeholder='请输入需求描述'
+            fieldProps={{ rows: 4 }}
             rules={[
               { required: true, message: '请输入需求描述' },
               { max: 2048, message: '需求描述不能超过2048个字符' }
             ]}
-          >
-            <Input.TextArea placeholder='请输入需求描述' rows={4} />
-          </Form.Item>
-        </Form>
+          />
+        </ProForm>
       </Drawer>
 
       <Modal
