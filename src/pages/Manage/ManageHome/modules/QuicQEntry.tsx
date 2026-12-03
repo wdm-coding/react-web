@@ -3,7 +3,9 @@ import styles from '../index.module.scss'
 import Icon from '@/components/Icon'
 import { uuid } from '@/utils/common'
 import { useNavigate } from 'react-router-dom'
+import useModal from '@/hooks/useModal'
 const QuicQEntry = () => {
+  const { userInfo } = useModal('user')
   const navigate = useNavigate()
   const list = [
     {
@@ -25,41 +27,43 @@ const QuicQEntry = () => {
       label: '数据登记查询',
       icon: 'FileDoneOutlined',
       path: '/manage/regApply/regApplyList',
-      visible: true
+      visible: !userInfo?.personage
     },
     {
       id: uuid(),
       label: '主体用户管理',
       icon: 'FileDoneOutlined',
       path: '/manage/userManage/instUserList',
-      visible: true
+      visible: !userInfo?.personage
     },
     {
       id: uuid(),
       label: '账号信息',
       icon: 'FileDoneOutlined',
-      path: '/manage/personAccount/personInfo',
-      visible: true
+      path: '/manage/personManage/personInfo',
+      visible: userInfo?.personage
     }
   ]
   return (
     <div className={styles.quicQEntryWrapper}>
       <Card title='快捷入口'>
         <Row gutter={[20, 20]}>
-          {list.map((item) => (
-            <Col key={item.id} span={8} className={styles.iconCell}>
-              <Icon
-                name={item.icon}
-                size={20}
-                color='#888'
-                label={item.label}
-                labelPos='bottom'
-                labelSize={10}
-                labelColor='#666'
-                onClick={() => navigate(item.path)}
-              />
-            </Col>
-          ))}
+          {list
+            .filter((item) => item?.visible)
+            .map((item) => (
+              <Col key={item.id} span={8} className={styles.iconCell}>
+                <Icon
+                  name={item.icon}
+                  size={22}
+                  color='#888'
+                  label={item.label}
+                  labelPos='bottom'
+                  labelSize={12}
+                  labelColor='#666'
+                  onClick={() => navigate(item.path)}
+                />
+              </Col>
+            ))}
         </Row>
       </Card>
     </div>

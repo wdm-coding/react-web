@@ -32,6 +32,11 @@ const ApplyJoinList = () => {
       total: Number(data?.totalElements) || 0
     }
   }
+  const statusEmum = [
+    { label: '通过', value: '6', color: '#52C41A' },
+    { label: '申请中', value: '0', color: '#1677FF' },
+    { label: '拒绝', value: '-2', color: '#FA541C' }
+  ]
   const columns: ProColumns<SubjectInviteRecordItem>[] = [
     {
       title: '序号',
@@ -60,8 +65,7 @@ const ApplyJoinList = () => {
         <StatusView
           statusName={row.state}
           color={
-            approvalCompleteStatusEnum.find((item) => item.label === row.state)
-              ?.color || '-'
+            statusEmum.find((item) => item.label === row.state)?.color || '-'
           }
         />
       )

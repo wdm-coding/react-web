@@ -13,6 +13,10 @@ import dayjs from 'dayjs'
 const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
   const navigate = useNavigate()
   const { scroll, updateScrollY } = useTableScroll()
+  const pendingStatusEnum = [
+    { label: '申请中', value: '0', color: '#1677FF' },
+    { label: '待同意', value: '2', color: '#1677FF' }
+  ]
   const columns: ProColumns<JoinListItem>[] = [
     {
       title: '序号',
@@ -69,9 +73,8 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
           }
           color={
             type === 'todo'
-              ? approvalPendingStatusEnum.find(
-                  (item) => item.label === row.state
-                )?.color || '#000'
+              ? pendingStatusEnum.find((item) => item.label === row.state)
+                  ?.color || '#000'
               : approvalCompleteStatusEnum.find(
                   (item) => item.value === row.state.toString()
                 )?.color || '-'

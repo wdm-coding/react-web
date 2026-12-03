@@ -118,7 +118,7 @@ const InstUserList = () => {
     {
       title: '操作',
       valueType: 'option',
-      width: 150,
+      width: 220,
       fixed: 'right',
       render: (_, row) => [
         <Button key='detail' type='link'>
