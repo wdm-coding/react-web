@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Form, Tabs, Upload } from 'antd'
 import type { UploadProps } from 'antd'
 import RegCheckApi, { type DataInspectionResult } from '@/api/portal/regCheck'
+import useModal from '@/hooks/useModal'
 import bannerBg from '@/assets/images/portal/rc_bg_01.png'
 import InspectionResult from './modules/InspectionResult'
 import ManualFormPanel, {
@@ -16,6 +17,7 @@ const MAX_FILE_NAME_LENGTH = 10
 const RegCheck = () => {
   const [manualForm] = Form.useForm<ManualFormValues>()
   const [fileForm] = Form.useForm<FileFormValues>()
+  const { captchaId, fetchCaptcha } = useModal('user')
 
   const [captcha, setCaptcha] = useState('')
   const [dataRegistCode, setDataRegistCode] = useState('')
@@ -23,18 +25,15 @@ const RegCheck = () => {
   const [result, setResult] = useState<DataInspectionResult | null>(null)
   const [resultOpen, setResultOpen] = useState(false)
 
-  // 刷新图形验证码，验证码 id 与登录流程保持一致存入 sessionStorage
+  // 刷新图形验证码，验证码 id 统一由 user store 维护
   const refreshCaptcha = useCallback(async () => {
     try {
-      const res = await RegCheckApi.getCaptcha()
-      if (res?.code === 20000) {
-        sessionStorage.setItem('imgCaptchaId', res.data.captchaId)
-        setCaptcha(res.data.captcha)
-      }
+      const captchaImg = await fetchCaptcha?.()
+      setCaptcha(captchaImg || '')
     } catch {
       // 错误提示由响应拦截器统一处理
     }
-  }, [])
+  }, [fetchCaptcha])
 
   useEffect(() => {
     refreshCaptcha()
@@ -51,10 +50,7 @@ const RegCheck = () => {
   const submitInspection = async (formData: FormData) => {
     setSubmitting(true)
     try {
-      const res = await RegCheckApi.dataInspection(
-        formData,
-        sessionStorage.getItem('imgCaptchaId') || ''
-      )
+      const res = await RegCheckApi.dataInspection(formData, captchaId || '')
       if (!res?.data) {
         window.$message.error('数据检查失败')
         refreshCaptcha()

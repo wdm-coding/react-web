@@ -314,6 +314,29 @@ export const list: RouterItem[] = [
         title: '用数需求'
       },
       {
+        path: 'annualDisclosure',
+        name: 'AnnualDisclosure',
+        componentPath: 'Outlet',
+        icon: 'annual-disclosure',
+        title: '年度信息披露管理',
+        children: [
+          {
+            path: 'operationOrg',
+            name: 'OperationOrg',
+            componentPath: '/Manage/AnnualDisclosure/OperationOrg/index.tsx',
+            icon: 'operation-org',
+            title: '运营机构信息管理'
+          },
+          {
+            path: 'implementOrg',
+            name: 'ImplementOrg',
+            componentPath: '/Manage/AnnualDisclosure/ImplementOrg/index.tsx',
+            icon: 'implement-org',
+            title: '实施机构信息管理'
+          }
+        ]
+      },
+      {
         path: 'systemManage',
         name: 'SystemManage',
         componentPath: 'Outlet',
