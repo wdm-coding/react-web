@@ -9,9 +9,24 @@ import zhCN from 'antd/locale/zh_CN'
 
 function App() {
   const { checkLogin } = useModal('user')
+  const { fetchSystemConfig, platformTitle } = useModal('system')
+  // 初始化检查登录状态
   useEffect(() => {
     checkLogin()
   }, [])
+
+  // 获取系统配置并同步浏览器页签标题
+  useEffect(() => {
+    fetchSystemConfig()
+  }, [fetchSystemConfig])
+
+  // 监听系统配置变化，更新浏览器页签标题
+  useEffect(() => {
+    if (platformTitle) {
+      document.title = platformTitle
+    }
+  }, [platformTitle])
+
   return (
     <ConfigProvider
       locale={zhCN}
