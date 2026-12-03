@@ -312,6 +312,36 @@ export const list: RouterItem[] = [
         componentPath: '/Manage/DemandNumbersManager/index.tsx',
         icon: 'demand-numbers',
         title: '用数需求'
+      },
+      {
+        path: 'systemManage',
+        name: 'SystemManage',
+        componentPath: 'Outlet',
+        icon: 'system-manage',
+        title: '系统管理',
+        children: [
+          {
+            path: 'portalConfig',
+            name: 'PortalConfig',
+            componentPath: '/Manage/SystemManage/PortalConfig/index.tsx',
+            icon: 'portal-config',
+            title: '门户配置'
+          },
+          {
+            path: 'menuConfig',
+            name: 'MenuConfig',
+            componentPath: '/Manage/SystemManage/MenuConfig/index.tsx',
+            icon: 'menu-config',
+            title: '菜单配置'
+          },
+          {
+            path: 'logsManage',
+            name: 'LogsManage',
+            componentPath: '/Manage/SystemManage/LogsManage/index.tsx',
+            icon: 'logs-manage',
+            title: '日志管理'
+          }
+        ]
       }
     ]
   },

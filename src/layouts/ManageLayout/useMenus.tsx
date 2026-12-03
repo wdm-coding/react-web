@@ -165,12 +165,16 @@ const useMenus = () => {
         icon: 'AndroidOutlined',
         children: [
           {
-            label: '系统设置',
-            key: '/manage/systemManage/systemSetting'
+            label: '门户配置',
+            key: '/manage/systemManage/portalConfig'
+          },
+          {
+            label: '菜单配置',
+            key: '/manage/systemManage/menuConfig'
           },
           {
             label: '日志管理',
-            key: '/manage/systemManage/logManage'
+            key: '/manage/systemManage/logsManage'
           }
         ]
       }
