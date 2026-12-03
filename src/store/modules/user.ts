@@ -2,6 +2,8 @@ import type { StateCreator } from 'zustand'
 import type { UserSlice } from '../types'
 import AuthApi from '@/api/auth'
 import UserApi from '@/api/user'
+import ApprovalManage from '@/api/approvalManage'
+import ObjectionApi from '@/api/objection'
 import Encrypt from '@/utils/encrypt'
 import { getEnvConfig } from '@/utils/common'
 
@@ -15,6 +17,15 @@ const createUserSlice: StateCreator<
   userInfo: null,
   captchaId: '',
   randomId: '',
+  pendingCount: {
+    dataRegisterApplyCount: 0, // 数据登记申请待办数量
+    userApplyCount: 0 // 用户申请待办数量
+  }, // 待办任务数量
+  objectionCount: {
+    //异议申诉数量
+    submit: 0, // 提交数量
+    receive: 0 // 接收数量
+  },
   // 获取当前用户信息
   fetchCurrentUser: async () => {
     const res = await AuthApi.getCurrentUser({})
@@ -72,6 +83,40 @@ const createUserSlice: StateCreator<
         random: data?.random || '',
         publicKey: data?.publicKey || ''
       }
+    }
+  },
+  // 获取待办任务数量
+  fetchPendingCount: async () => {
+    const { code, data } = await ApprovalManage.getExamineCount()
+    if (code === 20000) {
+      set((state) => {
+        state.pendingCount = data
+          ? {
+              dataRegisterApplyCount: data?.dataRegisterApplyCount || 0,
+              userApplyCount: data?.userApplyCount || 0
+            }
+          : {
+              dataRegisterApplyCount: 0,
+              userApplyCount: 0
+            }
+      })
+    }
+  },
+  // 获取异议申诉数量
+  fetchObjectionCount: async () => {
+    const { code, data } = await ObjectionApi.getObjectionCount()
+    if (code === 20000) {
+      set((state) => {
+        state.objectionCount = data
+          ? {
+              submit: data?.submit || 0,
+              receive: data?.receive || 0
+            }
+          : {
+              submit: 0,
+              receive: 0
+            }
+      })
     }
   },
   // 获取菜单权限

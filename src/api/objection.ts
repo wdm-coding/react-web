@@ -1,4 +1,4 @@
-import { Post, type RequestFn } from '@/services/http.decorator'
+import { Post, Get, type RequestFn } from '@/services/http.decorator'
 import type { Response, PageListResult } from '@/api/types/common'
 import type { ObjectionListQuery, ObjectionItem } from '@/api/types/objection'
 
@@ -11,7 +11,7 @@ class ObjectionApi {
   >
 
   // 获取异议申诉计数
-  @Post('objectionApplyFor/getObjectionCount')
+  @Get('objectionApplyFor/getObjectionCount')
   static getObjectionCount: RequestFn<any, any>
 }
 

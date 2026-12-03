@@ -28,7 +28,11 @@ const sliceSelectors: {
     fetchCaptcha,
     captchaId,
     checkLogin,
-    useLogout
+    useLogout,
+    pendingCount,
+    objectionCount,
+    fetchPendingCount,
+    fetchObjectionCount
   }) => ({
     isLoggedIn,
     userInfo,
@@ -37,7 +41,11 @@ const sliceSelectors: {
     fetchCaptcha,
     captchaId,
     checkLogin,
-    useLogout
+    useLogout,
+    pendingCount,
+    objectionCount,
+    fetchPendingCount,
+    fetchObjectionCount
   }),
   global: ({
     siteName,

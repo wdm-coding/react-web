@@ -2,14 +2,15 @@ import OutletPage from '@/layouts/components/OutletPage'
 import { Button, Divider, Layout } from 'antd'
 import styles from './index.module.scss'
 import Menus from '@/layouts/components/Menus'
-import { siderMenusItems } from './db.tsx'
 import ManageHeader from './Header'
 import { ArrowRightOutlined, FormOutlined } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
 import useModal from '@/hooks/useModal.ts'
+import useMenus from './useMenus'
 const { Sider } = Layout
 const ManageLayout = () => {
   const { userInfo } = useModal('user')
+  const { siderMenusItems } = useMenus()
   const navigate = useNavigate()
   return (
     <div className={styles.manageLayout}>

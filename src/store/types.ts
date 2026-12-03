@@ -36,6 +36,17 @@ export interface UserSlice {
   useLogout: () => Promise<string> // 退出登录
   checkLogin: () => Promise<void> // 检查是否已登录
   clearCache: () => void // 清除登录缓存
+  pendingCount: {
+    dataRegisterApplyCount: number // 数据登记申请待办数量
+    userApplyCount: number // 用户申请待办数量
+  } // 待办任务数量
+  objectionCount: {
+    //异议申诉数量
+    submit: number // 提交数量
+    receive: number // 接收数量
+  } // 异议申诉数量
+  fetchPendingCount: () => Promise<void> // 获取待办任务数量
+  fetchObjectionCount: () => Promise<void> // 获取异议申诉数量
 }
 
 // 系统配置状态类型
