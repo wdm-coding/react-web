@@ -42,7 +42,7 @@ class ApprovalManageApi {
   static subjectApproveJoinApply: RequestFn<
     {
       entityApplyForId: string
-      refuseReason: string
+      refuseReason?: string
       type: 1 | -1
     },
     Response<any>

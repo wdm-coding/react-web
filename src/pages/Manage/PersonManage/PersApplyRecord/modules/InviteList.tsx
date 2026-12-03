@@ -32,6 +32,11 @@ const InviteList = () => {
       total: Number(data?.totalElements) || 0
     }
   }
+  const pendingStatusEnum = [
+    { label: '通过', value: '6', color: '#52C41A' },
+    { label: '待同意', value: '2', color: '#1677FF' },
+    { label: '拒绝', value: '-2', color: '#FA541C' }
+  ]
   const columns: ProColumns<PersonInviteRecordItem>[] = [
     {
       title: '序号',
@@ -59,8 +64,8 @@ const InviteList = () => {
         <StatusView
           statusName={row.state}
           color={
-            approvalCompleteStatusEnum.find((item) => item.label === row.state)
-              ?.color || '-'
+            pendingStatusEnum.find((item) => item.label === row.state)?.color ||
+            '-'
           }
         />
       )
