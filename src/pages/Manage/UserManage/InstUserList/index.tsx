@@ -4,7 +4,7 @@ import {
   ProTable,
   type ProColumns
 } from '@ant-design/pro-components'
-import { Button } from 'antd'
+import { Button, Popconfirm } from 'antd'
 import dayjs from 'dayjs'
 import accountApi from '@/api/account'
 import type { InsUserItem } from '@/api/types/account'
@@ -16,11 +16,13 @@ import styles from './index.module.scss'
 
 // 账号状态
 const accountStateEnum = [
-  { label: '全部', value: 99, color: '#52C41A' },
-  { label: '申请中', value: 0, color: '#52C41A' },
-  { label: '正常', value: 5, color: '#FF4D4F' },
-  { label: '待同意', value: 2, color: '#FF4D4F' },
-  { label: '拒绝', value: -2, color: '#FF4D4F' }
+  { label: '申请中', value: 0, color: '#1471FF' },
+  { label: '正常', value: 5, color: '#52C41A' },
+  { label: '待同意', value: 2, color: '#1471FF' },
+  { label: '拒绝', value: -2, color: '#FF4D4F' },
+  { label: '解绑', value: -3, color: '#FF4D4F' },
+  { label: '撤销', value: -4, color: '#FF4D4F' },
+  { label: '失败', value: -1, color: '#FF4D4F' }
 ]
 
 const InstUserList = () => {
@@ -34,7 +36,11 @@ const InstUserList = () => {
       pageNum: current,
       pageSize,
       ...(userName ? { userName } : {}),
-      ...(typeof state === 'number' && state !== 99 ? { state } : {})
+      ...(typeof state === 'number' && state !== 99
+        ? { state }
+        : {
+            state: 5
+          })
     })
     const list = data?.content || []
     updateScrollY(list.length)
@@ -42,6 +48,17 @@ const InstUserList = () => {
       success: code === 20000,
       data: list,
       total: Number(data?.totalElements) || 0
+    }
+  }
+
+  // 移除机构用户
+  const onRemove = async (id: string) => {
+    const { code } = await accountApi.removeInsUser({
+      entityApplyForIds: [id]
+    })
+    if (code === 20000) {
+      window.$message.success('移除成功')
+      actionRef.current?.reload()
     }
   }
   const columns: ProColumns<InsUserItem>[] = [
@@ -77,14 +94,8 @@ const InstUserList = () => {
       width: 120,
       valueType: 'select',
       fieldProps: {
-        defaultValue: 1,
-        options: [
-          { label: '全部', value: 99 },
-          ...accountStateEnum.map((item) => ({
-            label: item.label,
-            value: item.value
-          }))
-        ]
+        defaultValue: 5,
+        options: accountStateEnum
       },
       render: (_, row) => {
         const item = accountStateEnum.find((s) => s.value === row.state)
@@ -109,17 +120,24 @@ const InstUserList = () => {
       valueType: 'option',
       width: 150,
       fixed: 'right',
-      // TODO: 详情/授权/移除 待后端接口提供后接入
-      render: () => [
-        <Button key='detail' type='link' size='small'>
+      render: (_, row) => [
+        <Button key='detail' type='link'>
           详情
         </Button>,
-        <Button key='auth' type='link' size='small'>
+        <Button key='auth' type='link'>
           授权
         </Button>,
-        <Button key='remove' type='link' size='small'>
-          移除
-        </Button>
+        <Popconfirm
+          key='remove'
+          title='确认移除吗？'
+          onConfirm={() => {
+            onRemove(row?.entityApplyForId)
+          }}
+        >
+          <Button type='link' size='small'>
+            移除
+          </Button>
+        </Popconfirm>
       ]
     }
   ]

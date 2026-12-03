@@ -1,12 +1,13 @@
 import { Button, Card } from 'antd'
 import styles from '../index.module.scss'
 import AccountApi from '@/api/account'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { ActionType, ProColumns, ProTable } from '@ant-design/pro-components'
 import useTableScroll from '@/hooks/useTableScroll'
 const SubInviteList = () => {
   const actionRef = useRef<ActionType>(null)
   const { scroll, updateScrollY } = useTableScroll(1300)
+  const [isEmpty, setIsEmpty] = useState(true)
   const columns: ProColumns<any>[] = [
     {
       title: '登记主体名称',
@@ -64,37 +65,43 @@ const SubInviteList = () => {
       pageSize
     })
     if (code === 20000) {
-      const list = data?.content || []
+      const list =
+        data?.content?.filter((item) => item?.state === '待同意') || []
       updateScrollY(list.length)
+      setIsEmpty(list?.length === 0)
       return {
         success: code === 20000,
         data: list,
-        total: Number(data?.totalElements) || 0
+        total: Number(list?.length) || 0
       }
     }
   }
   return (
-    <Card title='主体邀请'>
-      <div className={styles.joinSubject}>
-        <ProTable<any>
-          actionRef={actionRef}
-          name='applyJoinList'
-          rowKey='entityApplyForId'
-          columns={columns}
-          request={fetchList}
-          scroll={scroll}
-          size='small'
-          bordered
-          options={false}
-          search={false}
-          pagination={{
-            defaultPageSize: 10,
-            totalBoundaryShowSizeChanger: 10
-          }}
-          toolBarRender={false}
-        />
-      </div>
-    </Card>
+    <>
+      {isEmpty ? null : (
+        <Card title='主体邀请'>
+          <div className={styles.joinSubject}>
+            <ProTable<any>
+              actionRef={actionRef}
+              name='applyJoinList'
+              rowKey='entityApplyForId'
+              columns={columns}
+              request={fetchList}
+              scroll={scroll}
+              size='small'
+              bordered
+              options={false}
+              search={false}
+              pagination={{
+                defaultPageSize: 10,
+                totalBoundaryShowSizeChanger: 10
+              }}
+              toolBarRender={false}
+            />
+          </div>
+        </Card>
+      )}
+    </>
   )
 }
 export default SubInviteList
