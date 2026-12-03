@@ -229,7 +229,6 @@ const createUserSlice: StateCreator<
     set((state) => {
       state.isLoggedIn = false
       state.userInfo = null
-      state.captchaId = ''
       state.randomId = ''
     })
   }
