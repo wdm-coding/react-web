@@ -13,6 +13,7 @@ import StatusView from '@/components/StatusView'
 import PageContainer from '@/layouts/ManageLayout/PageContainer'
 import JoinSubjectModal from '@/pages/Manage/ManageHome/modules/JoinSubjectModal'
 import styles from './index.module.scss'
+import { useNavigate } from 'react-router-dom'
 
 // 账号状态
 const accountStateEnum = [
@@ -26,6 +27,7 @@ const accountStateEnum = [
 ]
 
 const InstUserList = () => {
+  const navigate = useNavigate()
   const actionRef = useRef<ActionType>(null)
   const [open, setOpen] = useState(false)
   const { scroll, updateScrollY } = useTableScroll(1200)
@@ -121,7 +123,15 @@ const InstUserList = () => {
       width: 220,
       fixed: 'right',
       render: (_, row) => [
-        <Button key='detail' type='link'>
+        <Button
+          key='detail'
+          type='link'
+          onClick={() =>
+            navigate(
+              `/manage/approvalManage/approvalDetail/${row?.entityApplyForId}`
+            )
+          }
+        >
           详情
         </Button>,
         <Button key='auth' type='link'>
