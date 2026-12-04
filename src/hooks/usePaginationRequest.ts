@@ -1,5 +1,6 @@
 import { useRequest as useRequestHook } from 'ahooks'
 import type { Options } from 'ahooks/lib/useRequest/src/types'
+import { PaginationProps } from 'antd'
 import { useMemo, useState } from 'react'
 interface ApiResponse<T> {
   code: number
@@ -74,8 +75,9 @@ const usePaginationRequest = <T, U = any>(
     )
 
   // 4. 提供分页组件的 props
-  const paginationProps = useMemo(() => {
+  const paginationProps: PaginationProps = useMemo(() => {
     return {
+      align: 'end',
       current: pageConfig.current,
       pageSize: pageConfig.pageSize,
       total: pageConfig.total,
@@ -92,13 +94,18 @@ const usePaginationRequest = <T, U = any>(
   }, [pageConfig.current, pageConfig.pageSize, pageConfig.total])
 
   // 5. 提供重置分页的方法（用于搜索条件改变时）
-  const resetPagination = () => {
-    setPageConfig((prev) => ({ ...prev, current: 1 }))
+  // 保证只请求一次：页码变化由 refreshDeps 自动触发请求，页码不变时手动 refresh
+  const resetList = (current: number = defaultCurrent) => {
+    if (pageConfig.current === current) {
+      refresh()
+    } else {
+      setPageConfig((prev) => ({ ...prev, current }))
+    }
   }
 
   return {
     run,
-    list: data?.data?.content || ([] as T[]),
+    list: data?.data?.content,
     loading,
     code: data?.code,
     message: data?.message,
@@ -109,7 +116,7 @@ const usePaginationRequest = <T, U = any>(
     error,
     total: pageConfig.total,
     paginationProps,
-    resetPagination
+    resetList
   }
 }
 export default usePaginationRequest

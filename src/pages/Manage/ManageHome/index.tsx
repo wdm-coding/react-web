@@ -75,7 +75,7 @@ const RegApplyList = () => {
         open={open}
         setOpen={setOpen}
         personage={userInfo?.personage}
-        onSuccess={userMessageRef.current?.refresh}
+        onSuccess={userMessageRef.current?.onRefresh}
       />
     </PageContainer>
   )
