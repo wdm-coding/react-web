@@ -142,7 +142,7 @@ const SubInviteList = () => {
               options={false}
               search={false}
               pagination={{
-                defaultPageSize: 10,
+                defaultPageSize: 1000,
                 totalBoundaryShowSizeChanger: 10
               }}
               toolBarRender={false}
