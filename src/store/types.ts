@@ -47,6 +47,8 @@ export interface UserSlice {
   } // 异议申诉数量
   fetchPendingCount: () => Promise<void> // 获取待办任务数量
   fetchObjectionCount: () => Promise<void> // 获取异议申诉数量
+  setDefaultIns: (institutionCode: string) => Promise<void> // 设置默认主体
+  switchIns: (institutionCode: string) => void // 切换主体
   menuPermission: {
     isAdmin: boolean // 是否是管理员
     isJoinSubject: boolean // 个人是否加入主体

@@ -1,4 +1,4 @@
-import { Button, Table } from 'antd'
+import { Button, Flex, Table } from 'antd'
 import styles from '../index.module.scss'
 import useModal from '@/hooks/useModal'
 type DataType = {
@@ -10,7 +10,7 @@ type DataType = {
   subjectRegistrationId: string
 }
 const InsSelect = () => {
-  const { userInfo } = useModal('user')
+  const { userInfo, setDefaultIns, switchIns } = useModal('user')
   const columns = [
     {
       title: '序号',
@@ -21,54 +21,53 @@ const InsSelect = () => {
     {
       title: '登记主体名称',
       dataIndex: 'institutionName',
-      key: 'institutionName'
+      key: 'institutionName',
+      width: 250
     },
     {
       title: '统一社会信用代码',
       dataIndex: 'institutionCode',
-      key: 'institutionCode'
+      key: 'institutionCode',
+      width: 150
     },
     {
       title: '操作',
       dataIndex: 'operation',
       key: 'operation',
-      render: (text, record) => (
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center'
-          }}
-        >
-          <span>当前主体</span>
+      width: 200,
+      render: (_, record) => (
+        <Flex align='center'>
+          {record?.isCurrent === 1 ? (
+            <span>当前主体</span>
+          ) : (
+            <Button
+              type='link'
+              onClick={() => switchIns(record?.institutionCode)}
+              style={{ margin: '10px 0' }}
+              disabled={userInfo?.insList?.length === 1}
+            >
+              切换
+            </Button>
+          )}
           {userInfo?.insList?.length !== 1 && (
             <>
               <Button
-                type='text'
-                size='small'
-                onClick={() => record.subjectRegistrationId}
-                style={{ margin: '10px 0' }}
-                disabled={userInfo?.insList?.length === 1}
-              >
-                切换
-              </Button>
-              <Button
-                type='text'
-                size='small'
-                onClick={() => record.subjectRegistrationId}
-                disabled={userInfo?.insList?.length === 1}
+                type='link'
+                disabled={record?.setDefault === 1}
+                onClick={() => setDefaultIns(record?.institutionCode)}
               >
                 设为默认主体
               </Button>
             </>
           )}
-        </div>
+        </Flex>
       )
     }
   ]
   return (
     <div className={styles.insSelect}>
       <Table<DataType>
+        rowKey={(record) => record.institutionCode}
         pagination={false}
         columns={columns}
         dataSource={userInfo?.insList || []}

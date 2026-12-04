@@ -7,6 +7,22 @@ import ObjectionApi from '@/api/objection'
 import Encrypt from '@/utils/encrypt'
 import { getEnvConfig } from '@/utils/common'
 
+// 处理主体列表数据
+const setInsList = (insList: any[], oldInsList: any[]) => {
+  const oldCurrentIns = oldInsList?.find((v: any) => v?.isCurrent === 1)
+  const newInsList = insList.map((item) => ({
+    ...item,
+    setDefault: item?.setDefault || 0,
+    isCurrent: oldCurrentIns?.institutionCode === item?.institutionCode ? 1 : 0
+  }))
+  if (!oldCurrentIns) {
+    newInsList.forEach((item: any, index: number) => {
+      item.isCurrent = index === 0 ? 1 : 0
+    })
+  }
+  return newInsList
+}
+
 const createUserSlice: StateCreator<
   UserSlice,
   [['zustand/persist', unknown], ['zustand/immer', never]],
@@ -43,17 +59,8 @@ const createUserSlice: StateCreator<
     if (res.code === 20000) {
       const insRes = await UserApi.getInsList()
       if (insRes.code === 20000) {
-        let currentIns = null
-        if (get().userInfo?.currentIns) {
-          currentIns =
-            insRes?.data.length > 0 ? get().userInfo?.currentIns : null
-        } else {
-          currentIns = res?.data?.personage
-            ? (insRes?.data || []).find(
-                (v: any) => v?.setDefault === 1 || v?.setDefault === 0
-              )
-            : insRes?.data?.[0]
-        }
+        const insList = setInsList(insRes?.data || [], get().userInfo?.insList)
+        let currentIns = insList?.find((v: any) => v?.isCurrent === 1)
         let anthMenus = ['CertificateManage', 'Registration']
         if (res?.data?.personage) {
           anthMenus = await get().fetchMenusPermissions({
@@ -63,7 +70,7 @@ const createUserSlice: StateCreator<
         set((state) => {
           state.userInfo = {
             ...(res?.data || {}),
-            insList: insRes?.data || [],
+            insList,
             currentIns,
             userName: res?.data?.personage
               ? res?.data?.userName
@@ -87,6 +94,40 @@ const createUserSlice: StateCreator<
         })
       }
     }
+  },
+  // 设置默认主体
+  setDefaultIns: async (institutionCode: string) => {
+    const { code, data } = await UserApi.setDefaultIns({ institutionCode })
+    if (code === 20000 && data) {
+      const insList = get().userInfo?.insList || []
+      const newInsList = insList.map((item: any) => ({
+        ...item,
+        setDefault: item?.institutionCode === institutionCode ? 1 : 0
+      }))
+      window.$message.success('设置成功')
+      set((state) => {
+        state.userInfo = {
+          ...state.userInfo,
+          insList: newInsList
+        }
+      })
+    }
+  },
+  // 切换主体
+  switchIns: (institutionCode: string) => {
+    const insList = get().userInfo?.insList || []
+    const newInsList = insList.map((item: any) => ({
+      ...item,
+      isCurrent: item?.institutionCode === institutionCode ? 1 : 0
+    }))
+    set((state) => {
+      state.userInfo = {
+        ...state.userInfo,
+        insList: newInsList
+      }
+    })
+    window.$message.success('切换成功')
+    window.location.reload()
   },
   // 获取验证码
   fetchCaptcha: async () => {

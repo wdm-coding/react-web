@@ -33,6 +33,8 @@ const sliceSelectors: {
     objectionCount,
     fetchPendingCount,
     fetchObjectionCount,
+    setDefaultIns,
+    switchIns,
     menuPermission
   }) => ({
     isLoggedIn,
@@ -47,6 +49,8 @@ const sliceSelectors: {
     objectionCount,
     fetchPendingCount,
     fetchObjectionCount,
+    setDefaultIns,
+    switchIns,
     menuPermission
   }),
   global: ({

@@ -51,3 +51,9 @@
     }
   }
 }
+.authMenuModal {
+  padding: 20px 0;
+  :global(.ant-transfer) {
+    justify-content: center;
+  }
+}

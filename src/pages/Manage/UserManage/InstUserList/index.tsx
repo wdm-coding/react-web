@@ -12,6 +12,7 @@ import useTableScroll from '@/hooks/useTableScroll'
 import StatusView from '@/components/StatusView'
 import PageContainer from '@/layouts/ManageLayout/PageContainer'
 import JoinSubjectModal from '@/pages/Manage/ManageHome/modules/JoinSubjectModal'
+import AuthMenu from './AuthMenu'
 import styles from './index.module.scss'
 import { useNavigate } from 'react-router-dom'
 
@@ -30,6 +31,8 @@ const InstUserList = () => {
   const navigate = useNavigate()
   const actionRef = useRef<ActionType>(null)
   const [open, setOpen] = useState(false)
+  const [currentUserId, setCurrentUserId] = useState(null)
+  const [authOpen, setAuthOpen] = useState(false)
   const { scroll, updateScrollY } = useTableScroll(1200)
   // 查询机构用户管理列表
   const fetchUserList = async (params: any) => {
@@ -134,7 +137,14 @@ const InstUserList = () => {
         >
           详情
         </Button>,
-        <Button key='auth' type='link'>
+        <Button
+          key='auth'
+          type='link'
+          onClick={() => {
+            setCurrentUserId(row?.userId)
+            setAuthOpen(true)
+          }}
+        >
           授权
         </Button>,
         <Popconfirm
@@ -188,6 +198,11 @@ const InstUserList = () => {
           setOpen={setOpen}
           personage={false}
           onSuccess={() => actionRef.current?.reload()}
+        />
+        <AuthMenu
+          open={authOpen}
+          setOpen={setAuthOpen}
+          userId={currentUserId}
         />
       </div>
     </PageContainer>
