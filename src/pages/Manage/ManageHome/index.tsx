@@ -61,11 +61,9 @@ const RegApplyList = () => {
             <QuicQEntry />
           </Flex>
         ) : (
-          <>
-            <JoinSubject openJoinSubjectModal={() => setOpen(true)} />
-            <SubInviteList />
-          </>
+          <JoinSubject openJoinSubjectModal={() => setOpen(true)} />
         )}
+        <SubInviteList />
         {!userInfo?.personage && (
           <TodoItems openJoinSubjectModal={() => setOpen(true)} />
         )}
