@@ -151,11 +151,11 @@ const useMenus = () => {
         children: [
           {
             label: '实施机构管理',
-            key: '/manage/annualDisclosure/implManage'
+            key: '/manage/annualDisclosure/implementOrg'
           },
           {
             label: '运营机构管理',
-            key: '/manage/annualDisclosure/operManage'
+            key: '/manage/annualDisclosure/operationOrg'
           }
         ]
       },
