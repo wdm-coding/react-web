@@ -34,7 +34,8 @@ const createUserSlice: StateCreator<
       if (insRes.code === 20000) {
         let currentIns = null
         if (get().userInfo?.currentIns) {
-          currentIns = get().userInfo?.currentIns
+          currentIns =
+            insRes?.data.length > 0 ? get().userInfo?.currentIns : null
         } else {
           currentIns = res?.data?.personage
             ? (insRes?.data || []).find(
@@ -87,6 +88,7 @@ const createUserSlice: StateCreator<
   },
   // 获取待办任务数量
   fetchPendingCount: async () => {
+    if (!get().userInfo?.currentIns) return
     const { code, data } = await ApprovalManage.getExamineCount()
     if (code === 20000) {
       set((state) => {
