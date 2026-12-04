@@ -1,0 +1,199 @@
+import { Card } from 'antd'
+import {
+  EditableProTable,
+  ProForm,
+  ProFormDependency,
+  ProFormRadio,
+  ProFormSelect,
+  ProFormText,
+  ProFormTextArea,
+  type ProColumns
+} from '@ant-design/pro-components'
+import ImplementOrgApi from '@/api/annualDisclosure/implementOrg'
+import {
+  GRANT_CODE_OPTIONS,
+  REGISTER_STATUS_OPTIONS
+} from '../../../../constants'
+import type { BasicPublicRow, EditableSectionProps } from '../../types'
+import styles from '../../index.module.scss'
+
+interface PublicDataSectionProps extends EditableSectionProps {
+  /** 修改场景下的记录 id，用于资源名称查重 */
+  recordId?: string
+  onRemoveBasic: (row: BasicPublicRow) => void
+}
+
+/** 公共数据资源授权信息区 */
+const PublicDataSection = ({
+  recordId,
+  editableKeys,
+  onEditableKeysChange,
+  onRemoveBasic
+}: PublicDataSectionProps) => {
+  const columns: ProColumns<BasicPublicRow>[] = [
+    {
+      title: '已授权的运营机构名称',
+      dataIndex: 'institutionName',
+      key: 'institutionName',
+      width: 200,
+      formItemProps: {
+        rules: [{ required: true, message: '请输入已授权的运营机构名称' }]
+      },
+      fieldProps: { maxLength: 150, showCount: true },
+      tooltip:
+        '按照规范程序获得授权，对授权范围内的公共数据资源进行开发运营的法人组织全称，应分别列示目前授权运营状态正常的运营机构，如为暂停或已终止状态则不列示，下面相同处理。示例：XXXX有限公司'
+    },
+    {
+      title: '统一社会信用代码',
+      dataIndex: 'institutionCode',
+      key: 'institutionCode',
+      width: 200,
+      formItemProps: {
+        rules: [{ required: true, message: '请输入统一社会信用代码' }]
+      },
+      fieldProps: { maxLength: 20, showCount: true },
+      tooltip:
+        '按规范程序获得授权进行开发运营活动的法人组织在全国范围内唯一的法定身份识别码。示例：11110000MBXXXXXXXX'
+    },
+    {
+      title: '运营期限',
+      dataIndex: 'operationTerm',
+      key: 'operationTerm',
+      valueType: 'dateRange',
+      width: 260,
+      formItemProps: {
+        rules: [{ required: true, message: '请输入运营期限' }]
+      },
+      render: (_, row) => row.operationTerm?.join('至') || '',
+      tooltip:
+        '与运营机构签订运营协议期限。示例：2026年XX月XX日至2028年XX月XX日'
+    },
+    {
+      title: '操作',
+      valueType: 'option',
+      width: 120
+    }
+  ]
+
+  return (
+    <Card size='small' title='公共数据资源授权信息区' className={styles.card}>
+      <ProFormRadio.Group
+        label='登记完成情况'
+        name='registerStatus'
+        options={REGISTER_STATUS_OPTIONS}
+        rules={[{ required: true, message: '请选择登记完成情况' }]}
+        tooltip='登记完成情况'
+      />
+      <ProFormText
+        label='已授权公共数据资源名称'
+        name='resourceName'
+        placeholder='请输入内容'
+        validateTrigger='onBlur'
+        rules={[
+          { required: true, message: '请输入已授权公共数据资源名称' },
+          {
+            validator: async (_, value: string) => {
+              if (!value) return
+              try {
+                const res = await ImplementOrgApi.checkResourceName({
+                  type: 1,
+                  resourceName: value,
+                  ...(recordId ? { id: recordId } : {})
+                })
+                if (!res?.data) {
+                  throw new Error('数据资源名称已存在')
+                }
+              } catch (error) {
+                throw error instanceof Error
+                  ? error
+                  : new Error('数据资源名称校验失败')
+              }
+            }
+          }
+        ]}
+        fieldProps={{ maxLength: 300, showCount: true }}
+        tooltip='授权运营机构加工使用和开发的公共数据资源名称，应与公共数据资源登记平台有关数据资源名称及登记确认单编号一致，如有多个应分别列出，暂时未完成在公共数据资源平台登记的应明确列为拟登记。示例：XX地区卫星遥感数据'
+      />
+      <ProFormDependency name={['registerStatus']}>
+        {({ registerStatus }) => (
+          <ProFormText
+            label='登记确认单编号'
+            name='confirmNo'
+            placeholder='请输入内容'
+            rules={[
+              {
+                required: registerStatus === '1',
+                message: '请输入登记确认单编号'
+              }
+            ]}
+            fieldProps={{ maxLength: 33, showCount: true }}
+            tooltip='授权运营机构加工使用和开发的公共数据资源名称，应与公共数据资源登记平台有关数据资源名称及登记确认单编号一致。示例：XXXXX；'
+          />
+        )}
+      </ProFormDependency>
+      <ProFormSelect
+        label='授权运营方式'
+        name='grantCodeList'
+        options={GRANT_CODE_OPTIONS}
+        placeholder='请选择'
+        rules={[{ required: true, message: '请选择授权运营方式' }]}
+        fieldProps={{ mode: 'multiple' }}
+        tooltip='整体授权、分领域授权、依场景授权等，如是多种授权方式结合，可填写XXX+XXX方式。示例：分领域授权'
+      />
+      <ProFormTextArea
+        label='公共数据收费标准'
+        name='pricing'
+        placeholder='请输入'
+        rules={[{ required: true, message: '请输入公共数据收费标准' }]}
+        fieldProps={{ maxLength: 1000, showCount: true }}
+        tooltip='授权主体（国家行业主管部门或地方人民政府）应统筹考虑不同应用场景下各类产品和服务的数据、算力、存储等资源使用，人力资源投入，以及销售规模等因素，制定运营机构提供的公共数据产品和服务的上限收费标准。具体可按产品数量、服务次数、服务时间、数据调用量等形式收费。'
+      />
+      <ProForm.Item
+        label='授权机构信息'
+        name='basicPublicList'
+        rules={[
+          {
+            validator: (_, value?: BasicPublicRow[]) =>
+              value && value.length > 0
+                ? Promise.resolve()
+                : Promise.reject(new Error('请添加已授权的运营机构'))
+          }
+        ]}
+        labelCol={{ span: 5 }}
+        wrapperCol={{ span: 19 }}
+      >
+        <EditableProTable<BasicPublicRow>
+          name='basicPublicList'
+          rowKey='key'
+          columns={columns}
+          maxLength={1}
+          scroll={{ x: 900 }}
+          pagination={false}
+          editable={{
+            type: 'multiple',
+            editableKeys,
+            onChange: onEditableKeysChange,
+            onSave: async (_, row) => {
+              row.isSaved = true
+              return row
+            },
+            onDelete: async (_, row) => {
+              if (row.id) onRemoveBasic(row)
+            }
+          }}
+          recordCreatorProps={{
+            position: 'bottom',
+            record: () => ({
+              key: String(Date.now()),
+              institutionName: '',
+              institutionCode: '',
+              operationTerm: []
+            })
+          }}
+        />
+      </ProForm.Item>
+    </Card>
+  )
+}
+
+export default PublicDataSection
