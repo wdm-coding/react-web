@@ -26,6 +26,17 @@ const createUserSlice: StateCreator<
     submit: 0, // 提交数量
     receive: 0 // 接收数量
   },
+  menuPermission: {
+    isAdmin: false, // 是否是管理员
+    isJoinSubject: false, // 个人是否加入主体
+    isSubject: false, // 是否是主体
+    isPersonal: false, // 是否是个人用户
+    isMenuShowRegApply: false, // 是否授权 登记申请菜单
+    isMenuShowCertManage: false, // 是否授权 确认单管理菜单
+    isMenuShowAnnDis: false, // 是否显示公告
+    isMenuShowImp: false, // 是否显示年度信息披露-实施机构管理
+    isMenuShowOpt: false // 是否显示年度信息披露-运营机构管理
+  },
   // 获取当前用户信息
   fetchCurrentUser: async () => {
     const res = await AuthApi.getCurrentUser({})
@@ -43,9 +54,9 @@ const createUserSlice: StateCreator<
               )
             : insRes?.data?.[0]
         }
-        let menusPermissions = ['CertificateManage', 'Registration']
+        let anthMenus = ['CertificateManage', 'Registration']
         if (res?.data?.personage) {
-          menusPermissions = await get().fetchMenusPermissions({
+          anthMenus = await get().fetchMenusPermissions({
             subjectCode: currentIns?.institutionCode || ''
           })
         }
@@ -57,7 +68,21 @@ const createUserSlice: StateCreator<
             userName: res?.data?.personage
               ? res?.data?.userName
               : currentIns?.institutionName || '',
-            menuShow: res?.data?.menuShow.concat(menusPermissions || [])
+            menuShow: res?.data?.menuShow.concat(anthMenus || [])
+          }
+          state.menuPermission = {
+            isAdmin: res?.data?.anAdmin,
+            isJoinSubject: !!currentIns,
+            isSubject: !res?.data?.personage,
+            isPersonal: res?.data?.personage,
+            isMenuShowRegApply: !!anthMenus?.includes('Registration'),
+            isMenuShowCertManage: !!anthMenus?.includes('CertificateManage'),
+            isMenuShowAnnDis: !!(
+              res?.data?.menuShow?.includes('imp') ||
+              res?.data?.menuShow?.includes('opt')
+            ),
+            isMenuShowImp: !!res?.data?.menuShow?.includes('imp'),
+            isMenuShowOpt: !!res?.data?.menuShow?.includes('opt')
           }
         })
       }

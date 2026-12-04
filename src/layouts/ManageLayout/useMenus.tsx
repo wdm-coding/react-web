@@ -15,15 +15,29 @@ const transformItems = (menus: any[]) => {
   })
 }
 
+const filterMenus = (menus: any[], accessMap: Record<string, boolean>) => {
+  return menus.filter((item: any) => {
+    // 先递归过滤子菜单，再判断自身权限，避免带 access 的节点跳过子级过滤
+    if (item.children && item.children.length > 0) {
+      item.children = filterMenus(item.children, accessMap)
+    }
+    if (item.access) {
+      return item.access.every((key: string) => accessMap[key])
+    }
+    return true
+  })
+}
+
 const useMenus = () => {
   const {
+    menuPermission = {},
     pendingCount,
     objectionCount,
     fetchObjectionCount,
     fetchPendingCount
   } = useModal('user')
-  const siderMenusItems = useMemo(() => {
-    const siderMenus = [
+  const siderMenusItems = useMemo(
+    () => [
       {
         label: '首页',
         key: '/manage/manageHome',
@@ -33,6 +47,7 @@ const useMenus = () => {
         label: '登记申请',
         key: '/manage/regApply',
         icon: 'AndroidOutlined',
+        access: ['isMenuShowRegApply'],
         children: [
           {
             label: '登记数据申请',
@@ -47,7 +62,8 @@ const useMenus = () => {
       {
         label: '确认单管理',
         key: '/manage/certManage',
-        icon: 'AndroidOutlined'
+        icon: 'AndroidOutlined',
+        access: ['isMenuShowCertManage']
       },
       {
         label: (
@@ -58,6 +74,7 @@ const useMenus = () => {
         ),
         key: '/manage/objection',
         icon: 'AndroidOutlined',
+        access: ['isJoinSubject'],
         children: [
           {
             label: (
@@ -77,6 +94,7 @@ const useMenus = () => {
         label: '个人账号管理',
         key: '/manage/personManage',
         icon: 'AndroidOutlined',
+        access: ['isPersonal'],
         children: [
           {
             label: '个人基本信息',
@@ -91,7 +109,8 @@ const useMenus = () => {
       {
         label: '登记主体信息',
         key: '/manage/regSubjectInfo',
-        icon: 'AndroidOutlined'
+        icon: 'AndroidOutlined',
+        access: ['isSubject']
       },
       {
         label: (
@@ -105,6 +124,7 @@ const useMenus = () => {
         ),
         key: '/manage/approvalManage',
         icon: 'AndroidOutlined',
+        access: ['isSubject'],
         children: [
           {
             label: (
@@ -128,6 +148,7 @@ const useMenus = () => {
         label: '用户管理',
         key: '/manage/userManage',
         icon: 'AndroidOutlined',
+        access: ['isSubject'],
         children: [
           {
             label: '机构用户管理',
@@ -142,20 +163,24 @@ const useMenus = () => {
       {
         label: '用数需求',
         key: '/manage/demandNumbersManager',
-        icon: 'AndroidOutlined'
+        icon: 'AndroidOutlined',
+        access: ['isJoinSubject']
       },
       {
         label: '年度信息披露',
         key: '/manage/annualDisclosure',
         icon: 'AndroidOutlined',
+        access: ['isMenuShowAnnDis'],
         children: [
           {
             label: '实施机构管理',
-            key: '/manage/annualDisclosure/implementOrg'
+            key: '/manage/annualDisclosure/implementOrg',
+            access: ['isMenuShowImp']
           },
           {
             label: '运营机构管理',
-            key: '/manage/annualDisclosure/operationOrg'
+            key: '/manage/annualDisclosure/operationOrg',
+            access: ['isMenuShowOpt']
           }
         ]
       },
@@ -163,6 +188,7 @@ const useMenus = () => {
         label: '系统管理',
         key: '/manage/systemManage',
         icon: 'AndroidOutlined',
+        access: ['isAdmin'],
         children: [
           {
             label: '门户配置',
@@ -178,15 +204,21 @@ const useMenus = () => {
           }
         ]
       }
-    ]
-    return transformItems(siderMenus)
-  }, [pendingCount, objectionCount])
+    ],
+    [pendingCount, objectionCount]
+  )
+
+  const filterHasAccess = useMemo(
+    () => filterMenus(siderMenusItems, menuPermission),
+    [menuPermission, siderMenusItems]
+  )
+
   useEffect(() => {
     fetchObjectionCount()
     fetchPendingCount()
   }, [])
   return {
-    siderMenusItems
+    siderMenusItems: transformItems(filterHasAccess)
   }
 }
 

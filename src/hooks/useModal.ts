@@ -32,7 +32,8 @@ const sliceSelectors: {
     pendingCount,
     objectionCount,
     fetchPendingCount,
-    fetchObjectionCount
+    fetchObjectionCount,
+    menuPermission
   }) => ({
     isLoggedIn,
     userInfo,
@@ -45,7 +46,8 @@ const sliceSelectors: {
     pendingCount,
     objectionCount,
     fetchPendingCount,
-    fetchObjectionCount
+    fetchObjectionCount,
+    menuPermission
   }),
   global: ({
     siteName,

@@ -47,6 +47,17 @@ export interface UserSlice {
   } // 异议申诉数量
   fetchPendingCount: () => Promise<void> // 获取待办任务数量
   fetchObjectionCount: () => Promise<void> // 获取异议申诉数量
+  menuPermission: {
+    isAdmin: boolean // 是否是管理员
+    isJoinSubject: boolean // 个人是否加入主体
+    isSubject: boolean // 是否是主体
+    isPersonal: boolean // 是否是个人用户
+    isMenuShowRegApply: boolean // 是否授权 登记申请菜单
+    isMenuShowCertManage: boolean // 是否授权 确认单管理菜单
+    isMenuShowAnnDis: boolean // 是否显示公告
+    isMenuShowImp: boolean // 是否显示年度信息披露-实施机构管理
+    isMenuShowOpt: boolean // 是否显示年度信息披露-运营机构管理
+  } // 权限映射
 }
 
 // 系统配置状态类型
