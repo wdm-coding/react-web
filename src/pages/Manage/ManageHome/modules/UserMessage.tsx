@@ -1,10 +1,11 @@
 import { Badge, Button, Card, Flex, List, Popconfirm } from 'antd'
 import styles from '../index.module.scss'
-import { useEffect, useImperativeHandle, useState } from 'react'
+import { useImperativeHandle } from 'react'
 import type { Ref } from 'react'
 import ManageHomeApi from '@/api/manageHome'
 import dayjs from 'dayjs'
 import EllipsisText from '@/components/EllipsisText'
+import usePaginationRequest from '@/hooks/usePaginationRequest'
 
 export interface UserMessageRef {
   refresh: () => void
@@ -12,54 +13,22 @@ export interface UserMessageRef {
 interface Props {
   ref?: Ref<UserMessageRef>
 }
+// 消息列表项
+interface NoticeItem {
+  noticeId: string
+  title: string
+  content: string
+  noticeTime: string
+  isRead: number
+}
 
 const UserMessage = ({ ref }: Props) => {
-  const [pageConfig, setPageConfig] = useState<{
-    current: number
-    pageSize: number
-    total: number
-    onChange: (page: number, pageSize: number) => void
-  }>({
-    current: 1,
-    pageSize: 10,
-    total: 0,
-    onChange: (page, pageSize) => {
-      console.log(page, pageSize)
-    }
-  })
-
-  const [loading, setLoading] = useState(false)
-  const [data, setData] = useState([])
-
-  // 获取消息列表
-  const getList = async () => {
-    setLoading(true)
-    const { code, data } = await ManageHomeApi.getNoticeList({
-      pageNum: pageConfig.current,
-      pageSize: pageConfig.pageSize
-    })
-    if (code === 20000) {
-      setData(data?.content || [])
-      setPageConfig({
-        ...pageConfig,
-        total: Number(data?.totalElements || 0)
-      })
-    }
-    setLoading(false)
-  }
-
-  // 初始化时获取列表
-  useEffect(() => {
-    getList()
-  }, [pageConfig.current, pageConfig.pageSize])
+  const { list, loading, refresh, paginationProps } =
+    usePaginationRequest<NoticeItem>(ManageHomeApi.getNoticeList)
 
   // 刷新列表
   const onRefresh = () => {
-    setPageConfig({
-      ...pageConfig,
-      current: 1
-    })
-    getList()
+    refresh()
   }
 
   // 暴露给父组件通过 ref 调用
@@ -69,21 +38,8 @@ const UserMessage = ({ ref }: Props) => {
       <div className={styles.userMessage}>
         <List
           loading={loading}
-          dataSource={data}
-          pagination={{
-            current: pageConfig.current,
-            pageSize: pageConfig.pageSize,
-            total: pageConfig.total,
-            showSizeChanger: true,
-            showTotal: (total) => `共 ${total} 条`,
-            onChange: (page, pageSize) => {
-              setPageConfig({
-                ...pageConfig,
-                current: page,
-                pageSize
-              })
-            }
-          }}
+          dataSource={list}
+          pagination={paginationProps}
           renderItem={(item) => (
             <List.Item key={item?.noticeId}>
               <Flex justify='space-between' style={{ width: '100%' }}>
@@ -125,7 +81,7 @@ const UserMessage = ({ ref }: Props) => {
                         recordStatus: -1
                       })
                       if (code === 20000 && data) {
-                        getList()
+                        onRefresh()
                       }
                     }}
                   >
@@ -142,7 +98,7 @@ const UserMessage = ({ ref }: Props) => {
                           }
                         )
                         if (code === 20000 && data) {
-                          getList()
+                          onRefresh()
                         }
                       }}
                     >
