@@ -1,4 +1,4 @@
-import { Card } from 'antd'
+import { Button, Card } from 'antd'
 import {
   EditableProTable,
   ProForm,
@@ -10,10 +10,8 @@ import {
   type ProColumns
 } from '@ant-design/pro-components'
 import ImplementOrgApi from '@/api/annualDisclosure/implementOrg'
-import {
-  GRANT_CODE_OPTIONS,
-  REGISTER_STATUS_OPTIONS
-} from '../../../../constants'
+import { REGISTER_STATUS_OPTIONS } from '@/dict'
+import { GRANT_CODE_OPTIONS } from '../../../../../constants'
 import type { BasicPublicRow, EditableSectionProps } from '../../types'
 import styles from '../../index.module.scss'
 
@@ -25,17 +23,30 @@ interface PublicDataSectionProps extends EditableSectionProps {
 
 /** 公共数据资源授权信息区 */
 const PublicDataSection = ({
+  form,
   recordId,
   editableKeys,
   onEditableKeysChange,
   onRemoveBasic
 }: PublicDataSectionProps) => {
+  // 取消当前行：新增行直接删除，已保存行仅退出编辑
+  const handleCancel = (row: BasicPublicRow) => {
+    if (!row.isSaved) {
+      const list: BasicPublicRow[] = form.getFieldValue('basicPublicList') ?? []
+      form.setFieldValue(
+        'basicPublicList',
+        list.filter((item) => item.key !== row.key)
+      )
+    }
+    onEditableKeysChange(editableKeys.filter((key) => key !== row.key))
+  }
+
   const columns: ProColumns<BasicPublicRow>[] = [
     {
       title: '已授权的运营机构名称',
       dataIndex: 'institutionName',
       key: 'institutionName',
-      width: 200,
+      width: 320,
       formItemProps: {
         rules: [{ required: true, message: '请输入已授权的运营机构名称' }]
       },
@@ -47,7 +58,7 @@ const PublicDataSection = ({
       title: '统一社会信用代码',
       dataIndex: 'institutionCode',
       key: 'institutionCode',
-      width: 200,
+      width: 260,
       formItemProps: {
         rules: [{ required: true, message: '请输入统一社会信用代码' }]
       },
@@ -166,7 +177,6 @@ const PublicDataSection = ({
           name='basicPublicList'
           rowKey='key'
           columns={columns}
-          maxLength={1}
           scroll={{ x: 900 }}
           pagination={false}
           editable={{
@@ -179,7 +189,18 @@ const PublicDataSection = ({
             },
             onDelete: async (_, row) => {
               if (row.id) onRemoveBasic(row)
-            }
+            },
+            actionRender: (row, _config, defaultDoms) => [
+              defaultDoms.save,
+              <Button
+                key='cancel'
+                type='link'
+                size='small'
+                onClick={() => handleCancel(row)}
+              >
+                取消
+              </Button>
+            ]
           }}
           recordCreatorProps={{
             position: 'bottom',

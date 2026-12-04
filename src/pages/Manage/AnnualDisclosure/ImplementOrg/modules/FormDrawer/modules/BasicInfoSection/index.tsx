@@ -1,7 +1,7 @@
 import { Card } from 'antd'
 import type { FormInstance, RadioChangeEvent } from 'antd'
 import { ProFormRadio, ProFormText } from '@ant-design/pro-components'
-import { DISCLOSURE_INDICATOR_OPTIONS } from '../../../../constants'
+import { DISCLOSURE_INDICATOR_OPTIONS } from '@/dict'
 import type { FormValues } from '../../types'
 
 interface BasicInfoSectionProps {

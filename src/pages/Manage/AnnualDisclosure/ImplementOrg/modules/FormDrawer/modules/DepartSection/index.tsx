@@ -1,4 +1,4 @@
-import { Card } from 'antd'
+import { Button, Card } from 'antd'
 import {
   EditableProTable,
   ProForm,
@@ -7,22 +7,39 @@ import {
 import type { DepartRow, EditableSectionProps } from '../../types'
 import styles from '../../index.module.scss'
 
+/** 生成唯一行 key，避免快速连续添加时出现重复键 */
+let departRowSeed = 0
+const createRowKey = () => `depart-${Date.now()}-${departRowSeed++}`
+
 interface DepartSectionProps extends EditableSectionProps {
   onRemoveDepart: (row: DepartRow) => void
 }
 
 /** 数据管理部门信息区 */
 const DepartSection = ({
+  form,
   editableKeys,
   onEditableKeysChange,
   onRemoveDepart
 }: DepartSectionProps) => {
+  // 取消当前行：新增行直接删除，已保存行仅退出编辑
+  const handleCancel = (row: DepartRow) => {
+    if (!row.isSaved) {
+      const list: DepartRow[] = form.getFieldValue('dataMngDepartList') ?? []
+      form.setFieldValue(
+        'dataMngDepartList',
+        list.filter((item) => item.key !== row.key)
+      )
+    }
+    onEditableKeysChange(editableKeys.filter((key) => key !== row.key))
+  }
+
   const columns: ProColumns<DepartRow>[] = [
     {
       title: '单位名称',
       dataIndex: 'unitName',
       key: 'unitName',
-      width: 200,
+      width: 260,
       fieldProps: { maxLength: 128, showCount: true }
     },
     {
@@ -36,7 +53,7 @@ const DepartSection = ({
       title: '联系电话',
       dataIndex: 'contactPhone',
       key: 'contactPhone',
-      width: 260,
+      width: 200,
       fieldProps: { maxLength: 128, showCount: true }
     },
     {
@@ -53,7 +70,6 @@ const DepartSection = ({
           name='dataMngDepartList'
           rowKey='key'
           columns={columns}
-          maxLength={1}
           scroll={{ x: 900 }}
           pagination={false}
           editable={{
@@ -66,12 +82,23 @@ const DepartSection = ({
             },
             onDelete: async (_, row) => {
               if (row.id) onRemoveDepart(row)
-            }
+            },
+            actionRender: (row, _config, defaultDoms) => [
+              defaultDoms.save,
+              <Button
+                key='cancel'
+                type='link'
+                size='small'
+                onClick={() => handleCancel(row)}
+              >
+                取消
+              </Button>
+            ]
           }}
           recordCreatorProps={{
             position: 'bottom',
             record: () => ({
-              key: String(Date.now()),
+              key: createRowKey(),
               unitName: '',
               contactName: '',
               contactPhone: ''
