@@ -43,3 +43,27 @@ export const DEMAND_FEEDBACK_STATUS_MAP: Record<string, string> = {
   UN_FEEDBACK: '未反馈',
   FEEDBACK_ED: '已反馈'
 }
+
+/** 0/1 状态类选项 */
+export interface StatusOption {
+  label: string
+  value: '0' | '1'
+}
+
+/** 指标披露选项 */
+export const DISCLOSURE_INDICATOR_OPTIONS: StatusOption[] = [
+  { label: '是', value: '1' },
+  { label: '否', value: '0' }
+]
+
+/** 登记完成情况选项 */
+export const REGISTER_STATUS_OPTIONS: StatusOption[] = [
+  { label: '已登记', value: '1' },
+  { label: '拟登记', value: '0' }
+]
+
+/** 登记完成情况 value → label 映射，用于详情/列表展示 */
+export const REGISTER_STATUS_MAP: Record<string, string> = {
+  '1': '已登记',
+  '0': '拟登记'
+}

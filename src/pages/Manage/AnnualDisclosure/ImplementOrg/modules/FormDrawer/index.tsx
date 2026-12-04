@@ -33,6 +33,11 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
   const [loading, setLoading] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [editableKeys, setEditableKeys] = useState<Key[]>([])
+
+  // 延迟同步可编辑行 key，避免在 ProTable 渲染阶段更新父组件状态
+  const handleEditableKeysChange = (keys: Key[]) => {
+    queueMicrotask(() => setEditableKeys(keys))
+  }
   const [removedBasic, setRemovedBasic] = useState<BasicPublicRow[]>([])
   const [removedDepart, setRemovedDepart] = useState<DepartRow[]>([])
 
@@ -46,7 +51,31 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
     setRemovedDepart([])
     if (!record?.id) {
       form.setFieldValue('disclosureIndicator', '1')
-      return
+      setLoading(true)
+      // 新增加载当前用户机构基础信息，回填名称与统一社会信用代码
+      ImplementOrgApi.getBasicInfo({ id: 1 })
+        .then((res) => {
+          if (ignore || res?.code !== 20000 || !res.data) return
+          const values: Partial<FormValues> = {}
+          if (res.data.disclosureName) {
+            values.disclosureName = res.data.disclosureName
+          }
+          if (res.data.disclosureCode) {
+            values.disclosureCode = res.data.disclosureCode
+          }
+          form.setFieldsValue(values)
+          // 触发已填充字段的校验，同步表单校验状态
+          form.validateFields(Object.keys(values)).catch(() => {})
+        })
+        .catch(() => {
+          // 错误提示由响应拦截器统一处理
+        })
+        .finally(() => {
+          if (!ignore) setLoading(false)
+        })
+      return () => {
+        ignore = true
+      }
     }
     setLoading(true)
     ImplementOrgApi.getDetail({ id: record.id })
@@ -140,6 +169,14 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
     onClose()
   }
 
+  // 重置表单：恢复初始值并清除校验状态
+  const handleReset = () => {
+    form.resetFields()
+    setEditableKeys([])
+    setRemovedBasic([])
+    setRemovedDepart([])
+  }
+
   const handleFinish = async (values: FormValues) => {
     const indicator = Number(values.disclosureIndicator)
     const payload: ImplementOrgSaveParams = {
@@ -224,6 +261,7 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
       footer={
         <div className={styles.footer}>
           <Button onClick={handleClose}>关闭</Button>
+          <Button onClick={handleReset}>重置</Button>
           <Button
             type='primary'
             loading={submitting}
@@ -258,7 +296,7 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
                     form={form}
                     recordId={record?.id}
                     editableKeys={editableKeys}
-                    onEditableKeysChange={setEditableKeys}
+                    onEditableKeysChange={handleEditableKeysChange}
                     onRemoveBasic={(row) =>
                       setRemovedBasic((prev) => [...prev, row])
                     }
@@ -266,7 +304,7 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
                   <DepartSection
                     form={form}
                     editableKeys={editableKeys}
-                    onEditableKeysChange={setEditableKeys}
+                    onEditableKeysChange={handleEditableKeysChange}
                     onRemoveDepart={(row) =>
                       setRemovedDepart((prev) => [...prev, row])
                     }

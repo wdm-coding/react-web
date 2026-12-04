@@ -148,6 +148,13 @@ class ImplementOrgApi {
     PortalApiResponse<ImplementOrgDisclosure>
   >
 
+  /** 新增场景下加载当前用户机构基础信息（id 为业务类型 1） */
+  @Get('disclosure/loadBasicInfo/:id')
+  static getBasicInfo: RequestFn<
+    { id: string | number },
+    PortalApiResponse<Partial<ImplementOrgDisclosure>>
+  >
+
   /** 校验已授权公共数据资源名称是否重复 */
   @Get('disclosure/checkResourceName')
   static checkResourceName: RequestFn<

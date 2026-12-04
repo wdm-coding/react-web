@@ -6,7 +6,8 @@ import ImplementOrgApi, {
   type ImplementOrgDepartItem,
   type ImplementOrgDisclosure
 } from '@/api/annualDisclosure/implementOrg'
-import { GRANT_CODE_MAP, REGISTER_STATUS_MAP } from '../../constants'
+import { GRANT_CODE_MAP } from '../../../constants'
+import { REGISTER_STATUS_MAP } from '@/dict'
 import styles from './index.module.scss'
 
 interface DetailDrawerProps {
