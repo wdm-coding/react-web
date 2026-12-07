@@ -164,6 +164,7 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
     })
   }
 
+  // 关闭抽屉
   const handleClose = () => {
     form.resetFields()
     onClose()
@@ -177,6 +178,7 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
     setRemovedDepart([])
   }
 
+  // 提交表单：处理表单数据并调用保存接口
   const handleFinish = async (values: FormValues) => {
     const indicator = Number(values.disclosureIndicator)
     const payload: ImplementOrgSaveParams = {

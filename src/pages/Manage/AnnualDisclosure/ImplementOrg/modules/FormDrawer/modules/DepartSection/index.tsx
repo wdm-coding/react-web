@@ -1,4 +1,4 @@
-import { Button, Card } from 'antd'
+import { Button, Card, Form } from 'antd'
 import {
   EditableProTable,
   ProForm,
@@ -22,16 +22,38 @@ const DepartSection = ({
   onEditableKeysChange,
   onRemoveDepart
 }: DepartSectionProps) => {
-  // 取消当前行：新增行直接删除，已保存行仅退出编辑
+  const getList = (): DepartRow[] =>
+    form.getFieldValue('dataMngDepartList') ?? []
+
+  // 进入编辑态
+  const handleEdit = (row: DepartRow) => {
+    if (editableKeys.some((key) => String(key) === String(row.key))) return
+    onEditableKeysChange([...editableKeys, row.key])
+  }
+
+  // 直接删除当前行，并同步数据源与可编辑状态
+  const handleDelete = (row: DepartRow) => {
+    form.setFieldValue(
+      'dataMngDepartList',
+      getList().filter((item) => item.key !== row.key)
+    )
+    onEditableKeysChange(
+      editableKeys.filter((key) => String(key) !== String(row.key))
+    )
+    if (row.id) onRemoveDepart(row)
+  }
+
+  // 取消编辑：未保存的新增行直接移除，其余行保留已填写内容并退出编辑
   const handleCancel = (row: DepartRow) => {
     if (!row.isSaved) {
-      const list: DepartRow[] = form.getFieldValue('dataMngDepartList') ?? []
       form.setFieldValue(
         'dataMngDepartList',
-        list.filter((item) => item.key !== row.key)
+        getList().filter((item) => item.key !== row.key)
       )
     }
-    onEditableKeysChange(editableKeys.filter((key) => key !== row.key))
+    onEditableKeysChange(
+      editableKeys.filter((key) => String(key) !== String(row.key))
+    )
   }
 
   const columns: ProColumns<DepartRow>[] = [
@@ -59,7 +81,30 @@ const DepartSection = ({
     {
       title: '操作',
       valueType: 'option',
-      width: 120
+      width: 120,
+      // 普通展示态：仅已保存的行展示「编辑」「删除」
+      render: (_, row) =>
+        row.isSaved
+          ? [
+              <Button
+                key='edit'
+                type='link'
+                size='small'
+                onClick={() => handleEdit(row)}
+              >
+                编辑
+              </Button>,
+              <Button
+                key='delete'
+                type='link'
+                size='small'
+                danger
+                onClick={() => handleDelete(row)}
+              >
+                删除
+              </Button>
+            ]
+          : null
     }
   ]
 
@@ -79,9 +124,6 @@ const DepartSection = ({
             onSave: async (_, row) => {
               row.isSaved = true
               return row
-            },
-            onDelete: async (_, row) => {
-              if (row.id) onRemoveDepart(row)
             },
             actionRender: (row, _config, defaultDoms) => [
               defaultDoms.save,
