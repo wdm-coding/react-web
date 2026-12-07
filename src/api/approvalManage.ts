@@ -13,6 +13,14 @@ class ApprovalManageApi {
     ApprovaListQuery,
     Response<PageListResult<ApprovaListItem>>
   >
+
+  // 审批待办-我的待办-登记审批详情
+  @Post('registrationApplyFor/examine')
+  static examineRegister: RequestFn<
+    { dataRegistId: string; description?: string; examine?: number },
+    Response<any>
+  >
+
   // 审批待办-我的待办-申请加入处理
   @Post('waitToBeDone/bodyExamineList')
   static getJoinTodoList: RequestFn<

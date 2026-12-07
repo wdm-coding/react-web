@@ -10,8 +10,7 @@ import {
   regApproTypeEnum,
   dataRegistTypeEnum,
   getEnumLabel,
-  regApplyTypeEnum,
-  approvalStatusEnum
+  regApplyTypeEnum
 } from '@/pages/Manage/Enum/index'
 import RegApplyApi from '@/api/regApply'
 import { RegApplyItem } from '@/api/types/regApply'

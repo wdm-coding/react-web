@@ -173,7 +173,6 @@ const RegApplyData = () => {
       render: (_, row) => (
         <Button
           type='link'
-          size='small'
           onClick={() =>
             navigate('/manage/regApply/regApplyDetail', {
               state: {

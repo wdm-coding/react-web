@@ -14,12 +14,14 @@ export interface ApprovaListQuery {
 }
 // 审批待办-我的待办/已办-登记审批列表-列表项
 export interface ApprovaListItem {
-  applyNo: string
+  serialNumber: string
   dataRegistName: string
-  dataRegistType: number
+  dataRegistType: string
   status: string
   applicantName: string
-  applyTime: string
+  regApproTime: string
+  dataRegistId: string
+  regApproType: number
 }
 
 // 审批待办-我的待办-申请加入处理-查询参数

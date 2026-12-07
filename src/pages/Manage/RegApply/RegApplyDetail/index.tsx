@@ -9,9 +9,11 @@ import { useRequest } from '@/hooks/useRequest'
 import ProcessRecord from './modules/ProcessRecord'
 import CertView from './modules/CertView'
 import { getRegApproTypeLabel } from '../../Enum'
+import Approval from './modules/Approval'
 const RegApplyDetail = () => {
   const location = useLocation()
-  const { dataRegistId, regApproType, certificateId } = location?.state || {}
+  const { dataRegistId, regApproType, certificateId, isApproval } =
+    location?.state || {}
   // 获取登记数据详情
   const { data: detail } = useRequest(() =>
     regApplyApi.getRegApplyDetail({
@@ -25,7 +27,6 @@ const RegApplyDetail = () => {
       ready: certificateId !== undefined
     }
   )
-
   return (
     <PageContainer title='登记详情'>
       <div className={styles.regApplyDetailWrapper}>
@@ -94,6 +95,7 @@ const RegApplyDetail = () => {
           detailData={detail}
           columns={columns?.sourceData || []}
         />
+        {isApproval && <Approval dataRegistId={dataRegistId} />}
       </div>
     </PageContainer>
   )

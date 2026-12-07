@@ -165,7 +165,6 @@ const JoinList = ({ type }: { type: 'todo' | 'complete' }) => {
       rowKey='entityApplyForId'
       columns={columns}
       request={(params, filters) => fetchList({ ...params, ...filters })}
-      rowSelection={{ columnWidth: 50 }}
       scroll={scroll}
       size='small'
       bordered

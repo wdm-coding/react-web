@@ -83,7 +83,6 @@ const useProcess = (regApproType: string, status: string) => {
     const lastItem = taskDetails?.[taskDetails.length - 1]
     if (
       status === '待受理' ||
-      status === '主体审核' ||
       status === '公示中' ||
       status === '登记通过' ||
       status === '待审批' ||
@@ -115,7 +114,19 @@ const useProcess = (regApproType: string, status: string) => {
         ...(status === '已作废' ? [{ title: '已作废', status: 'error' }] : [])
       ]
     }
-    if (status === '已撤销') {
+    if (status === '主体审核') {
+      return [
+        {
+          title: `${getEnumLabel('regApproTypeEnum', regApproType)}申请`,
+          ...splitTime(taskDetails?.[0]?.processingTime || '')
+        },
+        {
+          title: '主体审核',
+          ...splitTime(taskDetails?.[1]?.processingTime || '')
+        }
+      ]
+    }
+    if (status === '已撤销' || status === '退回补正') {
       return [
         {
           title: `${getEnumLabel('regApproTypeEnum', regApproType)}申请`,
