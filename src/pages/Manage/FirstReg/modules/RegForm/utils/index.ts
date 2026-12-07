@@ -136,6 +136,10 @@ export const transformDataRegistName = (params: any) => {
   if (!params?.coverageAreaName || !params?.industryName || !params?.dataName) {
     return ''
   }
+  console.log(
+    'transformDataRegistName',
+    `${params?.coverageAreaName || ''}-${params?.industryName || ''}-${params?.dataName || ''}`
+  )
   return `${params?.coverageAreaName || ''}-${params?.industryName || ''}-${params?.dataName || ''}`
 }
 
@@ -413,7 +417,6 @@ export const submitTransform = (
   const openData = {
     sharingType: params?.sharingType || null,
     sharingConditions: params?.sharingConditions || null,
-    // 接口返回逗号分隔字符串，如 '3,4,5'，表单为多选需转数组
     sharingMethod: params?.sharingMethod?.join(',') || null,
     sharingOtherMethod: params?.sharingOtherMethod || null,
     socialOpenness: params?.socialOpenness || null,
@@ -471,7 +474,7 @@ export const submitTransform = (
     ...shareData,
     ...direcData,
     ...dataSource,
-    ...changeData
+    ...(['2', '3', '4', '5'].includes(regApproType) ? changeData : {})
   }
   if (params?.dataRegistId) {
     submitData.dataRegistId = params?.dataRegistId
@@ -496,7 +499,7 @@ export const submitTransform = (
       personage
     }
   } else {
-    return { ...submitData, sharingMethod: params?.sharingMethod || '' }
+    return { ...submitData, sharingMethod: openData?.sharingMethod || '' }
   }
 }
 

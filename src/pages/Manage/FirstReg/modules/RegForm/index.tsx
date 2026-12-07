@@ -114,7 +114,7 @@ const RegForm = ({
     if (orgDataRegistId) {
       baseParams.orgDataRegistId = orgDataRegistId
     }
-    const afterValues = await submitTransform(
+    const afterValues = submitTransform(
       baseParams,
       isDraft,
       regApproType,
@@ -143,10 +143,13 @@ const RegForm = ({
   const onConfirm = async () => {
     setSubmitLoading(true)
     const values = onBeforeSave()
-    if (values) {
-      await onSubmit(values)
+    try {
+      if (values) {
+        await onSubmit(values)
+      }
+    } finally {
+      setSubmitLoading(false)
     }
-    setSubmitLoading(false)
   }
   // 加载表单时回填数据
   useEffect(() => {
@@ -321,7 +324,7 @@ const RegForm = ({
       </Spin>
       {/* 确认登记信息弹窗 */}
       <ConfirmInfo
-        values={getFullFieldParams(detail, regApproType)}
+        values={formRef.current?.getFieldsValue()}
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={onConfirm}

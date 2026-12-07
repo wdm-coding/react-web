@@ -21,7 +21,6 @@ const ConfirmInfo: React.FC<Props> = ({
   const onCancel = () => {
     onClose()
   }
-  // 空值展示--
   const show = (value?: string) => value || '--'
   const items = useMemo(
     () => [
@@ -29,11 +28,7 @@ const ConfirmInfo: React.FC<Props> = ({
         key: 'dataRegistName',
         label: '登记数据名称',
         children: show(
-          [
-            values?.coverageAreaName,
-            values?.industryName,
-            values?.dataRegistName
-          ]
+          [values?.coverageAreaName, values?.industryName, values?.dataName]
             .filter(Boolean)
             .join('-')
         )
