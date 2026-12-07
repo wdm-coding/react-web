@@ -75,18 +75,24 @@ const tabColumns = [
     }
   }
 ]
-const useProcess = (regApproType: string, status: string) => {
+const useProcess = (
+  regApproType: string,
+  status: string,
+  applicant: string | null
+) => {
   const [items, setItems] = useState<ProcessItem[]>([])
   const [current, setCurrent] = useState<number>(0)
   const [dataSource, setDataSource] = useState<ProcessItem[]>([])
   const list = (status: string, regApproType: string, taskDetails: any[]) => {
     const lastItem = taskDetails?.[taskDetails.length - 1]
     if (
+      status === '主体审核' ||
       status === '待受理' ||
       status === '公示中' ||
       status === '登记通过' ||
       status === '待审批' ||
       status === '受理中' ||
+      status === '审批中' ||
       status === '制证' ||
       status === '已作废'
     ) {
@@ -95,6 +101,14 @@ const useProcess = (regApproType: string, status: string) => {
           title: `${getEnumLabel('regApproTypeEnum', regApproType)}申请`,
           ...splitTime(taskDetails?.[0]?.processingTime || '')
         },
+        ...(applicant
+          ? [
+              {
+                title: '主体审核',
+                ...splitTime(taskDetails?.[1]?.processingTime || '')
+              }
+            ]
+          : []),
         {
           title: '业务受理',
           ...splitTime(taskDetails?.[1]?.processingTime || '')
@@ -114,24 +128,20 @@ const useProcess = (regApproType: string, status: string) => {
         ...(status === '已作废' ? [{ title: '已作废', status: 'error' }] : [])
       ]
     }
-    if (status === '主体审核') {
+    if (status === '已撤销' || status === '退回补正' || status === '拒绝登记') {
       return [
         {
           title: `${getEnumLabel('regApproTypeEnum', regApproType)}申请`,
           ...splitTime(taskDetails?.[0]?.processingTime || '')
         },
-        {
-          title: '主体审核',
-          ...splitTime(taskDetails?.[1]?.processingTime || '')
-        }
-      ]
-    }
-    if (status === '已撤销' || status === '退回补正') {
-      return [
-        {
-          title: `${getEnumLabel('regApproTypeEnum', regApproType)}申请`,
-          ...splitTime(taskDetails?.[0]?.processingTime || '')
-        },
+        ...(applicant
+          ? [
+              {
+                title: '主体审核',
+                ...splitTime(taskDetails?.[1]?.processingTime || '')
+              }
+            ]
+          : []),
         {
           title: status,
           status: 'error'
@@ -152,6 +162,18 @@ const useProcess = (regApproType: string, status: string) => {
     }
     if (status === '登记通过') {
       currentIndex = 4
+    }
+    if (
+      applicant &&
+      ['待受理', '受理中', '退回补正', '拒绝登记'].includes(status)
+    ) {
+      currentIndex = 2
+    }
+    if (applicant && ['待受理', '审批中'].includes(status)) {
+      currentIndex = 3
+    }
+    if (applicant && ['登记通过'].includes(status)) {
+      currentIndex = 5
     }
     console.log(resultList, currentIndex)
     setCurrent(currentIndex)

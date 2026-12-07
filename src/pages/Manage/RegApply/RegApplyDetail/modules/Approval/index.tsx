@@ -38,7 +38,7 @@ const Approval = ({ dataRegistId }: { dataRegistId: string }) => {
           label='审批结果'
           options={[
             { label: '同意', value: 1 },
-            { label: '拒绝', value: -1 },
+            { label: '拒绝', value: 2 },
             { label: '退回', value: 3 }
           ]}
           rules={[{ required: true, message: '请选择审批结果' }]}

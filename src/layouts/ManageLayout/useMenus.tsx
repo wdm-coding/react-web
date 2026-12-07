@@ -5,7 +5,7 @@ import { useEffect, useMemo } from 'react'
 
 const transformItems = (menus: any[]) => {
   return menus.map((item: any) => {
-    if (item.icon) {
+    if (item.icon && typeof item.icon === 'string') {
       item.icon = <Icon name={item.icon} />
     }
     if (item.children) {

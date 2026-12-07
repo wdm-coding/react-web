@@ -47,6 +47,7 @@ const RegApplyDetail = () => {
           regApproType={regApproType || detail?.regApproType || ''}
           status={detail?.status || ''}
           taskDetails={detail?.taskDetails || []}
+          applicant={detail?.applicant || null}
         />
         {['2', '3', '4', '5'].includes(regApproType || '') && (
           <DetailCard

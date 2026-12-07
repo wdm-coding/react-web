@@ -2,18 +2,23 @@ import { Card, Flex, Steps, Table } from 'antd'
 import styles from './index.module.scss'
 import { useEffect } from 'react'
 import useProcess from './useProcess'
-const ProcessRecord = ({
-  regApproType,
-  status,
-  taskDetails
-}: {
+interface Pros {
   regApproType: string
   status: string
   taskDetails: any[]
-}) => {
+  applicant: any
+}
+
+const ProcessRecord = ({
+  regApproType,
+  status,
+  taskDetails,
+  applicant
+}: Pros) => {
   const { items, current, dataSource, setItems, tabColumns } = useProcess(
     regApproType,
-    status
+    status,
+    applicant
   )
 
   useEffect(() => {
