@@ -1,4 +1,5 @@
-import { Button, Card } from 'antd'
+import { useState } from 'react'
+import { Button, Card, Form } from 'antd'
 import {
   EditableProTable,
   ProForm,
@@ -21,6 +22,19 @@ interface PublicDataSectionProps extends EditableSectionProps {
   onRemoveBasic: (row: BasicPublicRow) => void
 }
 
+/** 生成唯一行 key，避免快速连续添加时出现重复键 */
+let publicRowSeed = 0
+const createRowKey = () => `basic-${Date.now()}-${publicRowSeed++}`
+
+/** 运营期限展示：兼容字符串与 Dayjs 两种值 */
+const formatTerm = (term?: BasicPublicRow['operationTerm']) =>
+  (term ?? [])
+    .map((item) =>
+      typeof item === 'string' ? item : item.format('YYYY-MM-DD')
+    )
+    .filter(Boolean)
+    .join('至')
+
 /** 公共数据资源授权信息区 */
 const PublicDataSection = ({
   form,
@@ -29,60 +43,129 @@ const PublicDataSection = ({
   onEditableKeysChange,
   onRemoveBasic
 }: PublicDataSectionProps) => {
-  // 取消当前行：新增行直接删除，已保存行仅退出编辑
+  const [validateStatusValue, setValidateStatusValue] = useState('')
+
+  // 已存在数据时隐藏添加按钮
+  const hasAnyRow = Form.useWatch(
+    (values) => (values.basicPublicList ?? []).length > 0,
+    form
+  )
+
+  const getList = (): BasicPublicRow[] => {
+    return form.getFieldValue('basicPublicList') ?? []
+  }
+
+  // 进入编辑态
+  const handleEdit = (row: BasicPublicRow) => {
+    if (editableKeys.some((key) => String(key) === String(row.key))) return
+    onEditableKeysChange([...editableKeys, row.key])
+  }
+
+  // 直接删除当前行，并同步数据源与可编辑状态
+  const handleDelete = (row: BasicPublicRow) => {
+    form.setFieldValue(
+      'basicPublicList',
+      getList().filter((item) => item.key !== row.key)
+    )
+    onEditableKeysChange(
+      editableKeys.filter((key) => String(key) !== String(row.key))
+    )
+    if (row.id) onRemoveBasic(row)
+  }
+
+  // 取消编辑：未保存的新增行直接移除，其余行保留已填写内容并退出编辑
   const handleCancel = (row: BasicPublicRow) => {
     if (!row.isSaved) {
-      const list: BasicPublicRow[] = form.getFieldValue('basicPublicList') ?? []
       form.setFieldValue(
         'basicPublicList',
-        list.filter((item) => item.key !== row.key)
+        getList().filter((item) => item.key !== row.key)
       )
     }
-    onEditableKeysChange(editableKeys.filter((key) => key !== row.key))
+    onEditableKeysChange(
+      editableKeys.filter((key) => String(key) !== String(row.key))
+    )
   }
 
   const columns: ProColumns<BasicPublicRow>[] = [
     {
-      title: '已授权的运营机构名称',
+      title: (
+        <span>
+          <em style={{ color: '#ff4d4f', margin: '0 4px' }}>*</em>
+          已授权的运营机构名称
+        </span>
+      ),
       dataIndex: 'institutionName',
       key: 'institutionName',
       width: 320,
       formItemProps: {
-        rules: [{ required: true, message: '请输入已授权的运营机构名称' }]
+        validateStatus: validateStatusValue as 'validating' | 'error'
       },
       fieldProps: { maxLength: 150, showCount: true },
       tooltip:
         '按照规范程序获得授权，对授权范围内的公共数据资源进行开发运营的法人组织全称，应分别列示目前授权运营状态正常的运营机构，如为暂停或已终止状态则不列示，下面相同处理。示例：XXXX有限公司'
     },
     {
-      title: '统一社会信用代码',
+      title: (
+        <span>
+          <em style={{ color: '#ff4d4f', margin: '0 4px' }}>*</em>
+          统一社会信用代码
+        </span>
+      ),
       dataIndex: 'institutionCode',
       key: 'institutionCode',
       width: 260,
       formItemProps: {
-        rules: [{ required: true, message: '请输入统一社会信用代码' }]
+        validateStatus: validateStatusValue as 'validating' | 'error'
       },
       fieldProps: { maxLength: 20, showCount: true },
       tooltip:
         '按规范程序获得授权进行开发运营活动的法人组织在全国范围内唯一的法定身份识别码。示例：11110000MBXXXXXXXX'
     },
     {
-      title: '运营期限',
+      title: (
+        <span>
+          <em style={{ color: '#ff4d4f', margin: '0 4px' }}>*</em>
+          运营期限
+        </span>
+      ),
       dataIndex: 'operationTerm',
       key: 'operationTerm',
       valueType: 'dateRange',
       width: 260,
       formItemProps: {
-        rules: [{ required: true, message: '请输入运营期限' }]
+        validateStatus: validateStatusValue as 'validating' | 'error'
       },
-      render: (_, row) => row.operationTerm?.join('至') || '',
+      render: (_, row) => formatTerm(row.operationTerm),
       tooltip:
         '与运营机构签订运营协议期限。示例：2026年XX月XX日至2028年XX月XX日'
     },
     {
       title: '操作',
       valueType: 'option',
-      width: 120
+      width: 140,
+      // 普通展示态：仅已保存的行展示「编辑」「删除」
+      render: (_, row) =>
+        row.isSaved
+          ? [
+              <Button
+                key='edit'
+                type='link'
+                size='small'
+                onClick={() => handleEdit(row)}
+              >
+                编辑
+              </Button>,
+              <Button
+                key='delete'
+                type='link'
+                size='small'
+                danger
+                onClick={() => handleDelete(row)}
+              >
+                删除
+              </Button>
+            ]
+          : null
     }
   ]
 
@@ -162,6 +245,7 @@ const PublicDataSection = ({
       <ProForm.Item
         label='授权机构信息'
         name='basicPublicList'
+        required
         rules={[
           {
             validator: (_, value?: BasicPublicRow[]) =>
@@ -177,6 +261,7 @@ const PublicDataSection = ({
           name='basicPublicList'
           rowKey='key'
           columns={columns}
+          className={styles.editableTableNoHelp}
           scroll={{ x: 900 }}
           pagination={false}
           editable={{
@@ -184,11 +269,15 @@ const PublicDataSection = ({
             editableKeys,
             onChange: onEditableKeysChange,
             onSave: async (_, row) => {
+              console.log('onSave', row)
+              // 校验已授权的运营机构名称、统一社会信用代码、运营期限是否已存在
+
               row.isSaved = true
+              // 归一化运营期限，避免 Dayjs 值携带时间部分
+              row.operationTerm = (row.operationTerm ?? []).map((item) =>
+                typeof item === 'string' ? item : item.format('YYYY-MM-DD')
+              )
               return row
-            },
-            onDelete: async (_, row) => {
-              if (row.id) onRemoveBasic(row)
             },
             actionRender: (row, _config, defaultDoms) => [
               defaultDoms.save,
@@ -202,15 +291,19 @@ const PublicDataSection = ({
               </Button>
             ]
           }}
-          recordCreatorProps={{
-            position: 'bottom',
-            record: () => ({
-              key: String(Date.now()),
-              institutionName: '',
-              institutionCode: '',
-              operationTerm: []
-            })
-          }}
+          recordCreatorProps={
+            hasAnyRow
+              ? false
+              : {
+                  position: 'bottom',
+                  record: () => ({
+                    key: createRowKey(),
+                    institutionName: '',
+                    institutionCode: '',
+                    operationTerm: []
+                  })
+                }
+          }
         />
       </ProForm.Item>
     </Card>
