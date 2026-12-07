@@ -6,10 +6,7 @@ import {
   ProTable,
   type ProColumns
 } from '@ant-design/pro-components'
-import {
-  objectionApplyStatusEnum,
-  getEnumLabel
-} from '@/pages/Manage/Enum/index'
+import { objectionApplyStatusEnum } from '@/pages/Manage/Enum/index'
 import ObjectionApi from '@/api/objection'
 import { ObjectionItem } from '@/api/types/objection'
 import { useRef } from 'react'

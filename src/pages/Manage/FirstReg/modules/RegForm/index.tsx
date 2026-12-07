@@ -50,7 +50,7 @@ const RegForm = ({
   const [submitLoading, setSubmitLoading] = useState<boolean>(false)
 
   // 加载详情状态
-  const [loading, setLoading] = useState<boolean>(false)
+  const [detailLoading, setDetailLoading] = useState<boolean>(false)
   // 用户信息
   const { userInfo } = useModal('user')
 
@@ -152,6 +152,7 @@ const RegForm = ({
 
   // 表单回填
   const fillForm = async () => {
+    setDetailLoading(true)
     const { code, data } = await regApplyApi.getRegApplyDetail({
       dataRegistId
     })
@@ -159,7 +160,7 @@ const RegForm = ({
       setDetail(data)
       formRef.current?.setFieldsValue(getFullFieldParams(data, regApproType))
     }
-    setLoading(false)
+    setDetailLoading(false)
   }
 
   // 确认信息提交
@@ -178,7 +179,6 @@ const RegForm = ({
   // 加载表单时回填数据
   useEffect(() => {
     if (dataRegistId) {
-      setLoading(true)
       fillForm()
     }
   }, [dataRegistId])
@@ -192,7 +192,7 @@ const RegForm = ({
   )
   return (
     <FormContext.Provider value={{ detail, extraParams, setExtraParams }}>
-      <Spin spinning={loading}>
+      <Spin spinning={detailLoading}>
         <div className={styles.regFormContainer}>
           <ProForm
             style={{ padding: 20 }}
