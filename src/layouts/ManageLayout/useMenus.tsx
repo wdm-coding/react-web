@@ -41,12 +41,12 @@ const useMenus = () => {
       {
         label: '首页',
         key: '/manage/manageHome',
-        icon: 'svg-vite'
+        icon: 'HomeOutlined'
       },
       {
         label: '登记申请',
         key: '/manage/regApply',
-        icon: 'AndroidOutlined',
+        icon: 'FormOutlined',
         access: ['isMenuShowRegApply'],
         children: [
           {
@@ -62,7 +62,7 @@ const useMenus = () => {
       {
         label: '确认单管理',
         key: '/manage/certManage',
-        icon: 'AndroidOutlined',
+        icon: 'FileDoneOutlined',
         access: ['isMenuShowCertManage']
       },
       {
@@ -123,7 +123,7 @@ const useMenus = () => {
           />
         ),
         key: '/manage/approvalManage',
-        icon: 'AndroidOutlined',
+        icon: 'AuditOutlined',
         access: ['isSubject'],
         children: [
           {
