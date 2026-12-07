@@ -19,6 +19,10 @@ class ManageHomeApi {
   @Post('home/noticeList')
   static getNoticeList: RequestFn<any, any>
 
+  // 检查新消息是否存在
+  @Post('home/existNotice')
+  static existNotice: RequestFn<any, any>
+
   // 更新消息
   @Post('home/updateNotice')
   static updateNotice: RequestFn<
@@ -40,6 +44,15 @@ class ManageHomeApi {
     {
       institutionName: string
       institutionCode: string
+    },
+    any
+  >
+
+  // 个人-解绑主体
+  @Post('home/untieBody')
+  static personUnbindSubject: RequestFn<
+    {
+      subjectRegistrationId: string
     },
     any
   >

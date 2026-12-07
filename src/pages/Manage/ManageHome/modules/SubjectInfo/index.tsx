@@ -1,4 +1,4 @@
-import { Avatar, Button, Card, Flex } from 'antd'
+import { Avatar, Button, Card, Flex, Popconfirm } from 'antd'
 import styles from './index.module.scss'
 import Icon from '@/components/Icon'
 import Field from '@/components/Field'
@@ -7,6 +7,7 @@ import logo from '@/assets/images/manage/company-logo.png'
 import { getEnumLabel } from '@/pages/Manage/Enum/index'
 import { IdcardOutlined, LinkOutlined } from '@ant-design/icons'
 import { ReactNode } from 'react'
+import ManageHomeApi from '@/api/manageHome'
 interface SubjectInfoProps {
   title?: string
   accountInfo: {
@@ -16,6 +17,7 @@ interface SubjectInfoProps {
     country: string
     region?: string
     institutionTypeName?: string
+    subjectRegistrationId?: string
   }
   loading: boolean
   personage: boolean
@@ -28,7 +30,15 @@ const SubjectInfo = ({
   personage,
   children
 }: SubjectInfoProps) => {
-  const handleUnbind = () => {}
+  const handleUnbind = async () => {
+    const { code, data } = await ManageHomeApi.personUnbindSubject({
+      subjectRegistrationId: accountInfo?.subjectRegistrationId || ''
+    })
+    if (code === 20000 && data) {
+      window.$message.success('解绑成功')
+      window.location.reload()
+    }
+  }
   return (
     <div className={styles.subjectInfo}>
       <Card title={title} loading={loading}>
@@ -51,14 +61,17 @@ const SubjectInfo = ({
                   <span style={{ fontSize: 18, fontWeight: 'bold' }}>
                     {accountInfo?.institutionName || '-'}
                   </span>
-                  <Button
-                    type='link'
-                    size='small'
-                    icon={<LinkOutlined />}
-                    onClick={handleUnbind}
+                  <Popconfirm
+                    title='注意：解绑主体后，数据登记功能将无法使用。'
+                    description='此操作不可恢复，请谨慎操作'
+                    okText='确认解绑'
+                    cancelText='取消'
+                    onConfirm={handleUnbind}
                   >
-                    解绑
-                  </Button>
+                    <Button type='link' size='small' icon={<LinkOutlined />}>
+                      解绑
+                    </Button>
+                  </Popconfirm>
                 </Flex>
                 <Field
                   label='统一社会信用代码:'

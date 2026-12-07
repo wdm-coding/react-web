@@ -10,13 +10,17 @@ import { Alert, Flex } from 'antd'
 import useModal from '@/hooks/useModal'
 import manageHomeApi from '@/api/manageHome'
 import { useRequest } from '@/hooks/useRequest'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import JoinSubjectModal from './modules/JoinSubjectModal'
 import SubStatistic from './modules/SubStatistic'
 import SubInviteList from './modules/SubInviteList'
+import { useSearchParams } from 'react-router-dom'
 
 const RegApplyList = () => {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const scrollTo = searchParams.get('scrollTo')
   const { userInfo } = useModal('user')
+  const action = useRef<any>(null)
   const userMessageRef = useRef<UserMessageRef>(null)
   const [open, setOpen] = useState(false)
   const { data: subInfo, loading } = useRequest(
@@ -33,8 +37,17 @@ const RegApplyList = () => {
     () => userInfo?.insList?.length > 0,
     [userInfo?.insList]
   )
+  useEffect(() => {
+    if (scrollTo) {
+      action?.current?.scrollTo({
+        top: document.getElementById('userMessage')?.offsetTop,
+        behavior: 'smooth'
+      })
+      setSearchParams({}, { replace: true })
+    }
+  }, [scrollTo])
   return (
-    <PageContainer title='首页' showBack={false}>
+    <PageContainer title='首页' showBack={false} action={action}>
       <div className={styles.manageHomeWrapper}>
         {!isJoinSub && (
           <Alert
@@ -67,7 +80,9 @@ const RegApplyList = () => {
         {!userInfo?.personage && (
           <TodoItems openJoinSubjectModal={() => setOpen(true)} />
         )}
-        <UserMessage ref={userMessageRef} />
+        <span id='userMessage'>
+          <UserMessage ref={userMessageRef} />
+        </span>
       </div>
       <JoinSubjectModal
         open={open}

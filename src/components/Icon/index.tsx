@@ -89,10 +89,7 @@ const Icon: React.FC<IconProps> = ({
     <>
       {label ? (
         <div
-          style={{
-            ...wrapperStyle,
-            cursor: onClick ? 'pointer' : 'default'
-          }}
+          style={{ ...wrapperStyle, cursor: onClick ? 'pointer' : 'default' }}
           onClick={onClick}
         >
           <span
@@ -132,8 +129,10 @@ const Icon: React.FC<IconProps> = ({
               alt={name}
               style={{
                 width,
-                height
+                height,
+                cursor: onClick ? 'pointer' : 'default'
               }}
+              onClick={onClick}
             />
           ) : (
             <IconComponent
@@ -142,10 +141,12 @@ const Icon: React.FC<IconProps> = ({
               rotate={rotate}
               style={{
                 fontSize: size,
-                color: color
+                color: color,
+                cursor: onClick ? 'pointer' : 'default'
               }}
               height={height}
               width={width}
+              onClick={onClick}
             />
           )}
         </>

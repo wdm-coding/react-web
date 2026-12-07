@@ -137,16 +137,20 @@ const InstUserList = () => {
         >
           详情
         </Button>,
-        <Button
-          key='auth'
-          type='link'
-          onClick={() => {
-            setCurrentUserId(row?.userId)
-            setAuthOpen(true)
-          }}
-        >
-          授权
-        </Button>,
+        ...(row.state === 5
+          ? [
+              <Button
+                key='auth'
+                type='link'
+                onClick={() => {
+                  setCurrentUserId(row?.userId)
+                  setAuthOpen(true)
+                }}
+              >
+                授权
+              </Button>
+            ]
+          : []),
         <Popconfirm
           key='remove'
           title='确认移除吗？'

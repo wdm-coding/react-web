@@ -1,15 +1,18 @@
-import { Dropdown, Popover, Tag } from 'antd'
+import { Badge, Dropdown, Popover, Tag } from 'antd'
 import styles from './index.module.scss'
 import useModal from '@/hooks/useModal'
 import logo from '@/assets/images/portal/user-logo.png'
 import { useNavigate } from 'react-router-dom'
 import InsSelect from './modules/InsSelect'
-import { BellOutlined, SwapOutlined } from '@ant-design/icons'
+import { useRequest } from '@/hooks/useRequest'
+import ManageHomeApi from '@/api/manageHome'
+import Icon from '@/components/Icon'
 
 const ManageHeader = () => {
   const { siteName } = useModal('global')
   const { userInfo, useLogout } = useModal('user')
   const navigate = useNavigate()
+  const { data: isExistNotice } = useRequest(ManageHomeApi.existNotice)
   const onDropdownClick = async ({ key }: { key: string }) => {
     switch (key) {
       case 'logout':
@@ -36,13 +39,26 @@ const ManageHeader = () => {
       </div>
       {/* 右侧用户中心 */}
       <div className={styles.rightSpace}>
-        <BellOutlined
-          style={{ marginRight: 15, fontSize: 18, cursor: 'pointer' }}
-        />
+        <Badge
+          dot={isExistNotice}
+          offset={[-2, 0]}
+          style={{ cursor: 'pointer' }}
+        >
+          <Icon
+            name='BellOutlined'
+            size={20}
+            color='#fff'
+            onClick={() =>
+              navigate(
+                `/manage/manageHome?scrollTo=userMessage-${new Date().getTime()}`
+              )
+            }
+          />
+        </Badge>
         {userInfo?.insList?.length > 0 && (
           <Popover content={<InsSelect />}>
             <div className={styles.currentIns}>
-              <SwapOutlined style={{ marginRight: 10, fontSize: 18 }} />
+              <Icon name='SwapOutlined' size={20} color='#fff' />
               当前登记主体：{userInfo?.currentIns?.institutionName}
             </div>
           </Popover>

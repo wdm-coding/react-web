@@ -5,6 +5,7 @@ import SimpleBar from 'simplebar-react'
 import 'simplebar-react/dist/simplebar.min.css'
 import { useLocation } from 'react-router-dom'
 interface Props {
+  action?: any
   title: string | ReactNode
   extra?: string | ReactNode
   showBack?: boolean
@@ -13,6 +14,7 @@ interface Props {
   onScroll?: (e: Event) => void
 }
 const PageContainer: React.FC<Props> = ({
+  action,
   title,
   extra,
   showBack = true,
@@ -43,6 +45,13 @@ const PageContainer: React.FC<Props> = ({
       scrollableNodeRef.current.scrollTop = 0
     }
   }, [pathname])
+
+  // 暴露给父组件通过 ref 调用
+  useEffect(() => {
+    if (action) {
+      action.current = scrollableNodeRef.current
+    }
+  }, [scrollableNodeRef])
   return (
     <div className={styles.pageContainer}>
       <div className={styles.pageTitle}>
