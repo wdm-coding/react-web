@@ -20,9 +20,7 @@ const ManageLayout = () => {
           <Sider trigger={null} collapsible collapsed={false} theme='light'>
             <Button
               className={styles.firstRegBtn}
-              onClick={() =>
-                navigate(`/manage/firstReg/add`, { state: null, replace: true })
-              }
+              onClick={() => navigate(`/manage/firstRegAdd`, { replace: true })}
               disabled={userInfo?.insList?.length === 0}
             >
               <div style={{ padding: '0 15px' }}>

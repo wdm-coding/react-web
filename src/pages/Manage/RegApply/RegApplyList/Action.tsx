@@ -87,7 +87,7 @@ const Action = ({ row, btn, onReloadList }: ActionProps) => {
         label: '编辑',
         danger: false,
         onClick: () => {
-          navigate(`/manage/firstReg/edit`, {
+          navigate(`/manage/firstRegEdit`, {
             state: {
               dataRegistId: row?.dataRegistId || null,
               regApproType: row?.regApproType || null

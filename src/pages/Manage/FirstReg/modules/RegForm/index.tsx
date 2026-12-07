@@ -36,31 +36,50 @@ const RegForm = ({
   dataRegistId?: string
   orgDataRegistId?: string
   regApproType?: string
-  openChangeModal: (open: boolean) => void
+  openChangeModal?: (open: boolean) => void
 }) => {
   const navigate = useNavigate()
-  // 变更登记弹窗确认按钮状态
+
+  // 是否草稿
   const [isDraft, setIsDraft] = useState<boolean>(false)
-  // 确认登记弹弹窗状态
+
+  // 确认登记弹窗开关
   const [confirmOpen, setConfirmOpen] = useState<boolean>(false)
+
+  // 提交loading状态
   const [submitLoading, setSubmitLoading] = useState<boolean>(false)
+
   // 加载详情状态
   const [loading, setLoading] = useState<boolean>(false)
+  // 用户信息
   const { userInfo } = useModal('user')
+
+  // 登记数据详情
   const [detail, setDetail] = useState<any>(null)
+
+  // 额外参数
   const [extraParams, setExtraParams] = useState<any>(null)
+
+  // 表单实例
   const formRef = useRef<ProFormInstance>(null)
+
+  // 上传文件唯一ID
   const { data: uploadOnlyId } = useRequest(FileApi.getFileUploadOnlyId)
+
+  // 模板文件列表
   const { data: templateFiles } = useRequest(() =>
     FileApi.getTemplateFiles({ pageSize: 999 })
   )
+
   // 监测表单所有文件上传状态
   const [uploadCount, setUploadCount] = useState<number>(0)
+
   // 模板文件记录
   const templateFileRecord = useMemo(
     () => templateFileExtract(templateFiles?.content || []),
     [templateFiles]
   )
+
   // 表单分组标题
   const groupTitle = (title: string) => {
     return (
@@ -69,6 +88,7 @@ const RegForm = ({
       </div>
     )
   }
+
   // 获取dataRegistCode
   const dataRegistCode = useMemo(() => {
     return detail?.dataRegistCode || uploadOnlyId || ''
@@ -100,6 +120,7 @@ const RegForm = ({
     setIsDraft(false) // 提交时默认不是草稿
     setConfirmOpen(true) // 打开确认弹窗
   }
+
   // 提交表单
   const onSubmit = async (values: any) => {
     const baseParams = {
@@ -128,6 +149,7 @@ const RegForm = ({
       window.$message.success(isDraft ? '保存成功' : '提交成功')
     }
   }
+
   // 表单回填
   const fillForm = async () => {
     const { code, data } = await regApplyApi.getRegApplyDetail({
@@ -139,6 +161,7 @@ const RegForm = ({
     }
     setLoading(false)
   }
+
   // 确认信息提交
   const onConfirm = async () => {
     setSubmitLoading(true)
@@ -151,6 +174,7 @@ const RegForm = ({
       setSubmitLoading(false)
     }
   }
+
   // 加载表单时回填数据
   useEffect(() => {
     if (dataRegistId) {
@@ -158,6 +182,7 @@ const RegForm = ({
       fillForm()
     }
   }, [dataRegistId])
+
   // 获取登记类型标题
   const regApproTypeSubTitle = useMemo(
     () =>

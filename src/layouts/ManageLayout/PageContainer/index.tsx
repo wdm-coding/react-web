@@ -57,14 +57,14 @@ const PageContainer: React.FC<Props> = ({
       <div className={styles.pageTitle}>
         <div className='flex items-center gap-2'>
           {showBack && (
-            <span
+            <Icon
+              name='RollbackOutlined'
+              size={20}
+              color='#1471ff'
               onClick={() => {
                 window.history.back()
               }}
-              style={{ cursor: 'pointer' }}
-            >
-              <Icon name='RollbackOutlined' size={20} color='#1471ff' />
-            </span>
+            />
           )}
           <h2 className={styles.title}>{title}</h2>
         </div>

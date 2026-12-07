@@ -1,5 +1,6 @@
 import {
   Col,
+  Empty,
   Flex,
   Listy,
   ListyProps,
@@ -27,32 +28,36 @@ const List: React.FC<ListProps> = ({
 }: ListProps) => {
   return (
     <Spin spinning={loading}>
-      <Flex vertical justify='space-between' gap={20}>
-        {layout === 'vertical' ? (
-          <Listy
-            {...restProps}
-            items={items}
-            rowKey={rowKey}
-            itemRender={itemRender}
-          />
-        ) : (
-          <Row {...restProps} gutter={20}>
-            {items.map((item: any, index: number) => (
-              <Col
-                span={span}
-                key={
-                  typeof rowKey === 'function'
-                    ? rowKey(item, index)
-                    : item[rowKey]
-                }
-              >
-                {itemRender(item, index)}
-              </Col>
-            ))}
-          </Row>
-        )}
-        <Pagination {...paginationProps} />
-      </Flex>
+      {items.length > 0 ? (
+        <Flex vertical justify='space-between' gap={20}>
+          {layout === 'vertical' ? (
+            <Listy
+              {...restProps}
+              items={items}
+              rowKey={rowKey}
+              itemRender={itemRender}
+            />
+          ) : (
+            <Row {...restProps} gutter={20}>
+              {items.map((item: any, index: number) => (
+                <Col
+                  span={span}
+                  key={
+                    typeof rowKey === 'function'
+                      ? rowKey(item, index)
+                      : item[rowKey]
+                  }
+                >
+                  {itemRender(item, index)}
+                </Col>
+              ))}
+            </Row>
+          )}
+          <Pagination {...paginationProps} />
+        </Flex>
+      ) : (
+        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+      )}
     </Spin>
   )
 }

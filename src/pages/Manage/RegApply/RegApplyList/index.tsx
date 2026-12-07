@@ -191,11 +191,16 @@ const RegApplyList = () => {
                       key='create'
                       type='primary'
                       onClick={() =>
-                        navigate('/manage/firstReg/add', {
-                          state: {
-                            regApproType: activeKey
+                        navigate(
+                          activeKey === '1'
+                            ? '/manage/firstRegAdd'
+                            : '/manage/firstRegEdit',
+                          {
+                            state: {
+                              regApproType: activeKey
+                            }
                           }
-                        })
+                        )
                       }
                     >
                       申请{getEnumLabel('regApproTypeEnum', activeKey)}

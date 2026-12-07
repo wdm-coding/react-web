@@ -12,7 +12,7 @@ const QuicQEntry = () => {
       id: uuid(),
       label: '首次登记',
       icon: 'FileDoneOutlined',
-      path: '/manage/firstReg/add',
+      path: '/manage/firstRegAdd',
       visible: true
     },
     {

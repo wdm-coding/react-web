@@ -150,9 +150,16 @@ export const list: RouterItem[] = [
         title: '首页'
       },
       {
-        path: 'firstReg/:type',
-        name: 'FirstReg',
-        componentPath: '/Manage/FirstReg/index.tsx',
+        path: 'firstRegAdd',
+        name: 'FirstRegAdd',
+        componentPath: '/Manage/FirstReg/Add/index.tsx',
+        icon: 'first-reg',
+        title: '首次登记'
+      },
+      {
+        path: 'firstRegEdit',
+        name: 'FirstRegEdit',
+        componentPath: '/Manage/FirstReg/Edit/index.tsx',
         icon: 'first-reg',
         title: '首次登记'
       },

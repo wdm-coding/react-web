@@ -12,13 +12,11 @@ const ApplyChangeModal = ({
   open,
   onCancel,
   onConfirm,
-  loading,
   regApproType
 }: {
   open: boolean
   onCancel: () => void
   onConfirm: (selectedRow?: any) => void
-  loading: boolean
   regApproType: string
 }) => {
   const { userInfo } = useModal('user')
@@ -123,7 +121,7 @@ const ApplyChangeModal = ({
       footer={
         <div className={styles.confirmFooter}>
           <Button onClick={onCancel}>取消</Button>
-          <Button type='primary' onClick={handleConfirm} loading={loading}>
+          <Button type='primary' onClick={handleConfirm}>
             确定
           </Button>
         </div>
