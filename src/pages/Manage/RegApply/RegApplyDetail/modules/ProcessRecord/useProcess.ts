@@ -83,6 +83,7 @@ const useProcess = (regApproType: string, status: string) => {
     const lastItem = taskDetails?.[taskDetails.length - 1]
     if (
       status === '待受理' ||
+      status === '主体审核' ||
       status === '公示中' ||
       status === '登记通过' ||
       status === '待审批' ||

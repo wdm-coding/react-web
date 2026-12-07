@@ -38,7 +38,8 @@ const Icon: React.FC<IconProps> = ({
   onClick
 }) => {
   const componentNode = useMemo(() => {
-    if (name.startsWith('svg-')) {
+    if (typeof name !== 'string') return null
+    if (name?.startsWith('svg-')) {
       return getSvgIcon(name as SvgIconName)
     }
     if (isImagePath(name)) {

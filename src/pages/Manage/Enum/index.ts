@@ -233,7 +233,7 @@ export const regApplyTypeEnum = [
     label: '主体审核',
     value: 1,
     btn: ['detail', 'cancelReg'],
-    color: '#52C41A'
+    color: '#1677FF'
   },
   {
     label: '已提交',

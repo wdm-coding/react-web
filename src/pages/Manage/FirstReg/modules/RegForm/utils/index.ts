@@ -45,7 +45,7 @@ export const uploadTransform = (value: any[]) => {
 }
 
 // 输入性文本去空格
-export const normalizeText = (value: string) => value.replace(/\s/g, '')
+export const normalizeText = (value: string) => value?.replace(/\s/g, '') || ''
 
 // 找出industryList数据中levelType为3的行业,并返回label和value
 export const getIndustryIds = (industryList: any[]) => {
@@ -87,10 +87,15 @@ export const getDateRange = (start: string, end: string) => {
 
 // 拆分存储量与单位，如 '111TB' -> { value: '111', unit: 'TB' }
 export const splitStorageValue = (str?: string) => {
+  if (str === 'undefined')
+    return {
+      value: null,
+      unit: null
+    }
   const match = str?.match(/^([\d.]+)([A-Za-z]+)?$/)
   return {
-    value: match?.[1] ?? str ?? '',
-    unit: match?.[2] || undefined
+    value: match?.[1] ?? str ?? null,
+    unit: match?.[2] || null
   }
 }
 
@@ -136,10 +141,6 @@ export const transformDataRegistName = (params: any) => {
   if (!params?.coverageAreaName || !params?.industryName || !params?.dataName) {
     return ''
   }
-  console.log(
-    'transformDataRegistName',
-    `${params?.coverageAreaName || ''}-${params?.industryName || ''}-${params?.dataName || ''}`
-  )
   return `${params?.coverageAreaName || ''}-${params?.industryName || ''}-${params?.dataName || ''}`
 }
 
@@ -226,15 +227,15 @@ export const getFullFieldParams = (originData: any, regApproType: string) => {
     dataProvisionOtherFormat: originData?.dataProvisionOtherFormat,
     storageMethod: originData?.storageMethod,
     storageOtherMethod: originData?.storageOtherMethod,
-    dataStorage: splitStorageValue(originData?.dataStorage)?.value || '',
-    dataStorageUnit: splitStorageValue(originData?.dataStorage)?.unit || '',
+    dataStorage: splitStorageValue(originData?.dataStorage)?.value,
+    dataStorageUnit: splitStorageValue(originData?.dataStorage)?.unit,
     updateFrequency: originData?.updateFrequency,
     updateOtherFrequency: originData?.updateOtherFrequency,
     updateMethod: originData?.updateMethod,
-    dataStorageIncrease:
-      splitStorageValue(originData?.dataStorageIncrease)?.value || '',
-    dataStorageIncreaseUnit:
-      splitStorageValue(originData?.dataStorageIncrease)?.unit || '',
+    dataStorageIncrease: splitStorageValue(originData?.dataStorageIncrease)
+      ?.value,
+    dataStorageIncreaseUnit: splitStorageValue(originData?.dataStorageIncrease)
+      ?.unit,
     sensitiveInformation: originData?.sensitiveInformation,
     sensitiveInvolvingSubject: originData?.sensitiveInvolvingSubject,
     sensitiveDataCoverageNumber: originData?.sensitiveDataCoverageNumber,
