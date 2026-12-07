@@ -12,8 +12,10 @@ import {
 } from '@ant-design/pro-components'
 import { useRef } from 'react'
 import DetailCard, { ColumnItem } from '@/components/DetailCard'
+import useModal from '@/hooks/useModal'
 
 const ApprovalDetail = () => {
+  const { fetchPendingCount } = useModal('user')
   // 从路由参数中获取审批详情ID
   const { detailId } = useParams()
   const navigate = useNavigate()
@@ -72,6 +74,7 @@ const ApprovalDetail = () => {
       type: values.type
     })
     if (code === 20000 && data) {
+      fetchPendingCount()
       window.$message.success('审批成功')
       navigate(-1)
     }
