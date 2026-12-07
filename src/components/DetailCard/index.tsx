@@ -13,10 +13,17 @@ interface DetailCardProps {
   title: string
   detailData: Record<string, any>
   columns: ColumnItem[]
+  loading?: boolean
 }
-const DetailCard = ({ title, detailData, columns }: DetailCardProps) => {
+const DetailCard = ({
+  title,
+  detailData,
+  columns,
+  loading
+}: DetailCardProps) => {
   return (
     <Card
+      loading={loading}
       className={styles.detailCard}
       title={title}
       variant='borderless'

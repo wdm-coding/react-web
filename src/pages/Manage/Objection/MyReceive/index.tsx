@@ -6,27 +6,28 @@ import {
   ProTable,
   type ProColumns
 } from '@ant-design/pro-components'
-import { examineStatusEnum, getEnumLabel } from '@/pages/Manage/Enum/index'
+import { objectionApplyStatusEnum } from '@/pages/Manage/Enum/index'
 import ObjectionApi from '@/api/objection'
 import { ObjectionItem } from '@/api/types/objection'
 import { useRef } from 'react'
 import EllipsisText from '@/components/EllipsisText'
 import useTableScroll from '@/hooks/useTableScroll'
+import { useNavigate } from 'react-router-dom'
+import StatusView from '@/components/StatusView'
 
 const MyReceive = () => {
+  const navigate = useNavigate()
   const actionRef = useRef<ActionType>(null)
   const { scroll, updateScrollY } = useTableScroll(1300)
-  // TODO: 待详情功能就绪后接入
-  const handleDetail = () => {}
   // 查询我接收的异议申诉列表
   const fetchObjectionList = async (params: any) => {
     const {
       current = 1,
       pageSize = 10,
-      objectionNo,
+      serialNumber,
       dataRegistName,
       institutionName,
-      examineStatus,
+      objectionApplyStatus,
       submitTime
     } = params
     const { code, data } = await ObjectionApi.getObjectionList({
@@ -35,10 +36,12 @@ const MyReceive = () => {
       sortField: 'updatedTime',
       sortDirection: submitTime === 'ascend' ? 'ASC' : 'DESC',
       queryType: '2',
-      ...(objectionNo ? { serialNumber: objectionNo } : {}),
+      ...(serialNumber ? { serialNumber } : {}),
       ...(dataRegistName ? { dataRegistName } : {}),
       ...(institutionName ? { institutionName } : {}),
-      ...(examineStatus ? { examineStatus: [Number(examineStatus)] } : {})
+      ...(objectionApplyStatus
+        ? { examineStatus: [Number(objectionApplyStatus)] }
+        : {})
     })
     const list = data?.content || []
     updateScrollY(list.length)
@@ -51,10 +54,10 @@ const MyReceive = () => {
   const objectionColumns: ProColumns<ObjectionItem>[] = [
     {
       title: '申诉流水号',
-      dataIndex: 'objectionNo',
+      dataIndex: 'serialNumber',
       width: 200,
       fieldProps: { placeholder: '请输入' },
-      render: (_, row) => row.objectionNo || '-'
+      render: (_, row) => row.serialNumber || '-'
     },
     {
       title: '登记数据名称',
@@ -80,30 +83,47 @@ const MyReceive = () => {
     },
     {
       title: '异议状态',
-      dataIndex: 'examineStatus',
+      dataIndex: 'objectionApplyStatus',
       width: 160,
       valueType: 'select',
       fieldProps: {
-        options: examineStatusEnum,
+        options: objectionApplyStatusEnum,
         placeholder: '请选择'
       },
-      render: (_, row) => getEnumLabel('examineStatusEnum', row.examineStatus)
+      render: (_, row) => (
+        <StatusView
+          statusName={row.objectionApplyStatus}
+          color={
+            objectionApplyStatusEnum.find(
+              (item) => item.label === row.objectionApplyStatus
+            )?.color || '#000'
+          }
+        />
+      )
     },
     {
       title: '提交时间',
-      dataIndex: 'submitTime',
+      dataIndex: 'objectionApplyForTime',
       width: 180,
       search: false,
       sorter: true,
-      render: (_, row) => row.submitTime || '-'
+      render: (_, row) => row.objectionApplyForTime || '-'
     },
     {
       title: '操作',
       valueType: 'option',
       width: 100,
       fixed: 'right',
-      render: () => (
-        <Button type='link' size='small' onClick={handleDetail}>
+      render: (_, row) => (
+        <Button
+          type='link'
+          key='detail'
+          onClick={() => {
+            navigate(
+              `/manage/objection/objectionDetail/${row.objectionApplyId}`
+            )
+          }}
+        >
           详情
         </Button>
       )
@@ -116,7 +136,7 @@ const MyReceive = () => {
           <ProTable<ObjectionItem>
             actionRef={actionRef}
             name='objectionMyReceive'
-            rowKey='objectionNo'
+            rowKey='objectionApplyId'
             columns={objectionColumns}
             request={(params, sort) =>
               fetchObjectionList({ ...params, ...sort })

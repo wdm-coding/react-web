@@ -13,6 +13,13 @@ class ObjectionApi {
   // 获取异议申诉计数
   @Get('objectionApplyFor/getObjectionCount')
   static getObjectionCount: RequestFn<any, any>
+
+  // 获取异议申诉详情
+  @Post('objectionApplyFor/details')
+  static getObjectionDetail: RequestFn<
+    { objectionApplyId: string },
+    Response<ObjectionItem>
+  >
 }
 
 export default ObjectionApi

@@ -13,14 +13,17 @@ interface Column {
 }
 
 // 资源覆盖地区：嵌套结构 [[{name, code}]]，拼接每条路径名称
-const renderCoverageArea = (record: any) =>
-  record?.coverageAreaList
-    ?.map((path: any[]) => path?.map((item: any) => item.name).join(''))
-    .filter(Boolean)
-    .join('、') || ''
+export const renderCoverageArea = (record: any) => {
+  return (
+    record?.coverageAreaList
+      ?.map((path: any[]) => path?.map((item: any) => item.name).join(''))
+      .filter(Boolean)
+      .join('、') || ''
+  )
+}
 
 // 行业分类：树形结构，取叶子节点名称
-const getIndustryNames = (list: any[]): string[] => {
+export const getIndustryNames = (list: any[]): string[] => {
   const names: string[] = []
   const walk = (nodes: any[]) => {
     nodes?.forEach((node) => {

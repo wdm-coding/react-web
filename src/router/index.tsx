@@ -220,6 +220,13 @@ export const list: RouterItem[] = [
             componentPath: '/Manage/Objection/MyReceive/index.tsx',
             icon: 'my-receive',
             title: '我接收的'
+          },
+          {
+            path: 'objectionDetail/:detailId',
+            name: 'ObjectionDetail',
+            componentPath: '/Manage/Objection/ObjectionDetail/index.tsx',
+            icon: 'objection-detail',
+            title: '异议详情'
           }
         ]
       },

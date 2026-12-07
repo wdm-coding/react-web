@@ -20,14 +20,16 @@ export interface ObjectionListQuery {
 
 /** 异议申诉管理查询列表项 */
 export interface ObjectionItem {
+  /** 异议申诉ID */
+  objectionApplyId: string
   /** 申诉流水号 */
-  objectionNo: string
+  serialNumber: string
   /** 登记数据名称 */
   dataRegistName: string
   /** 登记数据主体 */
   institutionName: string
   /** 异议状态 */
-  examineStatus: string
+  objectionApplyStatus: string
   /** 提交时间 */
-  submitTime: string
+  objectionApplyForTime: string
 }

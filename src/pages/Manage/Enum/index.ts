@@ -305,10 +305,10 @@ export const idTypeEnum = [{ label: '居民身份证', value: '1' }]
 // 国家
 export const countryEnum = [{ label: '中国', value: 'CHN' }]
 // 异议状态
-export const examineStatusEnum = [
-  { label: '待审核', value: '1' },
-  { label: '审核通过', value: '2' },
-  { label: '审核不通过', value: '3' }
+export const objectionApplyStatusEnum = [
+  { label: '待处理', value: '0', color: '#1677FF' },
+  { label: '审核通过', value: '1', color: '#52C41A' },
+  { label: '审批驳回', value: '-1', color: '#FF4D4F' }
 ]
 // 确认单状态
 export const certificateStatusEnum = [
@@ -376,7 +376,7 @@ const EnumMap = {
   desensitizationMethodEnum,
   changeStatusEnum,
   certificateStatusEnum,
-  examineStatusEnum,
+  objectionApplyStatusEnum,
   approvalPendingStatusEnum,
   approvalCompleteStatusEnum,
   institutionTypeEnum,
