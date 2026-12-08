@@ -128,7 +128,7 @@ const PublicDataSection = ({
       ),
       dataIndex: 'institutionName',
       key: 'institutionName',
-      width: 320,
+      width: 280,
       formItemProps: {
         required: true,
         validateStatus: getValidateStatus('institutionName')
