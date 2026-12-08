@@ -10,6 +10,11 @@ import { uuid } from '@/utils/common'
 import { useState } from 'react'
 interface regGuideItem {
   id: string
+  keyName?: string
+  title?: string
+  description?: string
+  detail?: string
+  icon?: any[]
 }
 interface PortalConfigProps {
   setUploadCount: any
@@ -109,7 +114,6 @@ const RegGuide: React.FC<PortalConfigProps> = ({
     >
       <EditableProTable<regGuideItem>
         rowKey='id'
-        maxLength={6}
         columns={regGuideColumns}
         scroll={{ x: 1200 }}
         toolBarRender={false}

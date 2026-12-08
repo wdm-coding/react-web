@@ -42,7 +42,7 @@ const transformField = (obj: any, systemConfigId: string) => {
 const transformRegGuideList = (regGuideList: any[], systemConfigId: string) => {
   return (
     regGuideList?.map((item, index) => ({
-      keyName: `registGuide${index}`,
+      keyName: `registGuide-${index}`,
       mark: 'registGuide',
       systemConfigId,
       value: JSON.stringify({
@@ -78,12 +78,19 @@ export const submitTransform = (value: any, systemConfigId: string) => {
 
 // 转换回显的登记指南数据
 const setRegGuideList = (systemConfig: any[]) => {
-  const regGuides =
-    systemConfig?.filter((item) => item.mark === 'registGuide') || []
+  // 先取过滤结果再排序：按 registGuide-0 → registGuide-5 升序
+  const regGuides = (
+    systemConfig?.filter(
+      (item) => item.mark === 'registGuide' && item.keyName.indexOf('-') !== -1
+    ) || []
+  ).sort(
+    (a, b) => Number(a.keyName.split('-')[1]) - Number(b.keyName.split('-')[1])
+  )
   return (
     regGuides?.map(async (item) => {
       const data = JSON.parse(item.value)
       return {
+        keyName: item.keyName,
         ...data,
         icon: await setUploadFileList(data.icon)
       }
@@ -97,6 +104,8 @@ export const extractFormData = async (systemConfig: any[]) => {
   systemConfig?.forEach((item) => {
     params[item.keyName] = item.value
   })
+  // 提取登记指南数据
+  const regGuideList = await Promise.all(setRegGuideList(systemConfig))
   return {
     platformTitle: params.platformTitle,
     doorTitle: params.doorTitle,
@@ -104,6 +113,6 @@ export const extractFormData = async (systemConfig: any[]) => {
     platformLabelIcon: await setUploadFileList(params.platformLabelIcon),
     platformIcon: await setUploadFileList(params.platformIcon),
     homeBanner: await setUploadFileList(params.homeBanner),
-    regGuideList: await Promise.all(setRegGuideList(systemConfig))
+    regGuideList
   }
 }
