@@ -88,7 +88,7 @@ const PortalConfig = ({ setUploadCount, uploadOnlyId }: PortalConfigProps) => {
         title='上传'
         label='首页banner图'
         name='homeBanner'
-        max={5}
+        max={1}
         extra={
           <div style={{ paddingTop: 10 }}>
             图片只能为jpg、jpeg、png
@@ -97,7 +97,7 @@ const PortalConfig = ({ setUploadCount, uploadOnlyId }: PortalConfigProps) => {
         }
         fieldProps={{
           ...useCustomUpload({
-            maxCount: 5,
+            maxCount: 1,
             accept: ['.jpg', '.jpeg', '.png', '.webp'],
             listType: 'picture-card',
             maxSizeMB: 2,

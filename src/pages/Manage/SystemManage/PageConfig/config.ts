@@ -8,6 +8,7 @@ const uploadTransform = (value: any[]) => {
   }
   return value?.map((item) => item.response).join(',') || ''
 }
+
 // 设置上传文件参数-转换为数组 -存储路径非可访问 URL，缩略图需用预览接口换 base64
 const setUploadFileList = async (fileStr: string) => {
   const list = fileStr?.split(',').filter(Boolean) || []
@@ -23,6 +24,7 @@ const setUploadFileList = async (fileStr: string) => {
     }))
   )
 }
+
 // 转换表单数据为系统配置项
 const transformField = (obj: any, systemConfigId: string) => {
   let list = []
@@ -36,6 +38,7 @@ const transformField = (obj: any, systemConfigId: string) => {
   })
   return list
 }
+
 // 提交表单数据
 export const submitTransform = (value: any, systemConfigId: string) => {
   const portalData = {
