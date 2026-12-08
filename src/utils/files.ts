@@ -30,7 +30,6 @@ export const downloadFile = async (value: string) => {
 
 // 预览文件
 export const previewFile = (value: string) => {
-  console.log(value)
   const params = value?.split('/')
   if (params?.length !== 4) {
     window.$message.error('文件路径错误')

@@ -38,9 +38,27 @@ const transformField = (obj: any, systemConfigId: string) => {
   })
   return list
 }
+// 转换登记指南提交数据
+const transformRegGuideList = (regGuideList: any[], systemConfigId: string) => {
+  return (
+    regGuideList?.map((item, index) => ({
+      keyName: `registGuide${index}`,
+      mark: 'registGuide',
+      systemConfigId,
+      value: JSON.stringify({
+        id: item.id,
+        title: item.title,
+        description: item.description,
+        detail: item.detail,
+        icon: uploadTransform(item.icon)
+      })
+    })) || []
+  )
+}
 
 // 提交表单数据
 export const submitTransform = (value: any, systemConfigId: string) => {
+  // 转换门户数据
   const portalData = {
     platformTitle: value.platformTitle,
     doorTitle: value.doorTitle,
@@ -49,8 +67,28 @@ export const submitTransform = (value: any, systemConfigId: string) => {
     platformIcon: uploadTransform(value.platformIcon),
     homeBanner: uploadTransform(value.homeBanner)
   }
+  // 转换登记指南数据
+  const regGuideData = transformRegGuideList(
+    value?.regGuideList || [],
+    systemConfigId
+  )
+  // 合并数据
+  return [...transformField(portalData, systemConfigId), ...regGuideData]
+}
 
-  return [...transformField(portalData, systemConfigId)]
+// 转换回显的登记指南数据
+const setRegGuideList = (systemConfig: any[]) => {
+  const regGuides =
+    systemConfig?.filter((item) => item.mark === 'registGuide') || []
+  return (
+    regGuides?.map(async (item) => {
+      const data = JSON.parse(item.value)
+      return {
+        ...data,
+        icon: await setUploadFileList(data.icon)
+      }
+    }) || []
+  )
 }
 
 // 回显数据提取（上传项需调预览接口生成缩略图，故为异步）
@@ -65,6 +103,7 @@ export const extractFormData = async (systemConfig: any[]) => {
     doorInstitutionShow: JSON.parse(params.doorInstitutionShow ?? 'true'),
     platformLabelIcon: await setUploadFileList(params.platformLabelIcon),
     platformIcon: await setUploadFileList(params.platformIcon),
-    homeBanner: await setUploadFileList(params.homeBanner)
+    homeBanner: await setUploadFileList(params.homeBanner),
+    regGuideList: await Promise.all(setRegGuideList(systemConfig))
   }
 }
