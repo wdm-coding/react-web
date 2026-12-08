@@ -89,7 +89,7 @@ const RegGuide: React.FC<PortalConfigProps> = ({
             <Button
               type='text'
               onClick={() => {
-                const currentData = formIns?.getFieldValue('sharedDataList')
+                const currentData = formIns?.getFieldValue('regGuideList')
                 if (currentData?.length) {
                   const newData = currentData.filter(
                     (item: regGuideItem) => item.id !== row.id

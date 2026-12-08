@@ -9,6 +9,7 @@ import SystemApi from '@/api/system'
 import Portal from './modules/Portal'
 import { extractFormData, submitTransform } from './config'
 import RegGuide from './modules/RegGuide'
+import Question from './modules/Question'
 const PageConfig = () => {
   // 监测表单所有文件上传状态
   const [uploadCount, setUploadCount] = useState<number>(0)
@@ -90,10 +91,10 @@ const PageConfig = () => {
                 uploadOnlyId={uploadOnlyId}
               />
             </ProForm.Group>
-            {/* <ProForm.Group title={groupTitle('用户指南管理')}>
-              <ProFormText label='用户指南内容' name='userContent' />
+            <ProForm.Group title={groupTitle('用户指南管理')}>
+              <Question />
             </ProForm.Group>
-            <ProForm.Group title={groupTitle('登记设置')}>
+            {/* <ProForm.Group title={groupTitle('登记设置')}>
               <ProFormText label='登记设置内容' name='settingContent' />
             </ProForm.Group>
             <ProForm.Group title={groupTitle('页脚设置')}>

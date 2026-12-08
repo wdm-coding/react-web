@@ -55,7 +55,23 @@ const transformRegGuideList = (regGuideList: any[], systemConfigId: string) => {
     })) || []
   )
 }
-
+// 转换用户指南提交数据
+const transformQuestionList = (questionList: any[], systemConfigId: string) => {
+  return (
+    questionList?.map((item, index) => ({
+      keyName: `question-${index}`,
+      mark: 'question',
+      systemConfigId,
+      value: JSON.stringify({
+        id: item.id,
+        title: item.title,
+        content: item.content,
+        goWord: item.goWord,
+        url: item.url
+      })
+    })) || []
+  )
+}
 // 提交表单数据
 export const submitTransform = (value: any, systemConfigId: string) => {
   // 转换门户数据
@@ -72,8 +88,17 @@ export const submitTransform = (value: any, systemConfigId: string) => {
     value?.regGuideList || [],
     systemConfigId
   )
+  // 转换用户指南数据
+  const questionData = transformQuestionList(
+    value?.questionList || [],
+    systemConfigId
+  )
   // 合并数据
-  return [...transformField(portalData, systemConfigId), ...regGuideData]
+  return [
+    ...transformField(portalData, systemConfigId),
+    ...regGuideData,
+    ...questionData
+  ]
 }
 
 // 转换回显的登记指南数据
@@ -97,7 +122,26 @@ const setRegGuideList = (systemConfig: any[]) => {
     }) || []
   )
 }
-
+// 转换回显的用户指南数据
+const setQuestionList = (systemConfig: any[]) => {
+  // 先取过滤结果再排序：按 question-0 → question-5 升序
+  const questions = (
+    systemConfig?.filter(
+      (item) => item.mark === 'question' && item.keyName.indexOf('-') !== -1
+    ) || []
+  ).sort(
+    (a, b) => Number(a.keyName.split('-')[1]) - Number(b.keyName.split('-')[1])
+  )
+  return (
+    questions?.map((item) => {
+      const data = JSON.parse(item.value)
+      return {
+        keyName: item.keyName,
+        ...data
+      }
+    }) || []
+  )
+}
 // 回显数据提取（上传项需调预览接口生成缩略图，故为异步）
 export const extractFormData = async (systemConfig: any[]) => {
   const params: any = {}
@@ -106,6 +150,9 @@ export const extractFormData = async (systemConfig: any[]) => {
   })
   // 提取登记指南数据
   const regGuideList = await Promise.all(setRegGuideList(systemConfig))
+  // 提取用户指南数据
+  const questionList = setQuestionList(systemConfig)
+  console.log(questionList)
   return {
     platformTitle: params.platformTitle,
     doorTitle: params.doorTitle,
@@ -113,6 +160,7 @@ export const extractFormData = async (systemConfig: any[]) => {
     platformLabelIcon: await setUploadFileList(params.platformLabelIcon),
     platformIcon: await setUploadFileList(params.platformIcon),
     homeBanner: await setUploadFileList(params.homeBanner),
-    regGuideList
+    regGuideList,
+    questionList
   }
 }
