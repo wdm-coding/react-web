@@ -35,6 +35,25 @@ const formatTerm = (term?: BasicPublicRow['operationTerm']) =>
     .filter(Boolean)
     .join('至')
 
+/** 需要逐字段校验的必填列 */
+const VALIDATE_FIELDS = [
+  'institutionName',
+  'institutionCode',
+  'operationTerm'
+] as const
+
+type ValidateField = (typeof VALIDATE_FIELDS)[number]
+
+/** 单字段校验：机构名称、信用代码需非空，运营期限需为完整起止区间 */
+const isFieldValid = (field: ValidateField, row?: BasicPublicRow) => {
+  const value = row?.[field]
+  if (field === 'operationTerm') {
+    const term = Array.isArray(value) ? value : []
+    return term.length === 2 && term.every(Boolean)
+  }
+  return typeof value === 'string' ? value.trim() !== '' : Boolean(value)
+}
+
 /** 公共数据资源授权信息区 */
 const PublicDataSection = ({
   form,
@@ -43,13 +62,26 @@ const PublicDataSection = ({
   onEditableKeysChange,
   onRemoveBasic
 }: PublicDataSectionProps) => {
-  const [validateStatusValue, setValidateStatusValue] = useState('')
+  // 记录已触发过保存校验的行，仅该行展示错误态
+  const [validatedRowKey, setValidatedRowKey] = useState<string>()
 
   // 已存在数据时隐藏添加按钮
   const hasAnyRow = Form.useWatch(
     (values) => (values.basicPublicList ?? []).length > 0,
     form
   )
+
+  // 实时监听表格数据，字段值变化后同步刷新对应字段的校验状态
+  const basicPublicList = Form.useWatch('basicPublicList', form)
+  const currentRow = basicPublicList?.[0]
+
+  /** 已触发校验且字段不合法时展示错误态，补全后自动恢复 */
+  const getValidateStatus = (field: ValidateField): 'validating' | 'error' =>
+    validatedRowKey != null &&
+    currentRow?.key === validatedRowKey &&
+    !isFieldValid(field, currentRow)
+      ? 'error'
+      : 'validating'
 
   const getList = (): BasicPublicRow[] => {
     return form.getFieldValue('basicPublicList') ?? []
@@ -98,7 +130,8 @@ const PublicDataSection = ({
       key: 'institutionName',
       width: 320,
       formItemProps: {
-        validateStatus: validateStatusValue as 'validating' | 'error'
+        required: true,
+        validateStatus: getValidateStatus('institutionName')
       },
       fieldProps: { maxLength: 150, showCount: true },
       tooltip:
@@ -115,7 +148,7 @@ const PublicDataSection = ({
       key: 'institutionCode',
       width: 260,
       formItemProps: {
-        validateStatus: validateStatusValue as 'validating' | 'error'
+        validateStatus: getValidateStatus('institutionCode')
       },
       fieldProps: { maxLength: 20, showCount: true },
       tooltip:
@@ -133,7 +166,7 @@ const PublicDataSection = ({
       valueType: 'dateRange',
       width: 260,
       formItemProps: {
-        validateStatus: validateStatusValue as 'validating' | 'error'
+        validateStatus: getValidateStatus('operationTerm')
       },
       render: (_, row) => formatTerm(row.operationTerm),
       tooltip:
@@ -269,9 +302,12 @@ const PublicDataSection = ({
             editableKeys,
             onChange: onEditableKeysChange,
             onSave: async (_, row) => {
-              console.log('onSave', row)
-              // 校验已授权的运营机构名称、统一社会信用代码、运营期限是否已存在
-
+              // 记录本行已触发校验，三个必填字段逐一校验
+              setValidatedRowKey(row.key)
+              const hasInvalidField = VALIDATE_FIELDS.some(
+                (field) => !isFieldValid(field, row)
+              )
+              if (hasInvalidField) return false
               row.isSaved = true
               // 归一化运营期限，避免 Dayjs 值携带时间部分
               row.operationTerm = (row.operationTerm ?? []).map((item) =>
