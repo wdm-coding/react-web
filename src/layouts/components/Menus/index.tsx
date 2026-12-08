@@ -1,8 +1,10 @@
 import styles from './index.module.scss'
+import 'simplebar-react/dist/simplebar.min.css'
 import { Menu } from 'antd'
 import type { MenuProps } from 'antd'
 import { useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import SimpleBar from 'simplebar-react'
 type MenuItem = Required<MenuProps>['items'][number]
 interface MenusProps {
   list: MenuItem[]
@@ -21,15 +23,17 @@ const Menus = ({ list, className, mode = 'horizontal' }: MenusProps) => {
     navigate(item.key)
   }
   return (
-    <div className={styles.menuContainer}>
-      <Menu
-        className={className}
-        mode={mode}
-        items={items}
-        onClick={onClick}
-        selectedKeys={[current]}
-      />
-    </div>
+    <SimpleBar style={{ maxHeight: 'calc(100vh - 152px)' }}>
+      <div className={styles.menuContainer}>
+        <Menu
+          className={className}
+          mode={mode}
+          items={items}
+          onClick={onClick}
+          selectedKeys={[current]}
+        />
+      </div>
+    </SimpleBar>
   )
 }
 export default Menus

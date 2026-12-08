@@ -73,7 +73,7 @@ const useMenus = () => {
           />
         ),
         key: '/manage/objection',
-        icon: 'AndroidOutlined',
+        icon: 'SignatureOutlined',
         access: ['isJoinSubject'],
         children: [
           {
@@ -93,7 +93,7 @@ const useMenus = () => {
       {
         label: '个人账号管理',
         key: '/manage/personManage',
-        icon: 'AndroidOutlined',
+        icon: 'SolutionOutlined',
         access: ['isPersonal'],
         children: [
           {
@@ -109,7 +109,7 @@ const useMenus = () => {
       {
         label: '登记主体信息',
         key: '/manage/regSubjectInfo',
-        icon: 'AndroidOutlined',
+        icon: 'IdcardOutlined',
         access: ['isSubject']
       },
       {
@@ -147,7 +147,7 @@ const useMenus = () => {
       {
         label: '用户管理',
         key: '/manage/userManage',
-        icon: 'AndroidOutlined',
+        icon: 'UsergroupAddOutlined',
         access: ['isSubject'],
         children: [
           {
@@ -163,13 +163,13 @@ const useMenus = () => {
       {
         label: '用数需求',
         key: '/manage/demandNumbersManager',
-        icon: 'AndroidOutlined',
+        icon: 'DatabaseOutlined',
         access: ['isJoinSubject']
       },
       {
         label: '年度信息披露',
         key: '/manage/annualDisclosure',
-        icon: 'AndroidOutlined',
+        icon: 'CalendarOutlined',
         access: ['isMenuShowAnnDis'],
         children: [
           {
@@ -187,7 +187,7 @@ const useMenus = () => {
       {
         label: '系统管理',
         key: '/manage/systemManage',
-        icon: 'AndroidOutlined',
+        icon: 'SettingOutlined',
         access: ['isAdmin'],
         children: [
           {

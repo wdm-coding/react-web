@@ -11,7 +11,7 @@ const QuicQEntry = () => {
     {
       id: uuid(),
       label: '首次登记',
-      icon: 'FileDoneOutlined',
+      icon: new URL('@/assets/images/manage/icon5.png', import.meta.url).href,
       path: '/manage/firstRegAdd',
       visible: true
     },
@@ -25,21 +25,21 @@ const QuicQEntry = () => {
     {
       id: uuid(),
       label: '数据登记查询',
-      icon: 'FileDoneOutlined',
+      icon: 'AuditOutlined',
       path: '/manage/regApply/regApplyList',
       visible: !userInfo?.personage
     },
     {
       id: uuid(),
       label: '主体用户管理',
-      icon: 'FileDoneOutlined',
+      icon: 'IdcardOutlined',
       path: '/manage/userManage/instUserList',
       visible: !userInfo?.personage
     },
     {
       id: uuid(),
       label: '账号信息',
-      icon: 'FileDoneOutlined',
+      icon: 'IdcardOutlined',
       path: '/manage/personManage/personInfo',
       visible: userInfo?.personage
     }

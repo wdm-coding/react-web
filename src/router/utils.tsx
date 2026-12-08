@@ -2,6 +2,8 @@ import { lazy } from 'react'
 import { Navigate } from 'react-router-dom'
 import { RouterItem } from '@/router'
 import LoginGuard from './Guard/LoginGuard'
+import FirstRegAdd from '@/pages/Manage/FirstReg/Add'
+import FirstRegEdit from '@/pages/Manage/FirstReg/Edit'
 
 const modules = import.meta.glob('@/pages/**/index.tsx')
 // 根据路由项获取组件
@@ -20,6 +22,10 @@ const getElement = (
         return () => import('@/layouts/ManageLayout')
       case 'Outlet':
         return () => import('@/layouts/components/OutletPage')
+      case 'FirstRegAdd':
+        return () => Promise.resolve({ default: FirstRegAdd })
+      case 'FirstRegEdit':
+        return () => Promise.resolve({ default: FirstRegEdit })
       default:
         const loader = modules[
           `/src/pages${item.componentPath}`

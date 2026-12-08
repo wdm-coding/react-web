@@ -1,7 +1,4 @@
 .menuContainer {
-  height: 100%;
-  min-width: 0;
-  flex: 1;
   :global(.ant-menu-horizontal) {
     height: 100%;
     border: none;
@@ -40,7 +37,6 @@
   }
   :global(.siderMenu) {
     border: none !important;
-    min-height: calc(100vh - 72px);
     :global(.ant-menu-sub) {
       background-color: transparent;
     }
