@@ -3,6 +3,7 @@ import AppRouter from '@/router/AppRouter'
 import { App as AntdApp, ConfigProvider } from 'antd'
 import useModal from '@/hooks/useModal'
 import AuthModal from '@/components/AuthModal'
+import ImagePreview from '@/components/ImagePreview'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import { useEffect } from 'react'
 import zhCN from 'antd/locale/zh_CN'
@@ -42,6 +43,7 @@ function App() {
         <AntdApp>
           <ErrorBoundary>
             <AuthModal />
+            <ImagePreview />
             <AppRouter />
           </ErrorBoundary>
         </AntdApp>

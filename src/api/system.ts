@@ -19,10 +19,11 @@ export interface SystemConfigPageData {
 class SystemApi {
   // 分页获取系统配置
   @Post('/systemConfig/page')
-  static getSystemConfig: RequestFn<
-    { pageSize: number },
-    { code: number; data: SystemConfigPageData; msg: string }
-  >
+  static getSystemConfig: RequestFn<{ pageSize: number }, any>
+
+  // 更新系统配置
+  @Post('systemConfig/saveOrUpdateBatch')
+  static updateSystemConfig: RequestFn<any, any>
 }
 
 export default SystemApi

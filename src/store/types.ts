@@ -68,4 +68,10 @@ export interface SystemSlice {
   platformTitle: string // 平台标题
   fetchSystemConfig: () => Promise<void> // 获取系统配置
 }
-export type BoundState = UserSlice & GlobalSlice & SystemSlice
+
+export interface FileSlice {
+  previewSrc: string | null // 预览图片地址
+  previewOpen: boolean // 是否打开预览
+  setPreview: (src: string | null, open: boolean) => void // 设置预览图片地址和可见性
+}
+export type BoundState = UserSlice & GlobalSlice & SystemSlice & FileSlice

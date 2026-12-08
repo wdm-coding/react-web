@@ -56,11 +56,13 @@ function createRequestFn<T, R>(
     if (extraParams) {
       config.extraParams = extraParams
     }
-    // FormData 等原始请求体直接透传，不能按普通对象拆解键值
+    // FormData、数组等原始请求体直接透传，不能按普通对象拆解键值
+    // （数组被 Object.keys 拆解后会变成 {"0":...,"1":...} 对象，批量接口无法反序列化）
     if (
       params instanceof FormData ||
       params instanceof URLSearchParams ||
-      params instanceof Blob
+      params instanceof Blob ||
+      Array.isArray(params)
     ) {
       config.data = params
     } else {

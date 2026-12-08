@@ -1,15 +1,30 @@
 import styles from './index.module.scss'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import PageContainer from '@/layouts/ManageLayout/PageContainer'
-import {
-  ProForm,
-  ProFormInstance,
-  ProFormText
-} from '@ant-design/pro-components'
+import { ProForm, ProFormInstance } from '@ant-design/pro-components'
 import { Button, Flex, Spin } from 'antd'
-const PortalConfig = () => {
+import { useRequest } from '@/hooks/useRequest'
+import FileApi from '@/api/file'
+import SystemApi from '@/api/system'
+import Portal from './modules/Portal'
+import { extractFormData, submitTransform } from './config'
+const PageConfig = () => {
+  // 监测表单所有文件上传状态
+  const [uploadCount, setUploadCount] = useState<number>(0)
+
+  // 表单提交loading状态
   const [loading, setLoading] = useState(false)
+
+  // 表单实例
   const formRef = useRef<ProFormInstance>(null)
+
+  // 上传文件唯一ID
+  const { data: uploadOnlyId } = useRequest(FileApi.getFileUploadOnlyId)
+
+  // 获取已有配置项
+  const { data: systemConfig } = useRequest(() =>
+    SystemApi.getSystemConfig({ pageSize: 999 })
+  )
   // 表单分组标题
   const groupTitle = (title: string) => {
     return (
@@ -18,15 +33,37 @@ const PortalConfig = () => {
       </div>
     )
   }
-  const onFinish = (values: any) => {
-    console.log('onFinish', values)
+
+  // 表单提交回调
+  const onFinish = async (values: any) => {
+    console.log('values', values)
+    if (uploadCount !== 0) {
+      window.$message.warning('请等待所有文件上传完成')
+      return
+    }
+    // 提交表单数据
+    const submitValues = submitTransform(values, uploadOnlyId)
+    console.log('submitValues', submitValues)
+    const { code, data } = await SystemApi.updateSystemConfig(submitValues)
+    if (code === 20000 && data) {
+      window.$message.success('配置成功')
+      setLoading(false)
+    }
   }
+
+  // 表单数据回显
+  useEffect(() => {
+    if (systemConfig) {
+      extractFormData(systemConfig?.content || []).then((formData) => {
+        formRef.current?.setFieldsValue(formData)
+      })
+    }
+  }, [systemConfig])
   return (
     <PageContainer title='配置'>
       <Spin spinning={loading}>
         <div className={styles.configContainer}>
           <ProForm
-            style={{ padding: 20 }}
             layout='horizontal'
             labelCol={{ span: 4 }}
             wrapperCol={{ span: 20 }}
@@ -35,13 +72,18 @@ const PortalConfig = () => {
             onFinishFailed={() => {
               console.log('onFinishFailed', formRef.current?.getFieldsValue())
             }}
-            initialValues={{}}
+            initialValues={{
+              doorInstitutionShow: true
+            }}
             submitter={false}
           >
             <ProForm.Group title={groupTitle('门户页面设置')}>
-              <ProFormText label='平台标题' name='portalTitle' />
+              <Portal
+                setUploadCount={setUploadCount}
+                uploadOnlyId={uploadOnlyId}
+              />
             </ProForm.Group>
-            <ProForm.Group title={groupTitle('登记指南配置')}>
+            {/* <ProForm.Group title={groupTitle('登记指南配置')}>
               <ProFormText label='登记指南内容' name='regContent' />
             </ProForm.Group>
             <ProForm.Group title={groupTitle('用户指南管理')}>
@@ -52,7 +94,7 @@ const PortalConfig = () => {
             </ProForm.Group>
             <ProForm.Group title={groupTitle('页脚设置')}>
               <ProFormText label='页脚设置内容' name='footerSettingContent' />
-            </ProForm.Group>
+            </ProForm.Group> */}
           </ProForm>
           <div style={{ height: 40 }}></div>
           <div className={styles.customSubmitter}>
@@ -79,4 +121,4 @@ const PortalConfig = () => {
   )
 }
 
-export default PortalConfig
+export default PageConfig

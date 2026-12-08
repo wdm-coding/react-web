@@ -16,5 +16,9 @@ class FileApi {
   // 下载文件
   @Post('/file/download', { responseType: 'blob' })
   static downloadFile: RequestFn<any, any>
+
+  // 预览文件
+  @Post('file/preview')
+  static previewFile: RequestFn<any, any>
 }
 export default FileApi

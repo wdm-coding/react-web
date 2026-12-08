@@ -4,7 +4,8 @@ import type {
   UserSlice,
   GlobalSlice,
   SystemSlice,
-  BoundState
+  BoundState,
+  FileSlice
 } from '@/store/types'
 
 /** 切片名 → 切片状态类型映射 */
@@ -12,6 +13,7 @@ export interface SliceMap {
   user: Partial<UserSlice>
   global: GlobalSlice
   system: SystemSlice
+  file: FileSlice
 }
 
 /**
@@ -73,6 +75,11 @@ const sliceSelectors: {
     getItem,
     removeItem,
     clearStorage
+  }),
+  file: ({ previewSrc, previewOpen, setPreview }) => ({
+    previewSrc,
+    previewOpen,
+    setPreview
   }),
   system: ({ doorTitle, platformTitle, fetchSystemConfig }) => ({
     doorTitle,

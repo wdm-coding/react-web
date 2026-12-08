@@ -27,3 +27,36 @@ export const downloadFile = async (value: string) => {
     window.$message.error('下载文件失败')
   }
 }
+
+// 预览文件
+export const previewFile = (value: string) => {
+  console.log(value)
+  const params = value?.split('/')
+  if (params?.length !== 4) {
+    window.$message.error('文件路径错误')
+    return
+  }
+  const type = params[3]?.split('.').pop()
+  if (!type) {
+    window.$message.error('文件类型错误')
+    return
+  }
+  return new Promise((resolve) => {
+    FileApi.previewFile({
+      dataRegistCode: params[0],
+      field: params[1],
+      fieldMd5: params[2],
+      fileName: params[3]
+    })
+      .then(({ code, data }) => {
+        if (code === 20000 && data) {
+          resolve(`data:image/${type};base64,${data}`)
+        } else {
+          resolve('')
+        }
+      })
+      .catch(() => {
+        resolve('')
+      })
+  })
+}

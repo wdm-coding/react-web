@@ -191,8 +191,8 @@ const useMenus = () => {
         access: ['isAdmin'],
         children: [
           {
-            label: '门户配置',
-            key: '/manage/systemManage/portalConfig'
+            label: '页面配置',
+            key: '/manage/systemManage/pageConfig'
           },
           {
             label: '菜单配置',

@@ -358,11 +358,11 @@ export const list: RouterItem[] = [
         title: '系统管理',
         children: [
           {
-            path: 'portalConfig',
-            name: 'PortalConfig',
-            componentPath: '/Manage/SystemManage/PortalConfig/index.tsx',
-            icon: 'portal-config',
-            title: '门户配置'
+            path: 'pageConfig',
+            name: 'PageConfig',
+            componentPath: '/Manage/SystemManage/PageConfig/index.tsx',
+            icon: 'page-config',
+            title: '页面配置'
           },
           {
             path: 'menuConfig',

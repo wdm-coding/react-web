@@ -5,6 +5,7 @@ import {
   UploadProps
 } from 'antd/es/upload/interface'
 import { downloadFile } from '@/utils/files'
+import { previewImage } from '@/components/ImagePreview'
 interface Props {
   fieldName?: string
   maxCount?: number
@@ -68,7 +69,11 @@ const useCustomUpload = ({
     return true
   }
   const onPreview = (file: UploadFile<any>) => {
-    downloadFile(file.response)
+    if (listType === 'picture-card') {
+      previewImage(file.thumbUrl)
+    } else {
+      downloadFile(file.response)
+    }
   }
   return {
     name: fieldName,
