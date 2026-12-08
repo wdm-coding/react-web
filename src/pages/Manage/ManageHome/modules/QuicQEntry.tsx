@@ -47,7 +47,7 @@ const QuicQEntry = () => {
   return (
     <div className={styles.quicQEntryWrapper}>
       <Card title='快捷入口'>
-        <Row gutter={[20, 20]}>
+        <Row gutter={[10, 20]} style={{ paddingTop: 15 }}>
           {list
             .filter((item) => item?.visible)
             .map((item) => (

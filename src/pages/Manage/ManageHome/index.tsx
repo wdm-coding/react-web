@@ -60,7 +60,7 @@ const RegApplyList = () => {
         )}
         <RegGuide />
         {isJoinSub ? (
-          <Flex gap={20} align='stretch' style={{ margin: '20px 0' }}>
+          <Flex gap={10} align='stretch' style={{ margin: '20px 0' }}>
             <SubjectInfo
               title={userInfo?.personage ? '所属主体' : '当前登记主体'}
               accountInfo={accountInfo}
