@@ -66,7 +66,9 @@ const sliceSelectors: {
     clearStorage,
     loginType,
     menuOpenKeys,
-    setMenuOpenKeys
+    setMenuOpenKeys,
+    menuCurrentKey,
+    setMenuCurrentKey
   }) => ({
     siteName,
     env,
@@ -78,7 +80,9 @@ const sliceSelectors: {
     removeItem,
     clearStorage,
     menuOpenKeys,
-    setMenuOpenKeys
+    setMenuOpenKeys,
+    menuCurrentKey,
+    setMenuCurrentKey
   }),
   file: ({ previewSrc, previewOpen, setPreview }) => ({
     previewSrc,

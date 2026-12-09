@@ -15,13 +15,11 @@ interface MenusProps {
 const Menus = ({ list, className, mode = 'horizontal' }: MenusProps) => {
   const location = useLocation()
   const navigate = useNavigate()
-  const { menuOpenKeys, setMenuOpenKeys } = useModal('global')
+  const { menuCurrentKey, setMenuCurrentKey, menuOpenKeys, setMenuOpenKeys } =
+    useModal('global')
   const items: MenuItem[] = useMemo(() => list, [list])
-  const current = useMemo(
-    () => location.pathname.split('?').pop() || '/client/home',
-    [location.pathname]
-  )
   const onClick: MenuProps['onClick'] = (item) => {
+    setMenuCurrentKey(item.key)
     navigate(item.key)
   }
   return mode === 'horizontal' ? (
@@ -31,7 +29,11 @@ const Menus = ({ list, className, mode = 'horizontal' }: MenusProps) => {
         mode={mode}
         items={items}
         onClick={onClick}
-        selectedKeys={[current]}
+        selectedKeys={
+          menuCurrentKey
+            ? [menuCurrentKey]
+            : [location.pathname.split('?').pop() || '/client/home']
+        }
       />
     </div>
   ) : (
@@ -42,7 +44,11 @@ const Menus = ({ list, className, mode = 'horizontal' }: MenusProps) => {
           mode={mode}
           items={items}
           onClick={onClick}
-          selectedKeys={[current]}
+          selectedKeys={
+            menuCurrentKey
+              ? [menuCurrentKey]
+              : [location.pathname.split('?').pop() || '/client/home']
+          }
           openKeys={menuOpenKeys}
           onOpenChange={setMenuOpenKeys}
         />

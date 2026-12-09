@@ -40,5 +40,8 @@
     :global(.ant-menu-sub) {
       background-color: transparent;
     }
+    :global(.ant-badge) {
+      color: inherit;
+    }
   }
 }

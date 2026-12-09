@@ -12,6 +12,13 @@ const createGlobalSlice: StateCreator<
   siteName: '甘肃省公共数据资源登记平台',
   env: getEnvConfig().mode,
   loginType: getEnvConfig().loginType,
+  // 菜单高亮
+  menuCurrentKey: null,
+  setMenuCurrentKey: (key) =>
+    set((state) => {
+      state.menuCurrentKey = key
+    }),
+  // 菜单展开的key
   menuOpenKeys: [],
   setMenuOpenKeys: (keys) =>
     set((state) => {
