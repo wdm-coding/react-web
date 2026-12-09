@@ -29,7 +29,8 @@ export const useBoundStore = create<BoundState>()(
       partialize: (state) => ({
         isLoggedIn: state.isLoggedIn,
         userInfo: state.userInfo,
-        captchaId: state.captchaId
+        captchaId: state.captchaId,
+        menuOpenKeys: state.menuOpenKeys
       }),
       storage: createJSONStorage(() => window.sessionStorage)
     }

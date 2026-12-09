@@ -12,6 +12,11 @@ const createGlobalSlice: StateCreator<
   siteName: '甘肃省公共数据资源登记平台',
   env: getEnvConfig().mode,
   loginType: getEnvConfig().loginType,
+  menuOpenKeys: [],
+  setMenuOpenKeys: (keys) =>
+    set((state) => {
+      state.menuOpenKeys = keys
+    }),
   storage: {},
   authModal: {
     isOpen: false,

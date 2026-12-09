@@ -11,6 +11,8 @@ export interface GlobalSlice {
     open: (content?: ReactNode) => void // 打开登录弹窗，可传入自定义提示内容
     close: () => void // 关闭登录弹窗
   }
+  menuOpenKeys: string[] // 菜单展开的key
+  setMenuOpenKeys: (keys: string[]) => void // 设置菜单展开的key
   storage: Record<string, any> // 本地存储
   setItem: (key: string, value: any) => void // 设置本地存储
   getItem: (key: string) => any // 获取本地存储

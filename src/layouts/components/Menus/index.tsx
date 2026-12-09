@@ -5,6 +5,7 @@ import type { MenuProps } from 'antd'
 import { useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import SimpleBar from 'simplebar-react'
+import useModal from '@/hooks/useModal'
 type MenuItem = Required<MenuProps>['items'][number]
 interface MenusProps {
   list: MenuItem[]
@@ -14,6 +15,7 @@ interface MenusProps {
 const Menus = ({ list, className, mode = 'horizontal' }: MenusProps) => {
   const location = useLocation()
   const navigate = useNavigate()
+  const { menuOpenKeys, setMenuOpenKeys } = useModal('global')
   const items: MenuItem[] = useMemo(() => list, [list])
   const current = useMemo(
     () => location.pathname.split('?').pop() || '/client/home',
@@ -41,6 +43,8 @@ const Menus = ({ list, className, mode = 'horizontal' }: MenusProps) => {
           items={items}
           onClick={onClick}
           selectedKeys={[current]}
+          openKeys={menuOpenKeys}
+          onOpenChange={setMenuOpenKeys}
         />
       </div>
     </SimpleBar>
