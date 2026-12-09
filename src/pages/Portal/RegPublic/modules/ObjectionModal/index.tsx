@@ -4,7 +4,10 @@ import type { UploadFile, UploadProps } from 'antd'
 import { UploadOutlined } from '@ant-design/icons'
 import dayjs from 'dayjs'
 import { DATA_REGIST_TYPE_MAP } from '@/dict'
-import type { RegPublicItem } from '@/api/portal/regPublic'
+import RegPublicApi, {
+  type FileUploadResult,
+  type RegPublicItem
+} from '@/api/portal/regPublic'
 import styles from './index.module.scss'
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024
@@ -12,8 +15,8 @@ const MAX_FILE_COUNT = 5
 
 /** 异议申诉表单值 */
 export interface ObjectionFormValues {
-  objectionReason: string
-  files: UploadFile[]
+  reason: string
+  applyMaterial: UploadFile[]
 }
 
 interface Props {
@@ -31,17 +34,52 @@ const formatDate = (value?: string) =>
 const ObjectionModal = ({ open, record, onCancel, onSubmit }: Props) => {
   const [form] = Form.useForm<ObjectionFormValues>()
   const [submitting, setSubmitting] = useState(false)
+  const applyMaterial = Form.useWatch('applyMaterial', form) ?? []
+  const uploading = applyMaterial.some((file) => file.status === 'uploading')
 
   useEffect(() => {
     if (open) form.resetFields()
   }, [open, form])
 
   const beforeUpload: UploadProps['beforeUpload'] = (file) => {
+    if (file.size === 0) {
+      window.$message.error('不能上传空文件')
+      return Upload.LIST_IGNORE
+    }
     if (file.size > MAX_FILE_SIZE) {
       window.$message.error('单个文件大小不能超过10MB')
       return Upload.LIST_IGNORE
     }
-    return false
+    return true
+  }
+
+  // 自定义上传以对接材料接口，并向 Upload 回传真实进度与结果状态
+  const customRequest: UploadProps['customRequest'] = async ({
+    file,
+    onProgress,
+    onSuccess,
+    onError
+  }) => {
+    try {
+      const res = await RegPublicApi.uploadObjectionMaterial(
+        file as File,
+        (event) => {
+          const total = event.total ?? (file as File).size
+          onProgress?.({
+            percent: total > 0 ? Math.min((event.loaded / total) * 100, 100) : 0
+          })
+        }
+      )
+      if (res?.code === 20000 && res.data?.resultUrl) {
+        onSuccess?.(res.data)
+      } else {
+        window.$message.error(res?.msg || '材料上传失败，请重新上传')
+        onError?.(new Error(res?.msg || '材料上传失败'))
+      }
+    } catch (error) {
+      // 网络错误提示由响应拦截器统一处理，Upload 同步展示失败状态
+      onError?.(error as Error)
+    }
   }
 
   const handleOk = async () => {
@@ -49,6 +87,20 @@ const ObjectionModal = ({ open, record, onCancel, onSubmit }: Props) => {
     try {
       values = await form.validateFields()
     } catch {
+      return
+    }
+    const files = values.applyMaterial ?? []
+    if (files.some((file) => file.status === 'uploading')) {
+      window.$message.warning('材料正在上传，请等待上传完成')
+      return
+    }
+    const hasInvalidFile = files.some(
+      (file) =>
+        file.status === 'error' ||
+        !(file.response as FileUploadResult | undefined)?.resultUrl
+    )
+    if (hasInvalidFile) {
+      window.$message.error('存在未上传成功的材料，请重新上传后再提交')
       return
     }
     setSubmitting(true)
@@ -70,7 +122,10 @@ const ObjectionModal = ({ open, record, onCancel, onSubmit }: Props) => {
       okText='提交'
       cancelText='取消'
       confirmLoading={submitting}
-      okButtonProps={{ danger: true }}
+      okButtonProps={{ danger: true, disabled: uploading }}
+      cancelButtonProps={{ disabled: submitting }}
+      maskClosable={!submitting}
+      closable={!submitting}
       onOk={handleOk}
       onCancel={onCancel}
     >
@@ -101,7 +156,9 @@ const ObjectionModal = ({ open, record, onCancel, onSubmit }: Props) => {
         <Form.Item
           label='异议申诉理由'
           name='reason'
-          rules={[{ required: true, message: '请输入异议申诉理由' }]}
+          rules={[
+            { required: true, whitespace: true, message: '请输入异议申诉理由' }
+          ]}
         >
           <Input.TextArea
             placeholder='请输入'
@@ -130,6 +187,7 @@ const ObjectionModal = ({ open, record, onCancel, onSubmit }: Props) => {
             multiple
             maxCount={MAX_FILE_COUNT}
             beforeUpload={beforeUpload}
+            customRequest={customRequest}
           >
             <Button icon={<UploadOutlined />}>单击上传</Button>
           </Upload>

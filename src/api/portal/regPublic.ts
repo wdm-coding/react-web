@@ -1,4 +1,6 @@
 import { Post, type RequestFn } from '@/services/http.decorator'
+import httpService from '@/services'
+import type { AxiosProgressEvent } from 'axios'
 import type { PortalApiResponse } from './common'
 
 export interface RegPublicItem {
@@ -39,6 +41,20 @@ export interface RegPublicPageResult {
   totalElements: number | string
 }
 
+export interface FileUploadResult {
+  /** 文件存储路径，用于异议申诉材料提交 */
+  resultUrl: string
+}
+
+export interface ObjectionSubmitParams {
+  /** 异议申诉理由 */
+  reason: string
+  /** 材料存储路径，多个路径使用英文逗号分隔 */
+  applyMaterial: string
+  /** 数据登记编码 */
+  dataRegistId: string
+}
+
 /** 登记公示详情 */
 export interface PublicityDetail {
   publiclyInfoId: string
@@ -69,6 +85,28 @@ class RegPublicApi {
   static getPublicityDetail: RequestFn<
     { publiclyInfoId: string },
     PortalApiResponse<PublicityDetail>
+  >
+
+  /** 上传异议申诉材料 */
+  static uploadObjectionMaterial(
+    file: File,
+    onUploadProgress?: (event: AxiosProgressEvent) => void
+  ) {
+    const formData = new FormData()
+    formData.append('file', file)
+    return httpService({
+      url: 'file/upload',
+      method: 'post',
+      data: formData,
+      onUploadProgress
+    }) as Promise<PortalApiResponse<FileUploadResult>>
+  }
+
+  // 提交异议申诉
+  @Post('publicInfo/add')
+  static submitObjection: RequestFn<
+    ObjectionSubmitParams,
+    PortalApiResponse<boolean>
   >
 }
 
