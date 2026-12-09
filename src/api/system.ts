@@ -1,4 +1,4 @@
-import { Post, type RequestFn } from '@/services/http.decorator'
+import { Post, Delete, type RequestFn } from '@/services/http.decorator'
 
 /** 系统配置项 */
 export interface SystemConfigItem {
@@ -24,6 +24,10 @@ class SystemApi {
   // 更新系统配置
   @Post('systemConfig/saveOrUpdateBatch')
   static updateSystemConfig: RequestFn<any, any>
+
+  // 删除单个配置项
+  @Delete('systemConfig/delByKeyName')
+  static deleteSystemConfig: RequestFn<{ keyName: string }, any>
 }
 
 export default SystemApi

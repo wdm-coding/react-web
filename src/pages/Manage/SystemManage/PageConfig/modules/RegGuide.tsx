@@ -5,9 +5,9 @@ import {
 } from '@ant-design/pro-components'
 import { normalizeText } from '@/pages/Manage/FirstReg/modules/RegForm/utils/index'
 import TableUpload from '@/pages/Manage/FirstReg/modules/RegForm/components/TableUpload'
-import { Button, Form } from 'antd'
+import { Button, Form, Popconfirm } from 'antd'
 import { uuid } from '@/utils/common'
-import { useState } from 'react'
+import { Key, useState } from 'react'
 interface regGuideItem {
   id: string
   keyName?: string
@@ -86,9 +86,10 @@ const RegGuide: React.FC<PortalConfigProps> = ({
             >
               编辑
             </Button>
-            <Button
-              type='text'
-              onClick={() => {
+            <Popconfirm
+              title='删除此项?'
+              onConfirm={async () => {
+                await onDelete(row.id, row)
                 const currentData = formIns?.getFieldValue('regGuideList')
                 if (currentData?.length) {
                   const newData = currentData.filter(
@@ -97,15 +98,20 @@ const RegGuide: React.FC<PortalConfigProps> = ({
                   formIns?.setFieldValue('regGuideList', newData)
                 }
               }}
-              style={{ color: '#FF4D4F' }}
             >
-              删除
-            </Button>
+              <Button type='text' style={{ color: '#FF4D4F' }}>
+                删除
+              </Button>
+            </Popconfirm>
           </>
         )
       }
     }
   ]
+  const onDelete = async (key: Key, row: regGuideItem) => {
+    console.log(key, row)
+    return Promise.resolve()
+  }
   return (
     <ProForm.Item
       name='regGuideList'
@@ -129,7 +135,8 @@ const RegGuide: React.FC<PortalConfigProps> = ({
         editable={{
           type: 'multiple',
           editableKeys: editableKeys,
-          onChange: setEditableKeys
+          onChange: setEditableKeys,
+          onDelete: onDelete
         }}
       />
     </ProForm.Item>
