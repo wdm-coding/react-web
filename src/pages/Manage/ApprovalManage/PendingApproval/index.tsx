@@ -9,12 +9,13 @@ import useModal from '@/hooks/useModal'
 
 const TodoApproval = () => {
   const { pendingCount } = useModal('user')
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const tab = searchParams.get('tab')
-  console.log(tab)
   const [activeKey, setActiveKey] = useState(tab || '1')
   const onChangeTab = (key: string) => {
     setActiveKey(key)
+    // tab 写回 URL（replace 不新增历史记录），详情页 navigate(-1) 回来时据此恢复页签
+    setSearchParams({ tab: key }, { replace: true })
   }
   const tabItems = [
     {

@@ -4,11 +4,15 @@ import { Tabs } from 'antd'
 import { useState } from 'react'
 import ApprovaList from '../modules/ApprovaList'
 import JoinList from '../modules/JoinList'
+import { useSearchParams } from 'react-router-dom'
 
 const CompleteApproval = () => {
-  const [activeKey, setActiveKey] = useState('0')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [activeKey, setActiveKey] = useState(searchParams.get('tab') || '0')
   const onChangeTab = (key: string) => {
     setActiveKey(key)
+    // tab 写回 URL（replace 不新增历史记录），详情页 navigate(-1) 回来时据此恢复页签
+    setSearchParams({ tab: key }, { replace: true })
   }
   const tabItems = [
     {

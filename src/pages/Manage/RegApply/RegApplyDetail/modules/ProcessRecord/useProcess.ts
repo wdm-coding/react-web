@@ -201,7 +201,6 @@ const useProcess = (
     if (applicant && ['登记通过'].includes(status)) {
       currentIndex = 5
     }
-    console.log(resultList, currentIndex)
     setCurrent(currentIndex)
     setItems(resultList)
     const tableList = taskDetails.map((item: any) => ({
