@@ -5,7 +5,7 @@ import { useBoundStore } from '@/store'
 // 创建实例
 const http = axios.create({
   baseURL: '/api',
-  timeout: 15000,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json'
   }

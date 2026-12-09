@@ -4,6 +4,7 @@ import Icon from '@/components/Icon'
 import SimpleBar from 'simplebar-react'
 import 'simplebar-react/dist/simplebar.min.css'
 import { useLocation } from 'react-router-dom'
+import { Spin } from 'antd'
 interface Props {
   action?: any
   title: string | ReactNode
@@ -12,6 +13,7 @@ interface Props {
   children?: ReactNode
   contentStyle?: React.CSSProperties
   onScroll?: (e: Event) => void
+  loading?: boolean
 }
 const PageContainer: React.FC<Props> = ({
   action,
@@ -20,7 +22,8 @@ const PageContainer: React.FC<Props> = ({
   showBack = true,
   children,
   contentStyle,
-  onScroll
+  onScroll,
+  loading = false
 }) => {
   const { pathname } = useLocation()
   const scrollableNodeRef = useRef<HTMLDivElement>(null)
@@ -74,7 +77,9 @@ const PageContainer: React.FC<Props> = ({
         style={{ maxHeight: 'calc(100vh - 72px - 50px)' }}
         scrollableNodeProps={{ ref: scrollableNodeRef }}
       >
-        <div style={contentStyle}>{children}</div>
+        <Spin spinning={loading}>
+          <div style={contentStyle}>{children}</div>
+        </Spin>
       </SimpleBar>
     </div>
   )
