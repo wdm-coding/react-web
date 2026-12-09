@@ -9,8 +9,8 @@ const uploadTransform = (value: any[]) => {
   return value?.map((item) => item.response).join(',') || ''
 }
 
-// 设置上传文件参数-转换为数组 -存储路径非可访问 URL，缩略图需用预览接口换 base64
-const setUploadFileList = async (fileStr: string) => {
+// 设置上传图片参数-转换为数组 -存储路径非可访问 URL，缩略图需用预览接口换 base64
+const setUploadImgList = async (fileStr: string) => {
   const list = fileStr?.split(',').filter(Boolean) || []
   return Promise.all(
     list.map(async (item) => ({
@@ -23,6 +23,19 @@ const setUploadFileList = async (fileStr: string) => {
       thumbUrl: (await previewFile(item)) || undefined
     }))
   )
+}
+
+// 设置上传文件参数-转换为数组
+const setUploadFileList = (fileStr: string) => {
+  const list = fileStr?.split(',').filter(Boolean) || []
+  return list.map((item) => ({
+    uid: uuid(),
+    name: item.split('/').pop(),
+    path: item,
+    status: 'done',
+    url: item,
+    response: item
+  }))
 }
 
 // 转换表单数据为系统配置项
@@ -72,6 +85,35 @@ const transformQuestionList = (questionList: any[], systemConfigId: string) => {
     })) || []
   )
 }
+// 转换登记设置模版提交数据
+const transformRegTempFileList = (value: any, systemConfigId: string) => {
+  const regTempFileKeys = [
+    'infoSecurityAssessReport',
+    'entrustedAgentAgree',
+    'depositProofDocument',
+    'sampleData',
+    'dataSourceCommitment',
+    'demandFile2017',
+    'demandFile2022',
+    'demandFile',
+    'productAndServiceDetails'
+  ]
+  const list = regTempFileKeys.map((item) => ({
+    keyName: item,
+    mark: item,
+    systemConfigId,
+    value: uploadTransform(value[item])
+  }))
+  return [
+    {
+      keyName: 'registerAreaAllowed',
+      mark: 'registerAreaAllowed',
+      systemConfigId,
+      value: JSON.stringify(value.registerAreaAllowed)
+    },
+    ...list
+  ]
+}
 // 提交表单数据
 export const submitTransform = (value: any, systemConfigId: string) => {
   // 转换门户数据
@@ -89,15 +131,21 @@ export const submitTransform = (value: any, systemConfigId: string) => {
     systemConfigId
   )
   // 转换用户指南数据
-  const questionData = transformQuestionList(
-    value?.questionList || [],
-    systemConfigId
-  )
+  const questionData = [
+    ...transformQuestionList(value?.questionList || [], systemConfigId),
+    {
+      keyName: 'userGuider',
+      mark: 'userGuider',
+      systemConfigId,
+      value: uploadTransform(value.userGuider)
+    }
+  ]
   // 合并数据
   return [
     ...transformField(portalData, systemConfigId),
     ...regGuideData,
-    ...questionData
+    ...questionData,
+    ...transformRegTempFileList(value, systemConfigId)
   ]
 }
 
@@ -112,12 +160,12 @@ const setRegGuideList = (systemConfig: any[]) => {
     (a, b) => Number(a.keyName.split('-')[1]) - Number(b.keyName.split('-')[1])
   )
   return (
-    regGuides?.map(async (item) => {
+    regGuides?.map((item) => {
       const data = JSON.parse(item.value)
       return {
         keyName: item.keyName,
         ...data,
-        icon: await setUploadFileList(data.icon)
+        icon: setUploadFileList(data.icon)
       }
     }) || []
   )
@@ -149,18 +197,34 @@ export const extractFormData = async (systemConfig: any[]) => {
     params[item.keyName] = item.value
   })
   // 提取登记指南数据
-  const regGuideList = await Promise.all(setRegGuideList(systemConfig))
+  const regGuideList = setRegGuideList(systemConfig)
   // 提取用户指南数据
   const questionList = setQuestionList(systemConfig)
-  console.log(questionList)
+  // 登记设置模版数据
+  const regTempFile = {
+    registerAreaAllowed: JSON.parse(params.registerAreaAllowed ?? '[]'),
+    infoSecurityAssessReport: setUploadFileList(
+      params.infoSecurityAssessReport
+    ),
+    entrustedAgentAgree: setUploadFileList(params.entrustedAgentAgree),
+    depositProofDocument: setUploadFileList(params.depositProofDocument),
+    sampleData: setUploadFileList(params.sampleData),
+    dataSourceCommitment: setUploadFileList(params.dataSourceCommitment),
+    demandFile2017: setUploadFileList(params.demandFile2017),
+    demandFile2022: setUploadFileList(params.demandFile2022),
+    demandFile: setUploadFileList(params.demandFile),
+    productAndServiceDetails: setUploadFileList(params.productAndServiceDetails)
+  }
   return {
     platformTitle: params.platformTitle,
     doorTitle: params.doorTitle,
     doorInstitutionShow: JSON.parse(params.doorInstitutionShow ?? 'true'),
-    platformLabelIcon: await setUploadFileList(params.platformLabelIcon),
-    platformIcon: await setUploadFileList(params.platformIcon),
-    homeBanner: await setUploadFileList(params.homeBanner),
+    platformLabelIcon: await setUploadImgList(params.platformLabelIcon),
+    platformIcon: await setUploadImgList(params.platformIcon),
+    homeBanner: await setUploadImgList(params.homeBanner),
     regGuideList,
-    questionList
+    userGuider: setUploadFileList(params.userGuider),
+    questionList,
+    ...regTempFile
   }
 }

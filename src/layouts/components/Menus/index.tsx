@@ -22,7 +22,17 @@ const Menus = ({ list, className, mode = 'horizontal' }: MenusProps) => {
   const onClick: MenuProps['onClick'] = (item) => {
     navigate(item.key)
   }
-  return (
+  return mode === 'horizontal' ? (
+    <div className={styles.menuContainer}>
+      <Menu
+        className={className}
+        mode={mode}
+        items={items}
+        onClick={onClick}
+        selectedKeys={[current]}
+      />
+    </div>
+  ) : (
     <SimpleBar style={{ maxHeight: 'calc(100vh - 152px)' }}>
       <div className={styles.menuContainer}>
         <Menu

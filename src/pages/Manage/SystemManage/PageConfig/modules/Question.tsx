@@ -1,13 +1,14 @@
 import {
   EditableProTable,
   ProColumns,
-  ProForm
+  ProForm,
+  ProFormUploadButton
 } from '@ant-design/pro-components'
 import { normalizeText } from '@/pages/Manage/FirstReg/modules/RegForm/utils/index'
-import TableUpload from '@/pages/Manage/FirstReg/modules/RegForm/components/TableUpload'
 import { Button, Form } from 'antd'
 import { uuid } from '@/utils/common'
 import { useState } from 'react'
+import useCustomUpload from '@/hooks/useCustomUpload'
 interface questionItem {
   id: string
   keyName?: string
@@ -16,7 +17,14 @@ interface questionItem {
   detail?: string
   icon?: any[]
 }
-const Question = () => {
+interface PortalConfigProps {
+  setUploadCount: any
+  uploadOnlyId: string
+}
+const Question: React.FC<PortalConfigProps> = ({
+  setUploadCount,
+  uploadOnlyId
+}) => {
   const formIns = Form.useFormInstance()
   const [editableKeys, setEditableKeys] = useState<any[]>([])
   // 登记指南内容列表
@@ -94,32 +102,60 @@ const Question = () => {
     }
   ]
   return (
-    <ProForm.Item
-      name='questionList'
-      labelCol={{ span: 0 }}
-      wrapperCol={{ span: 24 }}
-    >
-      <EditableProTable<questionItem>
-        rowKey='id'
-        columns={questionColumns}
-        scroll={{ x: 1200 }}
-        toolBarRender={false}
-        className='editableProTable'
-        recordCreatorProps={{
-          position: 'bottom',
-          newRecordType: 'dataSource',
-          record: () => ({
-            id: uuid()
-          }),
-          creatorButtonText: '添加一行数据'
-        }}
-        editable={{
-          type: 'multiple',
-          editableKeys: editableKeys,
-          onChange: setEditableKeys
+    <>
+      <ProForm.Item
+        name='questionList'
+        label='用户指南列表'
+        labelCol={{ span: 3 }}
+        wrapperCol={{ span: 21 }}
+      >
+        <EditableProTable<questionItem>
+          rowKey='id'
+          columns={questionColumns}
+          scroll={{ x: 1200 }}
+          toolBarRender={false}
+          className='editableProTable'
+          recordCreatorProps={{
+            position: 'bottom',
+            newRecordType: 'dataSource',
+            record: () => ({
+              id: uuid()
+            }),
+            creatorButtonText: '添加一行数据'
+          }}
+          editable={{
+            type: 'multiple',
+            editableKeys: editableKeys,
+            onChange: setEditableKeys
+          }}
+        />
+      </ProForm.Item>
+      <ProFormUploadButton
+        labelCol={{ span: 3 }}
+        wrapperCol={{ span: 21 }}
+        title='上传'
+        max={1}
+        label='用户手册'
+        name='userGuider'
+        extra={
+          <div style={{ paddingTop: 10 }}>
+            支持上传xlsx、xls、docx、doc格式，文件大小不能超过50M，最多支持上传1个
+          </div>
+        }
+        fieldProps={{
+          ...useCustomUpload({
+            accept: ['.xlsx', '.xls', '.docx', '.doc'],
+            maxCount: 1,
+            maxSizeMB: 50,
+            setUploadCount,
+            extraParams: {
+              dataRegistCode: uploadOnlyId,
+              field: 'infoSecurityAssessReport'
+            }
+          })
         }}
       />
-    </ProForm.Item>
+    </>
   )
 }
 

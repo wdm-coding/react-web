@@ -4,6 +4,9 @@ export const processPublicRegistData = (dataRegistId: string) => {
   window.location.href = `https://118.183.58.134:16206/register-mng/api/test/publicInfo?dataRegistId=${dataRegistId}`
 }
 class CommonApi {
+  // 获取一级区域
+  @Post('common/getTopArea')
+  static getTopArea: RequestFn<any, any>
   // 获取区域树
   @Post('common/area')
   static getAreaTree: RequestFn<any, any>
