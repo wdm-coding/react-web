@@ -1,25 +1,31 @@
-import { Button, Card, Col, Empty, Flex, Pagination, Row } from 'antd'
+import { Badge, Button, Card, Flex } from 'antd'
 import { UsergroupAddOutlined } from '@ant-design/icons'
 import manageHomeApi from '@/api/manageHome'
 import styles from '../index.module.scss'
-import { useEffect, useState } from 'react'
 import Icon from '@/components/Icon'
 import icon4 from '@/assets/images/manage/icon4.png'
 import { uuid } from '@/utils/common'
 import { useNavigate } from 'react-router-dom'
 import usePaginationRequest from '@/hooks/usePaginationRequest'
 import List from '@/components/List'
+import useModal from '@/hooks/useModal'
 interface TodoItemsProps {
   openJoinSubjectModal: () => void
 }
 const TodoItems = ({ openJoinSubjectModal }: TodoItemsProps) => {
+  const { pendingCount } = useModal('user')
   const navigate = useNavigate()
-  const { list, loading, refresh, paginationProps, resetList } =
-    usePaginationRequest<any>(manageHomeApi.getHandleItems)
+  const { list, loading, paginationProps } = usePaginationRequest<any>(
+    manageHomeApi.getHandleItems
+  )
   return (
     <Card
       style={{ marginBottom: 20 }}
-      title='业务待办'
+      title={
+        <Badge count={list?.length || 0} offset={[15, 2]} size='small'>
+          业务待办
+        </Badge>
+      }
       loading={loading}
       extra={
         <Button

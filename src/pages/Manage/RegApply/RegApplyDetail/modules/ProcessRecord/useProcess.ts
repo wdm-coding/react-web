@@ -86,7 +86,6 @@ const useProcess = (
   const list = (status: string, regApproType: string, taskDetails: any[]) => {
     const lastItem = taskDetails?.[taskDetails.length - 1]
     if (
-      status === '主体审核' ||
       status === '待受理' ||
       status === '公示中' ||
       status === '登记通过' ||
@@ -148,6 +147,30 @@ const useProcess = (
         }
       ]
     }
+    if (status === '主体审核') {
+      return [
+        {
+          title: `${getEnumLabel('regApproTypeEnum', regApproType)}申请`,
+          ...splitTime(taskDetails?.[0]?.processingTime || '')
+        },
+        {
+          title: '主体审核',
+          ...splitTime(taskDetails?.[1]?.processingTime || '')
+        },
+        {
+          title: '业务受理'
+        },
+        {
+          title: '业务审核'
+        },
+        {
+          title: '数据公示'
+        },
+        {
+          title: '制证'
+        }
+      ]
+    }
     return []
   }
   const _setItems = (taskDetails: any[]) => {
@@ -162,6 +185,9 @@ const useProcess = (
     }
     if (status === '登记通过') {
       currentIndex = 4
+    }
+    if (applicant && ['主体审核'].includes(status)) {
+      currentIndex = 1
     }
     if (
       applicant &&

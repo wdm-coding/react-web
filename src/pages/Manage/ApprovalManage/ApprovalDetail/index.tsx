@@ -13,7 +13,7 @@ import {
 import { useRef } from 'react'
 import DetailCard, { ColumnItem } from '@/components/DetailCard'
 import useModal from '@/hooks/useModal'
-
+// 审核账号加入申请
 const ApprovalDetail = () => {
   const { fetchPendingCount } = useModal('user')
   // 从路由参数中获取审批详情ID

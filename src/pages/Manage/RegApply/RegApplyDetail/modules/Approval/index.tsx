@@ -8,7 +8,9 @@ import { Button, Card, Flex } from 'antd'
 import { useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import approvalManageApi from '@/api/approvalManage'
+import useModal from '@/hooks/useModal'
 const Approval = ({ dataRegistId }: { dataRegistId: string }) => {
+  const { fetchPendingCount } = useModal('user')
   const navigate = useNavigate()
   const formRef = useRef<ProFormInstance | undefined>(undefined)
   const onFinish = async (values: any) => {
@@ -18,6 +20,7 @@ const Approval = ({ dataRegistId }: { dataRegistId: string }) => {
       examine: values.examine
     })
     if (code === 20000 && data) {
+      fetchPendingCount()
       window.$message.success('审批成功')
       navigate(-1)
     }
