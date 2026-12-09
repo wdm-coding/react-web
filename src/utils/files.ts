@@ -15,13 +15,7 @@ export const downloadFile = async (value: string) => {
     })
     if (code === 20000 && data instanceof Blob) {
       // blob转临时链接触发浏览器保存
-      const url = URL.createObjectURL(data)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = params[3]
-      link.click()
-      URL.revokeObjectURL(url)
-      window.$message.success('下载文件成功')
+      exportByBlob(data, params[3])
     }
   } catch (error) {
     window.$message.error('下载文件失败')
@@ -58,4 +52,15 @@ export const previewFile = (value: string) => {
         resolve('')
       })
   })
+}
+
+// 根据文件流下载
+export const exportByBlob = (fileStream: Blob, fileName: string) => {
+  const url = URL.createObjectURL(fileStream)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = fileName
+  link.click()
+  URL.revokeObjectURL(url)
+  window.$message.success('下载成功')
 }

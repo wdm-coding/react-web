@@ -1,9 +1,9 @@
-import { Modal, Button, Flex } from 'antd'
-import { useRequest } from '@/hooks/useRequest'
+import { Modal, Button, Flex, Form } from 'antd'
 import RegApplyApi from '@/api/regApply'
 import { ProForm, ProFormUploadButton } from '@ant-design/pro-components'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import { useState } from 'react'
+import { exportByBlob } from '@/utils/files'
 interface RegDataImportProps {
   open: boolean
   onCancel: () => void
@@ -14,10 +14,8 @@ const RegDataImport: React.FC<RegDataImportProps> = ({
   onCancel,
   onConfirm
 }) => {
+  const [form] = Form.useForm()
   const [file, setFile] = useState<any>(null)
-  const { run: downloadTemplate } = useRequest(RegApplyApi.downloadRegAppTem, {
-    manual: true
-  })
   const onManualUpload = async () => {
     if (!file) {
       window.$message.error('请上传登记数据文件')
@@ -37,6 +35,10 @@ const RegDataImport: React.FC<RegDataImportProps> = ({
       open={open}
       width={900}
       onCancel={onCancel}
+      afterClose={() => {
+        form.resetFields()
+        setFile(null)
+      }}
       mask={{ closable: false }}
       footer={
         <Flex justify='flex-end' gap={20}>
@@ -50,7 +52,15 @@ const RegDataImport: React.FC<RegDataImportProps> = ({
       <div style={{ padding: 20 }}>
         <Flex align='center' justify='space-between'>
           <p>请下载模版后根据要求录入字段</p>
-          <Button type='link' onClick={downloadTemplate}>
+          <Button
+            type='link'
+            onClick={async () => {
+              const { code, data } = await RegApplyApi.downloadRegAppTem()
+              if (code === 20000 && data) {
+                exportByBlob(data, '登记数据导入模版.xlsx')
+              }
+            }}
+          >
             下载模版
           </Button>
         </Flex>
@@ -58,6 +68,7 @@ const RegDataImport: React.FC<RegDataImportProps> = ({
           系统支持导入登记数据部分字段，导入后审核状态为草稿状态，请补充完整后提交审核。
         </p>
         <ProForm
+          form={form}
           submitter={false}
           layout='horizontal'
           style={{ marginTop: 20 }}

@@ -34,14 +34,11 @@ http.interceptors.response.use(
     let resData: any = res.data
     // blob响应：文件流直接返回；错误JSON体先解码再走统一业务逻辑
     if (resData instanceof Blob) {
-      if (!resData.type?.includes('application/json')) {
-        return {
-          code: 20000,
-          data: resData,
-          msg: ''
-        }
+      return {
+        code: 20000,
+        data: resData,
+        msg: '导出成功'
       }
-      resData = JSON.parse(await resData.text())
     }
     if (resData.return_code === 20000) {
       return {
