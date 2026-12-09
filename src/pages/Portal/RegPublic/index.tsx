@@ -11,7 +11,9 @@ import FilterConditions, {
   type RegPublicFilters
 } from './modules/FilterConditions'
 import PublicityTable from './modules/PublicityTable'
-import ObjectionModal from './modules/ObjectionModal'
+import ObjectionModal, {
+  type ObjectionFormValues
+} from './modules/ObjectionModal'
 import styles from './index.module.scss'
 
 const RegPublic = () => {
@@ -88,9 +90,41 @@ const RegPublic = () => {
     setObjectionOpen(true)
   }
 
-  const handleObjectionSubmit = async () => {
-    window.$message.info('异议申诉提交接口待接入')
-    return false
+  const handleObjectionSubmit = async (values: ObjectionFormValues) => {
+    const dataRegistId = objectionRecord?.dataRegistId
+    if (!dataRegistId) {
+      window.$message.error('缺少数据登记编码，无法提交异议申诉')
+      return false
+    }
+    const files = values.applyMaterial ?? []
+    const materialUrls = files
+      .map(
+        (file) =>
+          (file.response as { resultUrl?: string } | undefined)?.resultUrl
+      )
+      .filter((url): url is string => Boolean(url))
+    if (files.length === 0 || materialUrls.length !== files.length) {
+      window.$message.error('申诉材料不完整，请重新上传后再提交')
+      return false
+    }
+    try {
+      const res = await RegPublicApi.submitObjection({
+        dataRegistId,
+        reason: values.reason.trim(),
+        applyMaterial: materialUrls.join(',')
+      })
+      if (res?.code === 20000 && res.data === true) {
+        window.$message.success('异议申诉提交成功')
+        setObjectionOpen(false)
+        setObjectionRecord(null)
+        return true
+      }
+      window.$message.error(res?.msg || '异议申诉提交失败，请稍后重试')
+      return false
+    } catch {
+      // 错误提示由响应拦截器统一处理，保留表单内容便于重试
+      return false
+    }
   }
 
   return (
@@ -146,7 +180,10 @@ const RegPublic = () => {
         <ObjectionModal
           open={objectionOpen}
           record={objectionRecord}
-          onCancel={() => setObjectionOpen(false)}
+          onCancel={() => {
+            setObjectionOpen(false)
+            setObjectionRecord(null)
+          }}
           onSubmit={handleObjectionSubmit}
         />
       </div>
