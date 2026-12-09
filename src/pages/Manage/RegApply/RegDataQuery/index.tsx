@@ -13,24 +13,26 @@ import {
   changeStatusEnum
 } from '@/pages/Manage/Enum/index'
 import RegApplyApi from '@/api/regApply'
-import { RegDataItem } from '@/api/types/regApply'
+import { RegDataItem, RegDataListQuery } from '@/api/types/regApply'
 import Icon from '@/components/Icon'
-import { useRef } from 'react'
+import { Key, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import icon1 from '@/assets/images/manage/icon1.png'
 import icon2 from '@/assets/images/manage/icon2.png'
 import EllipsisText from '@/components/EllipsisText'
 import useTableScroll from '@/hooks/useTableScroll'
 import StatusView from '@/components/StatusView'
+import { exportByBlob } from '@/utils/files'
 
 const RegDataQuery = () => {
   const actionRef = useRef<ActionType>(null)
   const { scroll, updateScrollY } = useTableScroll(1500)
+  const [selectedRowKeys, setSelectedRowKeys] = useState<Key[]>([])
+  const [searchParams, setSearchParams] = useState<any>({})
   const navigate = useNavigate()
-  // TODO: 待导出接口就绪后接入
-  const handleExport = () => {}
-  // 查询登记数据列表
-  const fetchRegQueryData = async (params: any) => {
+
+  // 转换查询参数
+  const transformParams = (params: any): RegDataListQuery => {
     const {
       current = 1,
       pageSize = 10,
@@ -42,8 +44,7 @@ const RegDataQuery = () => {
       applyForTime,
       updatedTime = 'descend'
     } = params
-
-    const { code, data } = await RegApplyApi.getRegQueryData({
+    return {
       pageNum: current,
       pageSize,
       sortField: 'updatedTime',
@@ -59,7 +60,29 @@ const RegDataQuery = () => {
             regApproEndTime: applyForTime[1]
           }
         : {})
+    }
+  }
+
+  // 导出登记数据查询列表
+  const handleExport = async () => {
+    if (!selectedRowKeys?.length) {
+      window.$message.warning('请选择需要导出的登记数据')
+      return
+    }
+    const { code, data } = await RegApplyApi.exportRegQueryData({
+      checkedIdList: selectedRowKeys,
+      ...searchParams
     })
+    if (code === 20000 && data) {
+      exportByBlob(data, '登记数据查询列表.xlsx')
+    }
+  }
+
+  // 查询登记数据列表
+  const fetchRegQueryData = async (params: any) => {
+    const queryParams: RegDataListQuery = transformParams(params)
+    setSearchParams(queryParams)
+    const { code, data } = await RegApplyApi.getRegQueryData({ ...queryParams })
     const list = data?.content || []
     updateScrollY(list.length)
     return {
@@ -68,6 +91,8 @@ const RegDataQuery = () => {
       total: Number(data?.totalElements) || 0
     }
   }
+
+  // 表格列
   const regDataColumns: ProColumns<RegDataItem>[] = [
     {
       title: '序号',
@@ -201,7 +226,11 @@ const RegDataQuery = () => {
                 updatedTime: filters?.applyForTime
               })
             }
-            rowSelection={{ columnWidth: 50 }}
+            rowSelection={{
+              columnWidth: 50,
+              selectedRowKeys,
+              onChange: setSelectedRowKeys
+            }}
             scroll={scroll}
             size='small'
             bordered

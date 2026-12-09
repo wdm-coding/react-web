@@ -1,3 +1,5 @@
+import { Key } from 'react'
+
 /** 登记申请列表查询参数 */
 export interface RegApplyListQuery {
   pageNum: number
@@ -42,9 +44,9 @@ export interface RegDataListQuery {
   pageNum: number
   pageSize: number
   /** 排序字段 */
-  sortField: 'updatedTime'
+  sortField?: 'updatedTime'
   /** 排序方向 */
-  sortDirection: 'DESC' | 'ASC'
+  sortDirection?: 'DESC' | 'ASC'
   /** 登记数据名称 */
   dataRegistName?: string
   /** 登记数据类型 */
@@ -53,10 +55,17 @@ export interface RegDataListQuery {
   changeStatus?: string
   /** 登记主体 */
   institutionName?: string
+  /** 登记申请类型 */
+  regApproType?: string
   /** 申请时间-开始 */
   regApproStartTime?: string
   /** 申请时间-结束 */
   regApproEndTime?: string
+}
+
+// 登记数据查询列表导出参数
+export interface RegDataExportQuery extends RegDataListQuery {
+  checkedIdList: Key[]
 }
 
 /** 登记数据查询列表项 */

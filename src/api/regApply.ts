@@ -2,11 +2,13 @@ import { Post, type RequestFn } from '@/services/http.decorator'
 import {
   RegApplyItem,
   RegApplyListQuery,
+  RegDataExportQuery,
   RegDataItem,
   RegDataListQuery,
   RegScreeningQuery
 } from '@/api/types/regApply'
 import { Response, PageListResult } from '@/api/types/common'
+import { Key } from 'react'
 
 class RegApplyApi {
   // 获取登记申请列表
@@ -88,17 +90,20 @@ class RegApplyApi {
   static exportRegAppData: RequestFn<
     {
       checkedIdList: string[]
-      pageNum: number
-      pageSize: number
-      regApproType: string
-      sortDirection: 'ASC' | 'DESC'
-      sortField: 'updatedTime'
+      serialNumber?: string
+      dataRegistName?: string
+      dataRegistType?: string
+      pageNum?: number
+      pageSize?: number
+      regApproType?: string
+      sortDirection?: 'ASC' | 'DESC'
+      sortField?: 'updatedTime'
     },
     any
   >
 
   // 登记数据查询列表导出
   @Post('registration/exportRecordExcel', { responseType: 'blob' })
-  static exportRegQueryData: RequestFn<any, any>
+  static exportRegQueryData: RequestFn<RegDataExportQuery, any>
 }
 export default RegApplyApi

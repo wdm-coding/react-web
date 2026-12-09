@@ -55,12 +55,16 @@ export const previewFile = (value: string) => {
 }
 
 // 根据文件流下载
-export const exportByBlob = (fileStream: Blob, fileName: string) => {
+export const exportByBlob = (
+  fileStream: Blob,
+  fileName: string,
+  message: string = '下载成功'
+) => {
   const url = URL.createObjectURL(fileStream)
   const link = document.createElement('a')
   link.href = url
   link.download = fileName
   link.click()
   URL.revokeObjectURL(url)
-  window.$message.success('下载成功')
+  window.$message.success(message)
 }

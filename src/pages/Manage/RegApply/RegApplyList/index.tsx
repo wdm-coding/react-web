@@ -15,7 +15,7 @@ import {
 import RegApplyApi from '@/api/regApply'
 import { RegApplyItem } from '@/api/types/regApply'
 import Icon from '@/components/Icon'
-import { useRef, useState } from 'react'
+import { Key, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import icon1 from '@/assets/images/manage/icon1.png'
 import icon2 from '@/assets/images/manage/icon2.png'
@@ -24,22 +24,20 @@ import useTableScroll from '@/hooks/useTableScroll'
 import Action from './Action'
 import StatusView from '@/components/StatusView'
 import RegDataImport from './RegDataImport'
+import { exportByBlob } from '@/utils/files'
 
 const RegApplyList = () => {
+  const formRef = useRef<any>(null)
   const actionRef = useRef<ActionType>(null)
   const [importOpen, setImportOpen] = useState(false)
   const { scroll, updateScrollY } = useTableScroll()
+  const [selectedRowKeys, setSelectedRowKeys] = useState<Key[]>([])
+  const [searchParams, setSearchParams] = useState<any>({})
   const navigate = useNavigate()
   const [activeKey, setActiveKey] = useState('0')
-  const onChangeTab = (key: string) => {
-    setActiveKey(key)
-  }
-  // TODO: 待导入接口就绪后接入
-  const handleImport = () => {}
-  // TODO: 待导出接口就绪后接入
-  const handleExport = () => {}
-  // 查询登记申请列表
-  const fetchRegApplyList = async (params: any) => {
+
+  // 转换查询参数
+  const transformParams = (params: any) => {
     const {
       current = 1,
       pageSize = 10,
@@ -49,7 +47,7 @@ const RegApplyList = () => {
       dataRegistType,
       updatedTime = 'descend'
     } = params
-    const { code, data } = await RegApplyApi.getRegApplyList({
+    return {
       pageNum: current,
       pageSize,
       sortField: 'updatedTime',
@@ -58,7 +56,29 @@ const RegApplyList = () => {
       ...(serialNumber ? { serialNumber } : {}),
       ...(dataRegistName ? { dataRegistName } : {}),
       ...(dataRegistType ? { dataRegistType } : {})
+    }
+  }
+
+  // 导出接口列表
+  const handleExport = async () => {
+    if (!selectedRowKeys.length) {
+      window.$message.warning('请选择需要导出的登记申请记录')
+      return
+    }
+    const { code, data } = await RegApplyApi.exportRegAppData({
+      checkedIdList: [...selectedRowKeys.map((key) => String(key))],
+      ...searchParams
     })
+    if (code === 20000 && data) {
+      exportByBlob(data, '首次登记数据.xlsx', '导出成功')
+    }
+  }
+
+  // 查询登记申请列表
+  const fetchRegApplyList = async (params: any) => {
+    const _params: any = transformParams(params)
+    setSearchParams(_params)
+    const { code, data } = await RegApplyApi.getRegApplyList({ ..._params })
     const list = data?.content || []
     updateScrollY(list.length)
     return {
@@ -67,6 +87,8 @@ const RegApplyList = () => {
       total: Number(data?.totalElements) || 0
     }
   }
+
+  // 登记申请列表项
   const regApplyColumns: ProColumns<RegApplyItem>[] = [
     {
       title: '序号',
@@ -156,6 +178,8 @@ const RegApplyList = () => {
       }
     }
   ]
+
+  // 页签项
   const tabItems = regApproTypeEnum.map((item) => ({
     label: <span style={{ padding: '0 10px' }}>{item.label}</span>,
     key: item.value
@@ -163,9 +187,14 @@ const RegApplyList = () => {
   return (
     <PageContainer title='登记申请'>
       <div className={styles.regApplyListWrapper}>
-        <Tabs activeKey={activeKey} items={tabItems} onChange={onChangeTab} />
+        <Tabs
+          activeKey={activeKey}
+          items={tabItems}
+          onChange={(key) => setActiveKey(key)}
+        />
         <div className={styles.content}>
           <ProTable<RegApplyItem>
+            formRef={formRef}
             actionRef={actionRef}
             name='regApplyList'
             rowKey='dataRegistId'
@@ -174,7 +203,17 @@ const RegApplyList = () => {
               fetchRegApplyList({ ...params, ...filters })
             }
             params={{ regApproType: activeKey }}
-            rowSelection={activeKey === '1' ? { columnWidth: 50 } : false}
+            rowSelection={
+              activeKey === '1'
+                ? {
+                    selectedRowKeys,
+                    onChange: (newSelectedRowKeys) => {
+                      setSelectedRowKeys(newSelectedRowKeys)
+                    },
+                    columnWidth: 50
+                  }
+                : false
+            }
             scroll={scroll}
             size='small'
             bordered
