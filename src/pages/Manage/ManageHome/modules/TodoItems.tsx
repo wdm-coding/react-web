@@ -8,12 +8,10 @@ import { uuid } from '@/utils/common'
 import { useNavigate } from 'react-router-dom'
 import usePaginationRequest from '@/hooks/usePaginationRequest'
 import List from '@/components/List'
-import useModal from '@/hooks/useModal'
 interface TodoItemsProps {
   openJoinSubjectModal: () => void
 }
 const TodoItems = ({ openJoinSubjectModal }: TodoItemsProps) => {
-  const { pendingCount } = useModal('user')
   const navigate = useNavigate()
   const { list, loading, paginationProps } = usePaginationRequest<any>(
     manageHomeApi.getHandleItems

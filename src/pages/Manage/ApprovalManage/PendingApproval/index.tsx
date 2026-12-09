@@ -11,6 +11,7 @@ const TodoApproval = () => {
   const { pendingCount } = useModal('user')
   const [searchParams] = useSearchParams()
   const tab = searchParams.get('tab')
+  console.log(tab)
   const [activeKey, setActiveKey] = useState(tab || '1')
   const onChangeTab = (key: string) => {
     setActiveKey(key)

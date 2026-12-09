@@ -105,7 +105,7 @@ const ApprovaList = ({ type }: { type: 'todo' | 'complete' }) => {
           type='link'
           key='detailOrApproval'
           onClick={() =>
-            navigate('/manage/regApply/regApplyDetail', {
+            navigate(`/manage/regApply/regApplyDetail`, {
               state: {
                 dataRegistId: row?.dataRegistId || null,
                 regApproType: row?.regApproType || null,
