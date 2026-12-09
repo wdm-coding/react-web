@@ -7,14 +7,15 @@ import {
 import { downloadFile } from '@/utils/files'
 import { previewImage } from '@/components/ImagePreview'
 interface Props {
-  fieldName?: string
-  maxCount?: number
-  maxSizeMB?: number
-  accept?: string[]
-  uploadApi?: any
-  listType?: UploadListType
-  extraParams?: Record<string, unknown>
-  setUploadCount?: any
+  fieldName?: string // 上传文件的字段名
+  maxCount?: number // 最大上传文件数量
+  maxSizeMB?: number // 最大文件大小（MB）
+  accept?: string[] // 接受的文件类型
+  uploadApi?: any // 上传接口
+  listType?: UploadListType // 上传列表类型
+  extraParams?: Record<string, unknown> // 额外参数
+  setUploadCount?: any // 上传中文件数量
+  manual?: boolean // 是否手动触发上传
 }
 const useCustomUpload = ({
   fieldName = 'file',
@@ -24,7 +25,8 @@ const useCustomUpload = ({
   uploadApi = FileApi.uploadFile,
   listType = 'text',
   extraParams = {},
-  setUploadCount
+  setUploadCount,
+  manual = false
 }: Props) => {
   const customRequest: UploadProps['customRequest'] = async ({
     file,
@@ -66,7 +68,7 @@ const useCustomUpload = ({
       window.$message.error(`文件类型必须是${accept.join('、')}`)
       return false
     }
-    return true
+    return !manual
   }
   const onPreview = (file: UploadFile<any>) => {
     if (listType === 'picture-card') {

@@ -23,9 +23,11 @@ import EllipsisText from '@/components/EllipsisText'
 import useTableScroll from '@/hooks/useTableScroll'
 import Action from './Action'
 import StatusView from '@/components/StatusView'
+import RegDataImport from './RegDataImport'
 
 const RegApplyList = () => {
   const actionRef = useRef<ActionType>(null)
+  const [importOpen, setImportOpen] = useState(false)
   const { scroll, updateScrollY } = useTableScroll()
   const navigate = useNavigate()
   const [activeKey, setActiveKey] = useState('0')
@@ -207,7 +209,10 @@ const RegApplyList = () => {
                     </Button>,
                     ...(activeKey === '1'
                       ? [
-                          <Button key='import' onClick={handleImport}>
+                          <Button
+                            key='import'
+                            onClick={() => setImportOpen(true)}
+                          >
                             导入
                           </Button>,
                           <Button key='export' onClick={handleExport}>
@@ -220,6 +225,11 @@ const RegApplyList = () => {
             }
           />
         </div>
+        <RegDataImport
+          open={importOpen}
+          onCancel={() => setImportOpen(false)}
+          onConfirm={() => setImportOpen(false)}
+        />
       </div>
     </PageContainer>
   )

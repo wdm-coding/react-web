@@ -78,7 +78,9 @@ class RegApplyApi {
   static downloadRegAppTem: RequestFn<any, any>
 
   // 登记数据导入
-  @Post('registration/importExcelFirstRegistratio')
+  @Post('registration/importExcelFirstRegistratio', {
+    contentType: 'multipart/form-data'
+  })
   static importRegAppData: RequestFn<any, any>
 
   // 登记数据导出
