@@ -8,7 +8,7 @@ import useModal from '@/hooks/useModal'
 import Icon from '@/components/Icon'
 import icon1 from '@/assets/images/manage/icon1.png'
 import icon2 from '@/assets/images/manage/icon2.png'
-import { Button, Flex } from 'antd'
+import { Button } from 'antd'
 import dayjs from 'dayjs'
 import { useNavigate } from 'react-router-dom'
 import StatusView from '@/components/StatusView'
@@ -56,14 +56,14 @@ const ApprovaList = ({ type }: { type: 'todo' | 'complete' }) => {
         ]
       },
       render: (_, row) => (
-        <Flex align='center'>
-          <Icon
-            name={row.dataRegistType === '1' ? icon1 : icon2}
-            size={16}
-            color='#1471ff'
-          />
-          {getEnumLabel('dataRegistTypeEnum', row.dataRegistType)}
-        </Flex>
+        <Icon
+          name={row.dataRegistType === '1' ? icon1 : icon2}
+          size={16}
+          color='#1471ff'
+          label={getEnumLabel('dataRegistTypeEnum', row.dataRegistType)}
+          labelPos='left'
+          gap={8}
+        />
       )
     },
     {

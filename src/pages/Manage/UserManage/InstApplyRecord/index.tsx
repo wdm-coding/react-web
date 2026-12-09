@@ -14,17 +14,29 @@ const ApplyRecord = () => {
     {
       label: <span style={{ padding: '0 10px' }}>申请加入机构</span>,
       key: '0',
-      children: <ApplyJoinList />
+      children: (
+        <div className='proTableContent'>
+          <ApplyJoinList />
+        </div>
+      )
     },
     {
       label: <span style={{ padding: '0 10px' }}>机构邀请加入</span>,
       key: '1',
-      children: <InviteList />
+      children: (
+        <div className='proTableContent'>
+          <InviteList />
+        </div>
+      )
     },
     {
       label: <span style={{ padding: '0 10px' }}>解绑记录</span>,
       key: '-3',
-      children: <UnbindList />
+      children: (
+        <div className='proTableContent'>
+          <UnbindList />
+        </div>
+      )
     }
   ]
   return (

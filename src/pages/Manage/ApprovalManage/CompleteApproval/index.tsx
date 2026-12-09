@@ -19,7 +19,7 @@ const CompleteApproval = () => {
       label: <span style={{ padding: '0 10px' }}>登记审批</span>,
       key: '0',
       children: (
-        <div className={styles.content}>
+        <div className='proTableContent'>
           <ApprovaList type='complete' />
         </div>
       )
@@ -28,7 +28,7 @@ const CompleteApproval = () => {
       label: <span style={{ padding: '0 10px' }}>申请加入处理</span>,
       key: '1',
       children: (
-        <div className={styles.content}>
+        <div className='proTableContent'>
           <JoinList type='complete' />
         </div>
       )

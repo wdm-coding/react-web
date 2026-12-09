@@ -79,14 +79,14 @@ const CertManage = () => {
       width: 180,
       search: false,
       render: (_, row) => (
-        <span className={styles.typeCell}>
-          <Icon
-            name={row.dataRegistType === '1' ? icon1 : icon2}
-            size={16}
-            color='#1471ff'
-          />
-          {getEnumLabel('dataRegistTypeEnum', row.dataRegistType)}
-        </span>
+        <Icon
+          name={row.dataRegistType === '1' ? icon1 : icon2}
+          size={16}
+          color='#1471ff'
+          label={getEnumLabel('dataRegistTypeEnum', row.dataRegistType)}
+          labelPos='left'
+          gap={8}
+        />
       )
     },
     {
@@ -153,7 +153,7 @@ const CertManage = () => {
   return (
     <PageContainer title='确认单查询'>
       <div className={styles.certManageWrapper}>
-        <div className={styles.content}>
+        <div className='proTableContent'>
           <ProTable<ProofItem>
             actionRef={actionRef}
             name='certManage'

@@ -55,7 +55,7 @@ const Icon: React.FC<IconProps> = ({
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          justifyContent: 'center',
+          justifyContent: 'flex-end',
           gap: gap
         }
       case 'bottom':
@@ -63,7 +63,7 @@ const Icon: React.FC<IconProps> = ({
           display: 'flex',
           flexDirection: 'column-reverse',
           alignItems: 'center',
-          justifyContent: 'center',
+          justifyContent: 'flex-end',
           gap: gap
         }
       case 'left':
@@ -71,7 +71,7 @@ const Icon: React.FC<IconProps> = ({
           display: 'flex',
           flexDirection: 'row-reverse',
           alignItems: 'center',
-          justifyContent: 'center',
+          justifyContent: 'flex-end',
           gap: gap
         }
       case 'right':
@@ -79,7 +79,7 @@ const Icon: React.FC<IconProps> = ({
           display: 'flex',
           flexDirection: 'row',
           alignItems: 'center',
-          justifyContent: 'center',
+          justifyContent: 'flex-end',
           gap: gap
         }
       default:

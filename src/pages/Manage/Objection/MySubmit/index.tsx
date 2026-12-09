@@ -132,7 +132,7 @@ const MySubmit = () => {
   return (
     <PageContainer title='我提交的'>
       <div className={styles.mySubmitWrapper}>
-        <div className={styles.content}>
+        <div className='proTableContent'>
           <ProTable<ObjectionItem>
             actionRef={actionRef}
             name='objectionMySubmit'

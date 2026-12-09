@@ -1,6 +1,6 @@
 import PageContainer from '@/layouts/ManageLayout/PageContainer'
 import styles from './index.module.scss'
-import { Button, Tabs } from 'antd'
+import { Button, Flex, Tabs } from 'antd'
 import {
   ActionType,
   ProTable,
@@ -128,14 +128,14 @@ const RegApplyList = () => {
         options: dataRegistTypeEnum
       },
       render: (_, row) => (
-        <span className={styles.typeCell}>
-          <Icon
-            name={row.dataRegistType === '1' ? icon1 : icon2}
-            size={16}
-            color='#1471ff'
-          />
-          {getEnumLabel('dataRegistTypeEnum', row.dataRegistType)}
-        </span>
+        <Icon
+          name={row.dataRegistType === '1' ? icon1 : icon2}
+          size={16}
+          color='#1471ff'
+          label={getEnumLabel('dataRegistTypeEnum', row.dataRegistType)}
+          labelPos='left'
+          gap={8}
+        />
       )
     },
     {
@@ -192,7 +192,7 @@ const RegApplyList = () => {
           items={tabItems}
           onChange={(key) => setActiveKey(key)}
         />
-        <div className={styles.content}>
+        <div className='proTableContent'>
           <ProTable<RegApplyItem>
             formRef={formRef}
             actionRef={actionRef}

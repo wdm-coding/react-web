@@ -132,7 +132,7 @@ const MyReceive = () => {
   return (
     <PageContainer title='我收到的'>
       <div className={styles.myReceiveWrapper}>
-        <div className={styles.content}>
+        <div className='proTableContent'>
           <ProTable<ObjectionItem>
             actionRef={actionRef}
             name='objectionMyReceive'

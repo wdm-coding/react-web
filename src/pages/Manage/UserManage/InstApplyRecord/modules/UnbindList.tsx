@@ -7,7 +7,6 @@ import { useRef } from 'react'
 import accountApi from '@/api/account'
 import { SubjectInviteRecordItem } from '@/api/types/account'
 import useTableScroll from '@/hooks/useTableScroll'
-import styles from '../index.module.scss'
 import dayjs from 'dayjs'
 
 const UnbindList = () => {
@@ -61,29 +60,25 @@ const UnbindList = () => {
     }
   ]
   return (
-    <div className={styles.tableWrapper}>
-      <ProTable<SubjectInviteRecordItem>
-        actionRef={actionRef}
-        name='unbindList'
-        rowKey='entityApplyForId'
-        columns={columns}
-        request={(params, filters) =>
-          fetchUnbindList({ ...params, ...filters })
-        }
-        scroll={scroll}
-        size='small'
-        bordered
-        options={false}
-        search={{
-          labelWidth: 'auto'
-        }}
-        pagination={{
-          defaultPageSize: 10,
-          totalBoundaryShowSizeChanger: 10
-        }}
-        toolBarRender={false}
-      />
-    </div>
+    <ProTable<SubjectInviteRecordItem>
+      actionRef={actionRef}
+      name='unbindList'
+      rowKey='entityApplyForId'
+      columns={columns}
+      request={(params, filters) => fetchUnbindList({ ...params, ...filters })}
+      scroll={scroll}
+      size='small'
+      bordered
+      options={false}
+      search={{
+        labelWidth: 'auto'
+      }}
+      pagination={{
+        defaultPageSize: 10,
+        totalBoundaryShowSizeChanger: 10
+      }}
+      toolBarRender={false}
+    />
   )
 }
 export default UnbindList

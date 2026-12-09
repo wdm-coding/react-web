@@ -32,7 +32,7 @@ const TodoApproval = () => {
       ),
       key: '1',
       children: (
-        <div className={styles.content}>
+        <div className='proTableContent'>
           <ApprovaList type='todo' />
         </div>
       )
@@ -51,7 +51,7 @@ const TodoApproval = () => {
       ),
       key: '2',
       children: (
-        <div className={styles.content}>
+        <div className='proTableContent'>
           <JoinList type='todo' />
         </div>
       )

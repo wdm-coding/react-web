@@ -168,7 +168,7 @@ const InstUserList = () => {
   return (
     <PageContainer title='用户管理' showBack={false}>
       <div className={styles.instUserList}>
-        <div className={styles.tableWrapper}>
+        <div className='proTableContent'>
           <ProTable<InsUserItem>
             actionRef={actionRef}
             name='instUserList'

@@ -119,14 +119,14 @@ const RegDataQuery = () => {
         options: dataRegistTypeEnum
       },
       render: (_, row) => (
-        <span className={styles.typeCell}>
-          <Icon
-            name={row.dataRegistType === '1' ? icon1 : icon2}
-            size={16}
-            color='#1471ff'
-          />
-          {getEnumLabel('dataRegistTypeEnum', row.dataRegistType)}
-        </span>
+        <Icon
+          name={row.dataRegistType === '1' ? icon1 : icon2}
+          size={16}
+          color='#1471ff'
+          label={getEnumLabel('dataRegistTypeEnum', row.dataRegistType)}
+          labelPos='left'
+          gap={8}
+        />
       )
     },
     {
@@ -214,7 +214,7 @@ const RegDataQuery = () => {
   return (
     <PageContainer title='登记数据查询'>
       <div className={styles.regDataQueryWrapper}>
-        <div className={styles.content}>
+        <div className='proTableContent'>
           <ProTable<RegDataItem>
             actionRef={actionRef}
             name='regDataQuery'

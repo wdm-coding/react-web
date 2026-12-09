@@ -6,9 +6,7 @@ import {
 import { useRef } from 'react'
 import accountApi from '@/api/account'
 import { SubjectInviteRecordItem } from '@/api/types/account'
-import { approvalCompleteStatusEnum } from '@/pages/Manage/Enum/index'
 import useTableScroll from '@/hooks/useTableScroll'
-import styles from '../index.module.scss'
 import StatusView from '@/components/StatusView'
 import dayjs from 'dayjs'
 
@@ -100,29 +98,25 @@ const InviteList = () => {
     }
   ]
   return (
-    <div className={styles.tableWrapper}>
-      <ProTable<SubjectInviteRecordItem>
-        actionRef={actionRef}
-        name='inviteList'
-        rowKey='entityApplyForId'
-        columns={columns}
-        request={(params, filters) =>
-          fetchInviteList({ ...params, ...filters })
-        }
-        scroll={scroll}
-        size='small'
-        bordered
-        options={false}
-        search={{
-          labelWidth: 'auto'
-        }}
-        pagination={{
-          defaultPageSize: 10,
-          totalBoundaryShowSizeChanger: 10
-        }}
-        toolBarRender={false}
-      />
-    </div>
+    <ProTable<SubjectInviteRecordItem>
+      actionRef={actionRef}
+      name='inviteList'
+      rowKey='entityApplyForId'
+      columns={columns}
+      request={(params, filters) => fetchInviteList({ ...params, ...filters })}
+      scroll={scroll}
+      size='small'
+      bordered
+      options={false}
+      search={{
+        labelWidth: 'auto'
+      }}
+      pagination={{
+        defaultPageSize: 10,
+        totalBoundaryShowSizeChanger: 10
+      }}
+      toolBarRender={false}
+    />
   )
 }
 export default InviteList

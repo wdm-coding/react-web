@@ -20,4 +20,3 @@
   src: url('@/assets/font/SHS-M.TTF');
 }
 @import 'tailwindcss';
-@import './index.scss';
