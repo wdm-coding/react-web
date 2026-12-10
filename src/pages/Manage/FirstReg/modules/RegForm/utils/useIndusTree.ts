@@ -188,6 +188,7 @@ const useIndusTree = () => {
   const [treeData, setTreeData] = useState<any[]>([]) // 处理后的树数据
   const [levelTwo, setLevelTwo] = useState<any>(null) // 选中的二级行业
   const [industryList, setIndustryList] = useState<any[]>([]) // 选中的二级，三级行业结构树
+  const [treeExpandedKeys, setTreeExpandedKeys] = useState<any[]>([]) // 树展开的key
   const { getPath } = Tree.useTree(industryTree, {}) // 获取路径
   useRequest(CommonApi.getIndustryTree, {
     onSuccess: ({ code, data }) => {
@@ -208,6 +209,7 @@ const useIndusTree = () => {
     }
     // 获取到二级行业id，三级行业id
     const indKeys = getPathIdsFromLevel1(ids, getPath)
+    setTreeExpandedKeys(indKeys)
     const firstId = ids[0]?.value
     const path = getPath(firstId) || []
     const result = path.find((item) => item.level === 1)
@@ -227,7 +229,8 @@ const useIndusTree = () => {
     createTreeData,
     industryName: levelTwo?.node?.name || '',
     industryList,
-    getLastLevelIndustryIds
+    getLastLevelIndustryIds,
+    treeExpandedKeys
   }
 }
 
