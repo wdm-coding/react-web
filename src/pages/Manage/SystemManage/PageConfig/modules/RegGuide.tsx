@@ -9,8 +9,8 @@ import { Button, Form, Popconfirm } from 'antd'
 import { uuid } from '@/utils/common'
 import { useState } from 'react'
 import { onDelete } from '../config'
-import Icon from '@/components/Icon'
-import { previewImage } from '@/components/ImagePreview'
+import { RemoteImagePreview } from '@/components/RemoteImage'
+
 interface regGuideItem {
   id: string
   keyName?: string
@@ -93,7 +93,7 @@ const RegGuide: React.FC<PortalConfigProps> = ({
     {
       title: '图标',
       dataIndex: 'icon',
-      width: 84,
+      width: 120,
       className: 'uploadColumn',
       formItemProps: {
         rules: [
@@ -103,22 +103,9 @@ const RegGuide: React.FC<PortalConfigProps> = ({
           }
         ]
       },
-      // 只读态展示文件名，避免直接显示存储路径
-      render: (_, row: any) => {
-        if (row?.icon?.length === 0) {
-          return '-'
-        } else {
-          return row?.icon?.[0]?.thumbUrl ? (
-            <Icon
-              name={row?.icon?.[0]?.thumbUrl}
-              size={44}
-              onClick={() => previewImage(row?.icon?.[0]?.thumbUrl)}
-            />
-          ) : (
-            '-'
-          )
-        }
-      },
+      render: (_, row: any) => (
+        <RemoteImagePreview url={row?.icon?.[0]?.url as string} size={84} />
+      ),
       formItemRender: () => (
         <TableUpload
           uploadOnlyId={uploadOnlyId}
@@ -148,6 +135,7 @@ const RegGuide: React.FC<PortalConfigProps> = ({
               title='删除此项?'
               onConfirm={async () => {
                 const isDelete = await onDelete(row)
+                console.log(isDelete)
                 if (!isDelete) {
                   return
                 }
@@ -179,6 +167,7 @@ const RegGuide: React.FC<PortalConfigProps> = ({
         rowKey='id'
         columns={regGuideColumns}
         scroll={{ x: 1200 }}
+        maxLength={6}
         toolBarRender={false}
         className='editableProTable'
         recordCreatorProps={{

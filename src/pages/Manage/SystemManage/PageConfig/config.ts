@@ -1,5 +1,4 @@
 import { uuid } from '@/utils/common'
-import { previewFile } from '@/utils/files'
 import SysConfigApi from '@/api/system'
 
 // 设置上传文件参数-转换为字符串
@@ -8,22 +7,6 @@ const uploadTransform = (value: any[]) => {
     return ''
   }
   return value?.map((item) => item.response).join(',') || ''
-}
-
-// 设置上传图片参数-转换为数组 -存储路径非可访问 URL，缩略图需用预览接口换 base64
-const setUploadImgList = async (fileStr: string) => {
-  const list = fileStr?.split(',').filter(Boolean) || []
-  return Promise.all(
-    list.map(async (item) => ({
-      uid: uuid(),
-      name: item.split('/').pop(),
-      path: item,
-      status: 'done',
-      url: item,
-      response: item,
-      thumbUrl: (await previewFile(item)) || undefined
-    }))
-  )
 }
 
 // 设置上传文件参数-转换为数组
@@ -151,20 +134,20 @@ export const submitTransform = (value: any, systemConfigId: string) => {
 }
 
 // 转换回显的登记指南数据
-const setRegGuideList = async (systemConfig: any[]) => {
+const setRegGuideList = (systemConfig: any[]) => {
   // 先取过滤结果再排序：按 registGuide-0 → registGuide-5 升序
   const regGuides = (
     systemConfig?.filter((item) => item.mark === 'registGuide') || []
   ).sort(
     (a, b) => Number(a.keyName.split('-')[1]) - Number(b.keyName.split('-')[1])
   )
-  return Promise.all(
-    regGuides?.map(async (item) => {
+  return (
+    regGuides?.map((item) => {
       const data = JSON.parse(item.value)
       return {
         keyName: item.keyName,
         ...data,
-        icon: await setUploadImgList(data.icon)
+        icon: setUploadFileList(data.icon)
       }
     }) || []
   )
@@ -194,7 +177,7 @@ export const extractFormData = async (systemConfig: any[]) => {
     params[item.keyName] = item.value
   })
   // 提取登记指南数据
-  const regGuideList = await setRegGuideList(systemConfig)
+  const regGuideList = setRegGuideList(systemConfig)
   // 提取用户指南数据
   const questionList = setQuestionList(systemConfig)
   // 登记设置模版数据
@@ -216,9 +199,9 @@ export const extractFormData = async (systemConfig: any[]) => {
     platformTitle: params.platformTitle,
     doorTitle: params.doorTitle,
     doorInstitutionShow: JSON.parse(params.doorInstitutionShow ?? 'true'),
-    platformLabelIcon: await setUploadImgList(params.platformLabelIcon),
-    platformIcon: await setUploadImgList(params.platformIcon),
-    homeBanner: await setUploadImgList(params.homeBanner),
+    platformLabelIcon: setUploadFileList(params.platformLabelIcon),
+    platformIcon: setUploadFileList(params.platformIcon),
+    homeBanner: setUploadFileList(params.homeBanner),
     regGuideList,
     userGuider: setUploadFileList(params.userGuider),
     questionList,

@@ -4,6 +4,7 @@ import {
   ProFormUploadButton
 } from '@ant-design/pro-components'
 import useCustomUpload from '@/hooks/useCustomUpload'
+import { RemoteImageRender } from '@/components/RemoteImage'
 interface PortalConfigProps {
   setUploadCount: (count: number) => void
   uploadOnlyId: string
@@ -58,15 +59,23 @@ const PortalConfig = ({ setUploadCount, uploadOnlyId }: PortalConfigProps) => {
         extra={
           <div style={{ paddingTop: 10 }}>
             图片只能为jpg、jpeg、png
-            、webp格式，大小不得超过100k，尺寸建议为60*60像素
+            、webp格式，大小不得超过1MB，尺寸建议为60*60像素
           </div>
         }
         fieldProps={{
+          itemRender: (originNode, file, _, actions) => (
+            <RemoteImageRender
+              status={file?.status}
+              originNode={originNode}
+              url={file?.response as string}
+              actions={actions}
+            />
+          ),
           ...useCustomUpload({
             maxCount: 1,
             accept: ['.jpg', '.jpeg', '.png', '.webp'],
             listType: 'picture-card',
-            maxSizeMB: 0.1,
+            maxSizeMB: 1,
             setUploadCount,
             extraParams: {
               dataRegistCode: uploadOnlyId,
@@ -87,6 +96,14 @@ const PortalConfig = ({ setUploadCount, uploadOnlyId }: PortalConfigProps) => {
           </div>
         }
         fieldProps={{
+          itemRender: (originNode, file, _, actions) => (
+            <RemoteImageRender
+              status={file?.status}
+              originNode={originNode}
+              url={file?.response as string}
+              actions={actions}
+            />
+          ),
           ...useCustomUpload({
             maxCount: 1,
             accept: ['.jpg', '.jpeg', '.png', '.webp'],
@@ -118,6 +135,14 @@ const PortalConfig = ({ setUploadCount, uploadOnlyId }: PortalConfigProps) => {
           </div>
         }
         fieldProps={{
+          itemRender: (originNode, file, _, actions) => (
+            <RemoteImageRender
+              status={file?.status}
+              originNode={originNode}
+              url={file?.response as string}
+              actions={actions}
+            />
+          ),
           ...useCustomUpload({
             maxCount: 1,
             accept: ['.jpg', '.jpeg', '.png', '.webp'],

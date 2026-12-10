@@ -2,7 +2,7 @@ import styles from './index.module.scss'
 import { useEffect, useRef, useState } from 'react'
 import PageContainer from '@/layouts/ManageLayout/PageContainer'
 import { ProForm, ProFormInstance } from '@ant-design/pro-components'
-import { Button, Flex } from 'antd'
+import { Button, Flex, Popconfirm } from 'antd'
 import { useRequest } from '@/hooks/useRequest'
 import FileApi from '@/api/file'
 import SystemApi from '@/api/system'
@@ -113,21 +113,17 @@ const PageConfig = () => {
         <div style={{ height: 40 }}></div>
         <div className={styles.customSubmitter}>
           <Flex justify='flex-end' gap={10}>
-            <Button
-              type='default'
-              onClick={() => formRef.current?.resetFields()}
-            >
-              重置
-            </Button>
-            <Button
-              loading={submitLoading}
-              type='primary'
-              onClick={() => {
+            <Popconfirm
+              title='确认提交吗？'
+              description='请确认所有配置项是否正确？'
+              onConfirm={() => {
                 formRef.current?.submit()
               }}
             >
-              提交
-            </Button>
+              <Button loading={submitLoading} type='primary'>
+                提交
+              </Button>
+            </Popconfirm>
           </Flex>
         </div>
       </div>

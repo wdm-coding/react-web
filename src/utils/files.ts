@@ -45,11 +45,11 @@ export const previewFile = (value: string) => {
         if (code === 20000 && data) {
           resolve(`data:image/${type};base64,${data}`)
         } else {
-          resolve('')
+          resolve(null)
         }
       })
       .catch(() => {
-        resolve('')
+        resolve(null)
       })
   })
 }
