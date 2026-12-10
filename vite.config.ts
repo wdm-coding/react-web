@@ -36,6 +36,14 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       open: true,
+      // dev 启动时后台预热重模块的转换缓存，消除路由首次点击时的按需编译等待
+      warmup: {
+        clientFiles: [
+          './src/main.tsx',
+          './src/pages/Manage/FirstReg/Add/index.tsx',
+          './src/pages/Manage/FirstReg/Edit/index.tsx'
+        ]
+      },
       proxy: {
         '/api': {
           target: env.VITE_API_URL,
