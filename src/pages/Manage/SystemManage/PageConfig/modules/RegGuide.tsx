@@ -7,7 +7,10 @@ import { normalizeText } from '@/pages/Manage/FirstReg/modules/RegForm/utils/ind
 import TableUpload from '@/pages/Manage/FirstReg/modules/RegForm/components/TableUpload'
 import { Button, Form, Popconfirm } from 'antd'
 import { uuid } from '@/utils/common'
-import { Key, useState } from 'react'
+import { useState } from 'react'
+import { onDelete } from '../config'
+import Icon from '@/components/Icon'
+import { previewImage } from '@/components/ImagePreview'
 interface regGuideItem {
   id: string
   keyName?: string
@@ -31,9 +34,19 @@ const RegGuide: React.FC<PortalConfigProps> = ({
     {
       title: '标题',
       dataIndex: 'title',
+      formItemProps: {
+        rules: [
+          {
+            required: true,
+            type: 'string',
+            message: '请输入标题',
+            whitespace: true
+          }
+        ],
+        normalize: normalizeText
+      },
       fieldProps: {
-        normalize: normalizeText,
-        maxLength: 300,
+        maxLength: 50,
         showCount: true
       }
     },
@@ -41,9 +54,19 @@ const RegGuide: React.FC<PortalConfigProps> = ({
       title: '描述',
       dataIndex: 'description',
       valueType: 'textarea',
+      formItemProps: {
+        rules: [
+          {
+            required: true,
+            type: 'string',
+            message: '请输入描述',
+            whitespace: true
+          }
+        ],
+        normalize: normalizeText
+      },
       fieldProps: {
-        normalize: normalizeText,
-        maxLength: 300,
+        maxLength: 1000,
         showCount: true
       }
     },
@@ -51,18 +74,51 @@ const RegGuide: React.FC<PortalConfigProps> = ({
       title: '详情(弹窗内容)',
       dataIndex: 'detail',
       valueType: 'textarea',
+      formItemProps: {
+        rules: [
+          {
+            required: true,
+            type: 'string',
+            message: '请输入详情',
+            whitespace: true
+          }
+        ],
+        normalize: normalizeText
+      },
       fieldProps: {
-        normalize: normalizeText,
-        maxLength: 300,
+        maxLength: 1000,
         showCount: true
       }
     },
     {
       title: '图标',
       dataIndex: 'icon',
+      width: 84,
       className: 'uploadColumn',
+      formItemProps: {
+        rules: [
+          {
+            required: true,
+            message: '请上传图标'
+          }
+        ]
+      },
       // 只读态展示文件名，避免直接显示存储路径
-      render: (_, row: any) => row?.icon?.[0]?.response.split('/').pop() || '-',
+      render: (_, row: any) => {
+        if (row?.icon?.length === 0) {
+          return '-'
+        } else {
+          return row?.icon?.[0]?.thumbUrl ? (
+            <Icon
+              name={row?.icon?.[0]?.thumbUrl}
+              size={44}
+              onClick={() => previewImage(row?.icon?.[0]?.thumbUrl)}
+            />
+          ) : (
+            '-'
+          )
+        }
+      },
       formItemRender: () => (
         <TableUpload
           uploadOnlyId={uploadOnlyId}
@@ -78,6 +134,7 @@ const RegGuide: React.FC<PortalConfigProps> = ({
         return (
           <>
             <Button
+              key='edit'
               type='text'
               onClick={() => {
                 action?.startEditable?.(row.id)
@@ -87,9 +144,13 @@ const RegGuide: React.FC<PortalConfigProps> = ({
               编辑
             </Button>
             <Popconfirm
+              key='delete'
               title='删除此项?'
               onConfirm={async () => {
-                await onDelete(row.id, row)
+                const isDelete = await onDelete(row)
+                if (!isDelete) {
+                  return
+                }
                 const currentData = formIns?.getFieldValue('regGuideList')
                 if (currentData?.length) {
                   const newData = currentData.filter(
@@ -108,10 +169,6 @@ const RegGuide: React.FC<PortalConfigProps> = ({
       }
     }
   ]
-  const onDelete = async (key: Key, row: regGuideItem) => {
-    console.log(key, row)
-    return Promise.resolve()
-  }
   return (
     <ProForm.Item
       name='regGuideList'
@@ -136,7 +193,13 @@ const RegGuide: React.FC<PortalConfigProps> = ({
           type: 'multiple',
           editableKeys: editableKeys,
           onChange: setEditableKeys,
-          onDelete: onDelete
+          onDelete: async (_, row: regGuideItem) => {
+            const isDelete = await onDelete(row)
+            if (isDelete) {
+              return true
+            }
+            return false
+          }
         }}
       />
     </ProForm.Item>

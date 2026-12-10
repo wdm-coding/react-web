@@ -50,11 +50,11 @@ const BaseData: React.FC<BaseDataProps> = ({
       dataIndex: 'dataRegistName2',
       tooltip: tooltips.dataRegistName2,
       formItemProps: {
-        rules: rules.baseData.dataRegistName2
+        rules: rules.baseData.dataRegistName2,
+        normalize: normalizeText
       },
       fieldProps: {
-        normalize: normalizeText,
-        showSearch: true,
+        showCount: true,
         maxLength: 150
       }
     },
@@ -62,10 +62,12 @@ const BaseData: React.FC<BaseDataProps> = ({
       title: '被授权数据登记编码',
       dataIndex: 'dataRegistCode2',
       tooltip: tooltips.dataRegistCode2,
-      formItemProps: { rules: rules.baseData.dataRegistCode2 },
+      formItemProps: {
+        rules: rules.baseData.dataRegistCode2,
+        normalize: normalizeText
+      },
       fieldProps: {
-        normalize: normalizeText,
-        showSearch: true,
+        showCount: true,
         maxLength: 64
       }
     },

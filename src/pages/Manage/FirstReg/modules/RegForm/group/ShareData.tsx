@@ -28,9 +28,11 @@ const ShareData: React.FC<ShareDataProps> = ({
     {
       title: '共有主体名称',
       dataIndex: 'sharedInstitutionName',
-      formItemProps: { rules: rules.sharedData.sharedInstitutionName },
-      fieldProps: {
+      formItemProps: {
         normalize: normalizeText,
+        rules: rules.sharedData.sharedInstitutionName
+      },
+      fieldProps: {
         maxLength: 300,
         showCount: true
       }
@@ -38,9 +40,11 @@ const ShareData: React.FC<ShareDataProps> = ({
     {
       title: '统一社会信用代码',
       dataIndex: 'sharedInstitutionCode',
-      formItemProps: { rules: rules.sharedData.sharedInstitutionCode },
-      fieldProps: {
+      formItemProps: {
         normalize: normalizeText,
+        rules: rules.sharedData.sharedInstitutionCode
+      },
+      fieldProps: {
         maxLength: 20,
         showCount: true
       }
@@ -52,14 +56,18 @@ const ShareData: React.FC<ShareDataProps> = ({
       fieldProps: {
         options: Enum.sharedInstitutionTypeEnum
       },
-      formItemProps: { rules: rules.sharedData.sharedInstitutionType }
+      formItemProps: {
+        rules: rules.sharedData.sharedInstitutionType
+      }
     },
     {
       title: '共有组织机构注册地址',
       dataIndex: 'sharedInstitutionAddress',
-      formItemProps: { rules: rules.sharedData.sharedInstitutionAddress },
-      fieldProps: {
+      formItemProps: {
         normalize: normalizeText,
+        rules: rules.sharedData.sharedInstitutionAddress
+      },
+      fieldProps: {
         maxLength: 100,
         showCount: true
       }

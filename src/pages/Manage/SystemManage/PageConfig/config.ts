@@ -1,5 +1,6 @@
 import { uuid } from '@/utils/common'
 import { previewFile } from '@/utils/files'
+import SysConfigApi from '@/api/system'
 
 // 设置上传文件参数-转换为字符串
 const uploadTransform = (value: any[]) => {
@@ -150,22 +151,20 @@ export const submitTransform = (value: any, systemConfigId: string) => {
 }
 
 // 转换回显的登记指南数据
-const setRegGuideList = (systemConfig: any[]) => {
+const setRegGuideList = async (systemConfig: any[]) => {
   // 先取过滤结果再排序：按 registGuide-0 → registGuide-5 升序
   const regGuides = (
-    systemConfig?.filter(
-      (item) => item.mark === 'registGuide' && item.keyName.indexOf('-') !== -1
-    ) || []
+    systemConfig?.filter((item) => item.mark === 'registGuide') || []
   ).sort(
     (a, b) => Number(a.keyName.split('-')[1]) - Number(b.keyName.split('-')[1])
   )
-  return (
-    regGuides?.map((item) => {
+  return Promise.all(
+    regGuides?.map(async (item) => {
       const data = JSON.parse(item.value)
       return {
         keyName: item.keyName,
         ...data,
-        icon: setUploadFileList(data.icon)
+        icon: await setUploadImgList(data.icon)
       }
     }) || []
   )
@@ -174,9 +173,7 @@ const setRegGuideList = (systemConfig: any[]) => {
 const setQuestionList = (systemConfig: any[]) => {
   // 先取过滤结果再排序：按 question-0 → question-5 升序
   const questions = (
-    systemConfig?.filter(
-      (item) => item.mark === 'question' && item.keyName.indexOf('-') !== -1
-    ) || []
+    systemConfig?.filter((item) => item.mark === 'question') || []
   ).sort(
     (a, b) => Number(a.keyName.split('-')[1]) - Number(b.keyName.split('-')[1])
   )
@@ -197,7 +194,7 @@ export const extractFormData = async (systemConfig: any[]) => {
     params[item.keyName] = item.value
   })
   // 提取登记指南数据
-  const regGuideList = setRegGuideList(systemConfig)
+  const regGuideList = await setRegGuideList(systemConfig)
   // 提取用户指南数据
   const questionList = setQuestionList(systemConfig)
   // 登记设置模版数据
@@ -226,5 +223,28 @@ export const extractFormData = async (systemConfig: any[]) => {
     userGuider: setUploadFileList(params.userGuider),
     questionList,
     ...regTempFile
+  }
+}
+
+// 删除登记指南配置项
+export const onDelete = async (row: any) => {
+  const { keyName } = row
+  if (!keyName) {
+    return Promise.resolve(true)
+  } else {
+    return new Promise((resolve, reject) => {
+      SysConfigApi.deleteSystemConfig({
+        keyName
+      })
+        .then(({ code, data }) => {
+          if (code === 20000 && data) {
+            resolve(true)
+          }
+          reject(false)
+        })
+        .catch(() => {
+          reject(false)
+        })
+    })
   }
 }

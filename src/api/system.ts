@@ -26,7 +26,7 @@ class SystemApi {
   static updateSystemConfig: RequestFn<any, any>
 
   // 删除单个配置项
-  @Delete('systemConfig/delByKeyName')
+  @Delete('systemConfig/delByKeyName', { paramsAsQuery: true })
   static deleteSystemConfig: RequestFn<{ keyName: string }, any>
 }
 

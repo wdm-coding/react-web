@@ -18,6 +18,14 @@ const PortalConfig = ({ setUploadCount, uploadOnlyId }: PortalConfigProps) => {
           maxLength: 20,
           showCount: true
         }}
+        rules={[
+          {
+            required: true,
+            type: 'string',
+            message: '请输入平台标题',
+            whitespace: true
+          }
+        ]}
       />
       <ProFormText
         label='门户首页标题'
@@ -26,6 +34,14 @@ const PortalConfig = ({ setUploadCount, uploadOnlyId }: PortalConfigProps) => {
           maxLength: 50,
           showCount: true
         }}
+        rules={[
+          {
+            required: true,
+            type: 'string',
+            message: '请输入门户首页标题',
+            whitespace: true
+          }
+        ]}
       />
       <ProFormSwitch
         label='门户展示登记机构'
@@ -89,6 +105,12 @@ const PortalConfig = ({ setUploadCount, uploadOnlyId }: PortalConfigProps) => {
         label='首页banner图'
         name='homeBanner'
         max={1}
+        rules={[
+          {
+            required: true,
+            message: '请上传首页banner图'
+          }
+        ]}
         extra={
           <div style={{ paddingTop: 10 }}>
             图片只能为jpg、jpeg、png
