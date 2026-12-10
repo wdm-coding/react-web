@@ -44,4 +44,6 @@ export interface EditableSectionProps {
   form: FormInstance<FormValues>
   editableKeys: Key[]
   onEditableKeysChange: (keys: Key[]) => void
+  /** 是否管理员，影响表格可编辑状态 */
+  isAdmin: boolean
 }

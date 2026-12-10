@@ -1,17 +1,21 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Button, ConfigProvider, Popconfirm } from 'antd'
 import {
   ProTable,
   type ActionType,
   type ProColumns
 } from '@ant-design/pro-components'
+import { useNavigate } from 'react-router-dom'
 import PageContainer from '@/layouts/ManageLayout/PageContainer'
 import ImplementOrgApi, {
   type ImplementOrgDisclosure
 } from '@/api/annualDisclosure/implementOrg'
-import DetailDrawer from './modules/DetailDrawer'
-import FormDrawer from './modules/FormDrawer'
 import styles from './index.module.scss'
+
+/** 实施机构信息维护页路由（新增 / 修改共用） */
+const FORM_PATH = '/manage/annualDisclosure/implementOrgForm'
+/** 实施机构信息详情页路由 */
+const DETAIL_PATH = '/manage/annualDisclosure/implementOrgDetail'
 
 /** 表格展示行（按已授权运营机构展开） */
 interface ImplementOrgRow {
@@ -67,21 +71,18 @@ const flattenRows = (list: ImplementOrgDisclosure[]): ImplementOrgRow[] => {
 
 const ImplementOrg = () => {
   const actionRef = useRef<ActionType>(null)
-  const [detailOpen, setDetailOpen] = useState(false)
-  const [detailId, setDetailId] = useState<string>()
-  const [formOpen, setFormOpen] = useState(false)
-  const [formRecord, setFormRecord] = useState<ImplementOrgDisclosure | null>(
-    null
-  )
+  const navigate = useNavigate()
 
   // 查询实施机构列表
   const fetchList = async (params: any) => {
     const { current = 1, authorizedTime } = params
+    const hasValidTimeRange =
+      authorizedTime?.length === 2 && authorizedTime[0] && authorizedTime[1]
     const query = {
       type: 1,
       pageNum: current,
       pageSize: 10,
-      ...(authorizedTime?.length === 2
+      ...(hasValidTimeRange
         ? {
             operateBeginDate: authorizedTime[0],
             operateEndDate: authorizedTime[1]
@@ -103,22 +104,24 @@ const ImplementOrg = () => {
       if (res?.code === 20000) {
         window.$message.success('删除成功')
         actionRef.current?.reload()
+      } else {
+        window.$message.error(res?.msg ?? '删除失败')
       }
     } catch {
       // 错误提示由响应拦截器统一处理
     }
   }
 
-  // 打开详情抽屉
+  // 跳转详情页
   const handleDetail = (row: ImplementOrgRow) => {
-    setDetailId(row.id)
-    setDetailOpen(true)
+    if (!row.id) return
+    navigate(`${DETAIL_PATH}/${row.id}`)
   }
 
-  // 打开新增/修改抽屉
+  // 跳转新增/修改页
   const handleForm = (row?: ImplementOrgRow) => {
-    setFormRecord(row ? { id: row.id, editable: row.editable } : null)
-    setFormOpen(true)
+    if (row && !row.id) return
+    navigate(row ? `${FORM_PATH}?id=${row.id}` : FORM_PATH)
   }
 
   const columns: ProColumns<ImplementOrgRow>[] = [
@@ -259,17 +262,6 @@ const ImplementOrg = () => {
           </ConfigProvider>
         </div>
       </div>
-      <DetailDrawer
-        open={detailOpen}
-        id={detailId}
-        onClose={() => setDetailOpen(false)}
-      />
-      <FormDrawer
-        open={formOpen}
-        record={formRecord}
-        onClose={() => setFormOpen(false)}
-        onSuccess={() => actionRef.current?.reload()}
-      />
     </PageContainer>
   )
 }

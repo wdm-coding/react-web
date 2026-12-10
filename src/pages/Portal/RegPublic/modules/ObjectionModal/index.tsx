@@ -124,7 +124,6 @@ const ObjectionModal = ({ open, record, onCancel, onSubmit }: Props) => {
       confirmLoading={submitting}
       okButtonProps={{ danger: true, disabled: uploading }}
       cancelButtonProps={{ disabled: submitting }}
-      maskClosable={!submitting}
       closable={!submitting}
       onOk={handleOk}
       onCancel={onCancel}

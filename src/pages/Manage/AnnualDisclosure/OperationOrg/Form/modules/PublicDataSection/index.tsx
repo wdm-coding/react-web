@@ -14,7 +14,7 @@ import { REGISTER_STATUS_OPTIONS } from '@/dict'
 import {
   PRODUCT_SERVICE_METHOD_OPTIONS,
   PRODUCT_SERVICE_TYPE_OPTIONS
-} from '../../../../../constants'
+} from '@/pages/Manage/AnnualDisclosure/constants'
 import type { BasicPublicRow, EditableSectionProps } from '../../types'
 import styles from '../../index.module.scss'
 
@@ -43,7 +43,8 @@ const PublicDataSection = ({
   recordId,
   editableKeys,
   onEditableKeysChange,
-  onRemoveBasic
+  onRemoveBasic,
+  isAdmin
 }: PublicDataSectionProps) => {
   const getList = (): BasicPublicRow[] =>
     form.getFieldValue('basicPublicList') ?? []
@@ -233,29 +234,31 @@ const PublicDataSection = ({
       title: '操作',
       valueType: 'option',
       width: 140,
-      // 普通展示态：仅已保存的行展示「编辑」「删除」
-      render: (_, row) =>
-        row.isSaved
-          ? [
-              <Button
-                key='edit'
-                type='link'
-                size='small'
-                onClick={() => handleEdit(row)}
-              >
-                编辑
-              </Button>,
-              <Button
-                key='delete'
-                type='link'
-                size='small'
-                danger
-                onClick={() => handleDelete(row)}
-              >
-                删除
-              </Button>
-            ]
-          : null
+      // 非管理员不展示自定义操作列
+      render: isAdmin
+        ? (_, row) =>
+            row.isSaved
+              ? [
+                  <Button
+                    key='edit'
+                    type='link'
+                    size='small'
+                    onClick={() => handleEdit(row)}
+                  >
+                    编辑
+                  </Button>,
+                  <Button
+                    key='delete'
+                    type='link'
+                    size='small'
+                    danger
+                    onClick={() => handleDelete(row)}
+                  >
+                    删除
+                  </Button>
+                ]
+              : null
+        : undefined
     }
   ]
 
@@ -381,41 +384,49 @@ const PublicDataSection = ({
           columns={columns}
           scroll={{ x: 1120 }}
           pagination={false}
-          editable={{
-            type: 'multiple',
-            editableKeys,
-            onChange: onEditableKeysChange,
-            onSave: async (_, row) => handleSave(row),
-            actionRender: (row) => [
-              <Button
-                key='save'
-                type='link'
-                size='small'
-                onClick={() => handleSave(row)}
-              >
-                保存
-              </Button>,
-              <Button
-                key='cancel'
-                type='link'
-                size='small'
-                onClick={() => handleCancel(row)}
-              >
-                取消
-              </Button>
-            ]
-          }}
-          recordCreatorProps={{
-            position: 'bottom',
-            record: () => ({
-              key: createRowKey(),
-              institutionName: '',
-              registerStatus: undefined,
-              dataRegistName: '',
-              confirmNo: '',
-              operationTerm: []
-            })
-          }}
+          editable={
+            isAdmin
+              ? {
+                  type: 'multiple',
+                  editableKeys,
+                  onChange: onEditableKeysChange,
+                  onSave: async (_, row) => handleSave(row),
+                  actionRender: (row) => [
+                    <Button
+                      key='save'
+                      type='link'
+                      size='small'
+                      onClick={() => handleSave(row)}
+                    >
+                      保存
+                    </Button>,
+                    <Button
+                      key='cancel'
+                      type='link'
+                      size='small'
+                      onClick={() => handleCancel(row)}
+                    >
+                      取消
+                    </Button>
+                  ]
+                }
+              : undefined
+          }
+          recordCreatorProps={
+            isAdmin
+              ? {
+                  position: 'bottom',
+                  record: () => ({
+                    key: createRowKey(),
+                    institutionName: '',
+                    registerStatus: undefined,
+                    dataRegistName: '',
+                    confirmNo: '',
+                    operationTerm: []
+                  })
+                }
+              : false
+          }
         />
       </ProForm.Item>
     </Card>

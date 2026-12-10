@@ -1,0 +1,110 @@
+.detailWrapper {
+  min-height: calc(100vh - 122px);
+  padding: 15px;
+  background-color: #f5f5f5;
+  box-sizing: border-box;
+}
+
+.section {
+  padding: 16px 20px 20px;
+  background-color: #fff;
+}
+
+.section + .section {
+  margin-top: 16px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.85);
+
+  &::before {
+    width: 3px;
+    height: 15px;
+    margin-right: 8px;
+    background-color: #1471ff;
+    content: '';
+  }
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  row-gap: 14px;
+}
+
+.fieldItem {
+  display: flex;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.fieldLabel {
+  flex: none;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.fieldValue {
+  min-width: 0;
+  color: rgba(0, 0, 0, 0.85);
+  word-break: break-all;
+}
+
+.table {
+  margin-top: 16px;
+
+  :global {
+    .ant-table {
+      font-size: 13px;
+    }
+
+    .ant-table-thead > tr > th {
+      padding: 10px 12px;
+      font-weight: 400;
+      color: rgba(0, 0, 0, 0.85);
+      background-color: #fafafa;
+      border-color: #f0f0f0;
+    }
+
+    .ant-table-tbody > tr > td {
+      padding: 10px 12px;
+      color: rgba(0, 0, 0, 0.85);
+      border-color: #f0f0f0;
+    }
+
+    .ant-table-pagination {
+      justify-content: flex-end;
+      margin: 16px 0 0;
+    }
+  }
+}
+
+/* 窄屏下收缩内边距，表格字号与内边距同步收缩 */
+@media (max-width: 900px) {
+  .detailWrapper {
+    padding: 12px;
+  }
+
+  .section {
+    padding: 12px 15px 16px;
+  }
+
+  .fieldGrid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .table {
+    :global {
+      .ant-table-thead > tr > th,
+      .ant-table-tbody > tr > td {
+        padding: 8px;
+      }
+    }
+  }
+}

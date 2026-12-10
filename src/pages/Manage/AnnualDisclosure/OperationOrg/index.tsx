@@ -1,18 +1,22 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Button, ConfigProvider, Popconfirm } from 'antd'
 import {
   ProTable,
   type ActionType,
   type ProColumns
 } from '@ant-design/pro-components'
+import { useNavigate } from 'react-router-dom'
 import PageContainer from '@/layouts/ManageLayout/PageContainer'
 import OperationOrgApi, {
   type OperationOrgDisclosure
 } from '@/api/annualDisclosure/operationOrg'
 import { PRODUCT_SERVICE_METHOD_OPTIONS } from '../constants'
-import DetailDrawer from './modules/DetailDrawer'
-import FormDrawer from './modules/FormDrawer'
 import styles from './index.module.scss'
+
+/** 运营机构信息维护页路由（新增 / 修改共用） */
+const FORM_PATH = '/manage/annualDisclosure/operationOrgForm'
+/** 运营机构信息详情页路由 */
+const DETAIL_PATH = '/manage/annualDisclosure/operationOrgDetail'
 
 const productServiceMethodValueEnum = Object.fromEntries(
   PRODUCT_SERVICE_METHOD_OPTIONS.map((item) => [item.value, item.label])
@@ -20,12 +24,7 @@ const productServiceMethodValueEnum = Object.fromEntries(
 
 const OperationOrg = () => {
   const actionRef = useRef<ActionType>(null)
-  const [detailOpen, setDetailOpen] = useState(false)
-  const [detailId, setDetailId] = useState<string>()
-  const [formOpen, setFormOpen] = useState(false)
-  const [formRecord, setFormRecord] = useState<OperationOrgDisclosure | null>(
-    null
-  )
+  const navigate = useNavigate()
 
   // 查询运营机构列表
   const fetchList = async (params: any) => {
@@ -58,22 +57,24 @@ const OperationOrg = () => {
       if (res?.code === 20000) {
         window.$message.success('删除成功')
         actionRef.current?.reload()
+      } else {
+        window.$message.error(res?.msg ?? '删除失败')
       }
     } catch {
       // 错误提示由响应拦截器统一处理
     }
   }
 
-  // 打开详情抽屉
+  // 跳转详情页
   const handleDetail = (row: OperationOrgDisclosure) => {
-    setDetailId(row.id)
-    setDetailOpen(true)
+    if (!row.id) return
+    navigate(`${DETAIL_PATH}/${row.id}`)
   }
 
-  // 打开新增/修改抽屉
+  // 跳转新增/修改页
   const handleForm = (row?: OperationOrgDisclosure) => {
-    setFormRecord(row ? { id: row.id, editable: row.editable } : null)
-    setFormOpen(true)
+    if (row && !row.id) return
+    navigate(row ? `${FORM_PATH}?id=${row.id}` : FORM_PATH)
   }
 
   const columns: ProColumns<OperationOrgDisclosure>[] = [
@@ -197,17 +198,6 @@ const OperationOrg = () => {
           </ConfigProvider>
         </div>
       </div>
-      <DetailDrawer
-        open={detailOpen}
-        id={detailId}
-        onClose={() => setDetailOpen(false)}
-      />
-      <FormDrawer
-        open={formOpen}
-        record={formRecord}
-        onClose={() => setFormOpen(false)}
-        onSuccess={() => actionRef.current?.reload()}
-      />
     </PageContainer>
   )
 }

@@ -20,7 +20,8 @@ const DepartSection = ({
   form,
   editableKeys,
   onEditableKeysChange,
-  onRemoveDepart
+  onRemoveDepart,
+  isAdmin
 }: DepartSectionProps) => {
   const getList = (): DepartRow[] =>
     form.getFieldValue('dataMngDepartList') ?? []
@@ -98,95 +99,113 @@ const DepartSection = ({
       title: '单位名称',
       dataIndex: 'unitName',
       key: 'unitName',
-      width: 320,
+      width: 260,
       fieldProps: { maxLength: 128, showCount: true }
     },
     {
       title: '联系人',
       dataIndex: 'contactName',
       key: 'contactName',
-      width: 240,
+      width: 200,
       fieldProps: { maxLength: 128, showCount: true }
     },
     {
       title: '联系电话',
       dataIndex: 'contactPhone',
       key: 'contactPhone',
-      width: 240,
+      width: 200,
       fieldProps: { maxLength: 128, showCount: true }
     },
     {
       title: '操作',
       valueType: 'option',
       width: 120,
-      // 普通展示态：仅已保存的行展示「编辑」「删除」
-      render: (_, row) =>
-        row.isSaved
-          ? [
-              <Button
-                key='edit'
-                type='link'
-                size='small'
-                onClick={() => handleEdit(row)}
-              >
-                编辑
-              </Button>,
-              <Button
-                key='delete'
-                type='link'
-                size='small'
-                danger
-                onClick={() => handleDelete(row)}
-              >
-                删除
-              </Button>
-            ]
-          : null
+      // 非管理员不展示自定义操作列
+      render: isAdmin
+        ? (_, row) =>
+            row.isSaved
+              ? [
+                  <Button
+                    key='edit'
+                    type='link'
+                    size='small'
+                    onClick={() => handleEdit(row)}
+                  >
+                    编辑
+                  </Button>,
+                  <Button
+                    key='delete'
+                    type='link'
+                    size='small'
+                    danger
+                    onClick={() => handleDelete(row)}
+                  >
+                    删除
+                  </Button>
+                ]
+              : null
+        : undefined
     }
   ]
 
   return (
     <Card size='small' title='数据管理部门信息区' className={styles.card}>
-      <ProForm.Item name='dataMngDepartList' wrapperCol={{ span: 24 }}>
+      <ProForm.Item
+        name='dataMngDepartList'
+        label={'\u00A0'}
+        colon={false}
+        className={styles.tableFormItem}
+        labelCol={{ span: 5 }}
+        wrapperCol={{ span: 19 }}
+      >
         <EditableProTable<DepartRow>
           name='dataMngDepartList'
           rowKey='key'
+          className={styles.departTable}
           columns={columns}
           scroll={{ x: 900 }}
           pagination={false}
-          editable={{
-            type: 'multiple',
-            editableKeys,
-            onChange: onEditableKeysChange,
-            onSave: async (_, row) => handleSave(row),
-            actionRender: (row) => [
-              <Button
-                key='save'
-                type='link'
-                size='small'
-                onClick={() => handleSave(row)}
-              >
-                保存
-              </Button>,
-              <Button
-                key='cancel'
-                type='link'
-                size='small'
-                onClick={() => handleCancel(row)}
-              >
-                取消
-              </Button>
-            ]
-          }}
-          recordCreatorProps={{
-            position: 'bottom',
-            record: () => ({
-              key: createRowKey(),
-              unitName: '',
-              contactName: '',
-              contactPhone: ''
-            })
-          }}
+          editable={
+            isAdmin
+              ? {
+                  type: 'multiple',
+                  editableKeys,
+                  onChange: onEditableKeysChange,
+                  onSave: async (_, row) => handleSave(row),
+                  actionRender: (row) => [
+                    <Button
+                      key='save'
+                      type='link'
+                      size='small'
+                      onClick={() => handleSave(row)}
+                    >
+                      保存
+                    </Button>,
+                    <Button
+                      key='cancel'
+                      type='link'
+                      size='small'
+                      onClick={() => handleCancel(row)}
+                    >
+                      取消
+                    </Button>
+                  ]
+                }
+              : undefined
+          }
+          recordCreatorProps={
+            isAdmin
+              ? {
+                  position: 'bottom',
+                  record: () => ({
+                    key: createRowKey(),
+                    unitName: '',
+                    contactName: '',
+                    contactPhone: ''
+                  })
+                }
+              : false
+          }
         />
       </ProForm.Item>
     </Card>

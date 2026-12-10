@@ -1,0 +1,78 @@
+/** 页面统一内边距容器 */
+.pageWrapper {
+  padding: 16px;
+}
+
+/** 三个 Card 区块之间的 16px 垂直间距 */
+.card + .card {
+  margin-top: 16px;
+}
+
+/** 底部操作栏 */
+.footer {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+/** Card 标题左侧蓝色竖杠 + 16px 字号 */
+.card {
+  :global(.ant-card-head-title) {
+    position: relative;
+    padding-left: 12px;
+    font-size: 16px;
+  }
+
+  :global(.ant-card-head-title::before) {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 14px;
+    background-color: #1471ff;
+    border-radius: 2px;
+  }
+}
+
+/** EditableProTable 去除多余帮助文本 */
+.editableTableNoHelp {
+  :global(.ant-form-item-extra),
+  :global(.ant-form-item-help) {
+    display: none;
+  }
+}
+
+/** 数据管理部门表格区 Form.Item —— 去除默认 margin-bottom */
+.tableFormItem {
+  margin-bottom: 0;
+}
+
+/** 数据管理部门表格：全宽虚线"添加一行"按钮 */
+.departTable {
+  :global(.ant-pro-table-alert) {
+    margin: 0;
+  }
+
+  :global(.ant-pro-table-record-creator) {
+    margin: 0;
+
+    .record-creator-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-style: dashed;
+      border-color: #d9d9d9;
+      color: #1471ff;
+
+      &:hover {
+        border-color: #1471ff;
+        color: #1471ff;
+      }
+    }
+  }
+}

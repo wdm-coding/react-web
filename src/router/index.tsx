@@ -342,11 +342,43 @@ export const list: RouterItem[] = [
             title: '运营机构信息管理'
           },
           {
+            path: 'operationOrgForm',
+            name: 'OperationOrgForm',
+            componentPath:
+              '/Manage/AnnualDisclosure/OperationOrg/Form/index.tsx',
+            icon: 'operation-org',
+            title: '运营机构信息维护'
+          },
+          {
+            path: 'operationOrgDetail/:detailId',
+            name: 'OperationOrgDetail',
+            componentPath:
+              '/Manage/AnnualDisclosure/OperationOrg/Detail/index.tsx',
+            icon: 'operation-org',
+            title: '运营机构信息详情'
+          },
+          {
             path: 'implementOrg',
             name: 'ImplementOrg',
             componentPath: '/Manage/AnnualDisclosure/ImplementOrg/index.tsx',
             icon: 'implement-org',
             title: '实施机构信息管理'
+          },
+          {
+            path: 'implementOrgForm',
+            name: 'ImplementOrgForm',
+            componentPath:
+              '/Manage/AnnualDisclosure/ImplementOrg/Form/index.tsx',
+            icon: 'implement-org',
+            title: '实施机构信息维护'
+          },
+          {
+            path: 'implementOrgDetail/:detailId',
+            name: 'ImplementOrgDetail',
+            componentPath:
+              '/Manage/AnnualDisclosure/ImplementOrg/Detail/index.tsx',
+            icon: 'implement-org',
+            title: '实施机构信息详情'
           }
         ]
       },

@@ -3,6 +3,7 @@ import type { FormInstance, RadioChangeEvent } from 'antd'
 import { ProFormRadio, ProFormText } from '@ant-design/pro-components'
 import { DISCLOSURE_INDICATOR_OPTIONS } from '@/dict'
 import type { FormValues } from '../../types'
+import styles from '../../index.module.scss'
 
 interface BasicInfoSectionProps {
   form: FormInstance<FormValues>
@@ -16,7 +17,7 @@ const BasicInfoSection = ({
   onIndicatorChange
 }: BasicInfoSectionProps) => {
   return (
-    <Card size='small' title='运营机构基础信息区'>
+    <Card size='small' title='运营机构基础信息区' className={styles.card}>
       <ProFormText
         label='运营机构名称'
         name='disclosureName'

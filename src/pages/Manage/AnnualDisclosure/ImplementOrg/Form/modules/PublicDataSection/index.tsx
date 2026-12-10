@@ -12,7 +12,7 @@ import {
 } from '@ant-design/pro-components'
 import ImplementOrgApi from '@/api/annualDisclosure/implementOrg'
 import { REGISTER_STATUS_OPTIONS } from '@/dict'
-import { GRANT_CODE_OPTIONS } from '../../../../../constants'
+import { GRANT_CODE_OPTIONS } from '@/pages/Manage/AnnualDisclosure/constants'
 import type { BasicPublicRow, EditableSectionProps } from '../../types'
 import styles from '../../index.module.scss'
 
@@ -60,7 +60,8 @@ const PublicDataSection = ({
   recordId,
   editableKeys,
   onEditableKeysChange,
-  onRemoveBasic
+  onRemoveBasic,
+  isAdmin
 }: PublicDataSectionProps) => {
   // 记录已触发过保存校验的行，仅该行展示错误态
   const [validatedRowKey, setValidatedRowKey] = useState<string>()
@@ -176,29 +177,31 @@ const PublicDataSection = ({
       title: '操作',
       valueType: 'option',
       width: 140,
-      // 普通展示态：仅已保存的行展示「编辑」「删除」
-      render: (_, row) =>
-        row.isSaved
-          ? [
-              <Button
-                key='edit'
-                type='link'
-                size='small'
-                onClick={() => handleEdit(row)}
-              >
-                编辑
-              </Button>,
-              <Button
-                key='delete'
-                type='link'
-                size='small'
-                danger
-                onClick={() => handleDelete(row)}
-              >
-                删除
-              </Button>
-            ]
-          : null
+      // 非管理员不展示自定义操作列
+      render: isAdmin
+        ? (_, row) =>
+            row.isSaved
+              ? [
+                  <Button
+                    key='edit'
+                    type='link'
+                    size='small'
+                    onClick={() => handleEdit(row)}
+                  >
+                    编辑
+                  </Button>,
+                  <Button
+                    key='delete'
+                    type='link'
+                    size='small'
+                    danger
+                    onClick={() => handleDelete(row)}
+                  >
+                    删除
+                  </Button>
+                ]
+              : null
+        : undefined
     }
   ]
 
@@ -297,40 +300,45 @@ const PublicDataSection = ({
           className={styles.editableTableNoHelp}
           scroll={{ x: 900 }}
           pagination={false}
-          editable={{
-            type: 'multiple',
-            editableKeys,
-            onChange: onEditableKeysChange,
-            onSave: async (_, row) => {
-              // 记录本行已触发校验，三个必填字段逐一校验
-              setValidatedRowKey(row.key)
-              const hasInvalidField = VALIDATE_FIELDS.some(
-                (field) => !isFieldValid(field, row)
-              )
-              if (hasInvalidField) return false
-              row.isSaved = true
-              // 归一化运营期限，避免 Dayjs 值携带时间部分
-              row.operationTerm = (row.operationTerm ?? []).map((item) =>
-                typeof item === 'string' ? item : item.format('YYYY-MM-DD')
-              )
-              return row
-            },
-            actionRender: (row, _config, defaultDoms) => [
-              defaultDoms.save,
-              <Button
-                key='cancel'
-                type='link'
-                size='small'
-                onClick={() => handleCancel(row)}
-              >
-                取消
-              </Button>
-            ]
-          }}
+          editable={
+            isAdmin
+              ? {
+                  type: 'multiple',
+                  editableKeys,
+                  onChange: onEditableKeysChange,
+                  onSave: async (_, row) => {
+                    // 记录本行已触发校验，三个必填字段逐一校验
+                    setValidatedRowKey(row.key)
+                    const hasInvalidField = VALIDATE_FIELDS.some(
+                      (field) => !isFieldValid(field, row)
+                    )
+                    if (hasInvalidField) return false
+                    row.isSaved = true
+                    // 归一化运营期限，避免 Dayjs 值携带时间部分
+                    row.operationTerm = (row.operationTerm ?? []).map((item) =>
+                      typeof item === 'string'
+                        ? item
+                        : item.format('YYYY-MM-DD')
+                    )
+                    return row
+                  },
+                  actionRender: (row, _config, defaultDoms) => [
+                    defaultDoms.save,
+                    <Button
+                      key='cancel'
+                      type='link'
+                      size='small'
+                      onClick={() => handleCancel(row)}
+                    >
+                      取消
+                    </Button>
+                  ]
+                }
+              : undefined
+          }
           recordCreatorProps={
-            hasAnyRow
-              ? false
-              : {
+            isAdmin && !hasAnyRow
+              ? {
                   position: 'bottom',
                   record: () => ({
                     key: createRowKey(),
@@ -339,6 +347,7 @@ const PublicDataSection = ({
                     operationTerm: []
                   })
                 }
+              : false
           }
         />
       </ProForm.Item>

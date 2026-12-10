@@ -1,36 +1,36 @@
 import { useEffect, useState } from 'react'
 import type { Key } from 'react'
-import { App, Button, Drawer, Form, Spin } from 'antd'
+import { App, Button, Form, Spin } from 'antd'
 import type { RadioChangeEvent } from 'antd'
 import { ProForm, ProFormDependency } from '@ant-design/pro-components'
 import type { Dayjs } from 'dayjs'
-import OperationOrgApi, {
-  type OperationOrgDisclosure,
-  type OperationOrgSaveParams
-} from '@/api/annualDisclosure/operationOrg'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import PageContainer from '@/layouts/ManageLayout/PageContainer'
+import ImplementOrgApi, {
+  type ImplementOrgSaveParams
+} from '@/api/annualDisclosure/implementOrg'
 import useAuth from '@/hooks/useAuth'
-import { PRODUCT_SERVICE_METHOD_MAP } from '../../../constants'
 import BasicInfoSection from './modules/BasicInfoSection'
 import PublicDataSection from './modules/PublicDataSection'
 import DepartSection from './modules/DepartSection'
 import type { BasicPublicRow, DepartRow, FormValues } from './types'
 import styles from './index.module.scss'
 
-interface FormDrawerProps {
-  open: boolean
-  /** 为空表示新增 */
-  record: OperationOrgDisclosure | null
-  onClose: () => void
-  onSuccess: () => void
-}
+/** 实施机构信息管理列表路由 */
+const LIST_PATH = '/manage/annualDisclosure/implementOrg'
 
 const formatDate = (value?: string | Dayjs) =>
   !value ? '' : typeof value === 'string' ? value : value.format('YYYY-MM-DD')
 
-const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
+/** 实施机构信息维护页（新增 / 修改共用） */
+const ImplementOrgForm = () => {
   const [form] = Form.useForm<FormValues>()
   const { modal } = App.useApp()
   const { isAdmin } = useAuth()
+  const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  /** 为空表示新增 */
+  const recordId = searchParams.get('id') ?? undefined
   const [loading, setLoading] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [editableKeys, setEditableKeys] = useState<Key[]>([])
@@ -42,26 +42,30 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
   const [removedBasic, setRemovedBasic] = useState<BasicPublicRow[]>([])
   const [removedDepart, setRemovedDepart] = useState<DepartRow[]>([])
 
-  // 打开抽屉时加载数据（新增加载基础信息，修改加载详情）
+  // 进入页面时加载详情（修改场景）
   useEffect(() => {
-    if (!open) return
     let ignore = false
     form.resetFields()
     setEditableKeys([])
     setRemovedBasic([])
     setRemovedDepart([])
-    setLoading(true)
-    if (!record?.id) {
-      OperationOrgApi.getBasicInfo({ id: 2 })
+    if (!recordId) {
+      form.setFieldValue('disclosureIndicator', '1')
+      setLoading(true)
+      // 新增加载当前用户机构基础信息，回填名称与统一社会信用代码
+      ImplementOrgApi.getBasicInfo({ id: 1 })
         .then((res) => {
           if (ignore || res?.code !== 20000 || !res.data) return
-          form.setFieldsValue({
-            disclosureName: res.data.disclosureName,
-            disclosureCode: res.data.disclosureCode,
-            address: res.data.address,
-            email: res.data.email,
-            telephone: res.data.telephone
-          })
+          const values: Partial<FormValues> = {}
+          if (res.data.disclosureName) {
+            values.disclosureName = res.data.disclosureName
+          }
+          if (res.data.disclosureCode) {
+            values.disclosureCode = res.data.disclosureCode
+          }
+          form.setFieldsValue(values)
+          // 触发已填充字段的校验，同步表单校验状态
+          form.validateFields(Object.keys(values)).catch(() => {})
         })
         .catch(() => {
           // 错误提示由响应拦截器统一处理
@@ -73,7 +77,8 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
         ignore = true
       }
     }
-    OperationOrgApi.getDetail({ id: record.id })
+    setLoading(true)
+    ImplementOrgApi.getDetail({ id: recordId })
       .then((res) => {
         if (ignore || res?.code !== 20000 || !res.data) return
         const detail = res.data
@@ -93,23 +98,14 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
               : undefined
           values.resourceName = detail.resourceName
           values.confirmNo = detail.confirmNo
-          values.productServiceMethodCode =
-            detail.productServiceMethodCode || detail.grantCode
-          values.productServiceMethod = detail.productServiceMethod
-          values.sceneCode = detail.sceneCode
-          values.scene = detail.scene
+          values.grantCodeList = detail.grantCodeList
           values.pricing = detail.pricing
           values.basicPublicList = (detail.basicPublicList ?? []).map(
             (item, index) => ({
               key: item.id || `basic-${index}`,
               id: item.id,
               institutionName: item.institutionName,
-              registerStatus:
-                item.registerStatus != null
-                  ? String(item.registerStatus)
-                  : undefined,
-              dataRegistName: item.dataRegistName,
-              confirmNo: item.confirmNo,
+              institutionCode: item.institutionCode,
               operationTerm: [
                 item.operateBeginDate || '',
                 item.operateEndDate || ''
@@ -139,7 +135,7 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
     return () => {
       ignore = true
     }
-  }, [open, record?.id, form])
+  }, [recordId, form])
 
   // 指标披露切换为否时二次确认并清空披露数据
   const handleIndicatorChange = (event: RadioChangeEvent) => {
@@ -155,10 +151,7 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
           registerStatus: undefined,
           resourceName: undefined,
           confirmNo: undefined,
-          productServiceMethodCode: undefined,
-          productServiceMethod: undefined,
-          sceneCode: undefined,
-          scene: undefined,
+          grantCodeList: undefined,
           pricing: undefined,
           basicPublicList: [],
           dataMngDepartList: []
@@ -171,16 +164,20 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
     })
   }
 
-  const handleClose = () => {
+  // 重置表单：恢复初始值并清除校验状态
+  const handleReset = () => {
     form.resetFields()
-    onClose()
+    setEditableKeys([])
+    setRemovedBasic([])
+    setRemovedDepart([])
   }
 
+  // 提交表单：处理表单数据并调用保存接口
   const handleFinish = async (values: FormValues) => {
     const indicator = Number(values.disclosureIndicator)
-    const payload: OperationOrgSaveParams = {
-      ...(record?.id ? { id: record.id } : {}),
-      type: 2,
+    const payload: ImplementOrgSaveParams = {
+      ...(recordId ? { id: recordId } : {}),
+      type: 1,
       disclosureName: values.disclosureName?.trim() || '',
       disclosureCode: values.disclosureCode?.trim() || undefined,
       address: values.address?.trim() || '',
@@ -193,36 +190,39 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
       payload.resourceName = values.resourceName?.trim()
       payload.confirmNo =
         values.registerStatus === '1' ? values.confirmNo?.trim() : undefined
-      payload.productServiceMethodCode = values.productServiceMethodCode
-      payload.productServiceMethod =
-        values.productServiceMethodCode === 'OTHER'
-          ? values.productServiceMethod?.trim()
-          : PRODUCT_SERVICE_METHOD_MAP[values.productServiceMethodCode ?? '']
-      payload.sceneCode = values.sceneCode
-      payload.scene = values.scene?.trim()
+      payload.grantCodeList = values.grantCodeList
       payload.pricing = values.pricing?.trim()
+      // 去重：优先取 values 中存在的 id，过滤 removedBasic / removedDepart 里重叠的项
+      const basicSavedIds = new Set(
+        (values.basicPublicList ?? []).map((r) => r.id).filter(Boolean)
+      )
+      const removedBasicClean = removedBasic.filter(
+        (r) => r.id && !basicSavedIds.has(r.id)
+      )
       payload.basicPublicList = [
         ...(values.basicPublicList ?? []).map((row) => ({
           ...(row.id ? { id: row.id } : {}),
           deleted: 0,
           institutionName: row.institutionName || '',
-          registerStatus: row.registerStatus,
-          dataRegistName: row.dataRegistName || '',
-          confirmNo: row.confirmNo || '',
+          institutionCode: row.institutionCode || '',
           operateBeginDate: formatDate(row.operationTerm?.[0]),
           operateEndDate: formatDate(row.operationTerm?.[1])
         })),
-        ...removedBasic.map((row) => ({
+        ...removedBasicClean.map((row) => ({
           ...(row.id ? { id: row.id } : {}),
           deleted: 1,
           institutionName: row.institutionName || '',
-          registerStatus: row.registerStatus,
-          dataRegistName: row.dataRegistName || '',
-          confirmNo: row.confirmNo || '',
+          institutionCode: row.institutionCode || '',
           operateBeginDate: formatDate(row.operationTerm?.[0]),
           operateEndDate: formatDate(row.operationTerm?.[1])
         }))
       ]
+      const departSavedIds = new Set(
+        (values.dataMngDepartList ?? []).map((r) => r.id).filter(Boolean)
+      )
+      const removedDepartClean = removedDepart.filter(
+        (r) => r.id && !departSavedIds.has(r.id)
+      )
       payload.dataMngDepartList = [
         ...(values.dataMngDepartList ?? []).map((row) => ({
           ...(row.id ? { id: row.id } : {}),
@@ -231,7 +231,7 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
           contactName: row.contactName || '',
           contactPhone: row.contactPhone || ''
         })),
-        ...removedDepart.map((row) => ({
+        ...removedDepartClean.map((row) => ({
           ...(row.id ? { id: row.id } : {}),
           deleted: 1,
           unitName: row.unitName || '',
@@ -242,15 +242,16 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
     }
     setSubmitting(true)
     try {
-      if (record?.id) {
-        await OperationOrgApi.update(payload)
+      if (recordId) {
+        await ImplementOrgApi.update(payload)
         window.$message.success('修改成功')
       } else {
-        await OperationOrgApi.save(payload)
+        await ImplementOrgApi.save(payload)
         window.$message.success('添加成功')
       }
-      handleClose()
-      onSuccess()
+      form.resetFields()
+      // 返回列表页，列表重新挂载后自动刷新数据
+      navigate(LIST_PATH)
     } catch {
       // 错误提示由响应拦截器统一处理
     } finally {
@@ -259,72 +260,72 @@ const FormDrawer = ({ open, record, onClose, onSuccess }: FormDrawerProps) => {
   }
 
   return (
-    <Drawer
-      title='信息维护'
-      open={open}
-      size={1200}
-      closable={false}
-      mask={{ closable: false }}
-      styles={{ body: { paddingBottom: 80 } }}
-      onClose={handleClose}
-      footer={
+    <PageContainer title='信息维护'>
+      <div className={styles.pageWrapper}>
+        <Spin spinning={loading}>
+          <ProForm<FormValues>
+            form={form}
+            layout='horizontal'
+            labelCol={{ span: 5 }}
+            wrapperCol={{ span: 16 }}
+            initialValues={{ disclosureIndicator: '1' }}
+            submitter={false}
+            disabled={!isAdmin}
+            onFinish={handleFinish}
+            dateFormatter={(value) => value.format('YYYY-MM-DD')}
+          >
+            <BasicInfoSection
+              form={form}
+              isAdmin={isAdmin}
+              onIndicatorChange={handleIndicatorChange}
+            />
+            <ProFormDependency name={['disclosureIndicator']}>
+              {({ disclosureIndicator }) =>
+                disclosureIndicator === '1' ? (
+                  <>
+                    <PublicDataSection
+                      form={form}
+                      recordId={recordId}
+                      editableKeys={editableKeys}
+                      onEditableKeysChange={handleEditableKeysChange}
+                      onRemoveBasic={(row) =>
+                        setRemovedBasic((prev) => [...prev, row])
+                      }
+                      isAdmin={isAdmin}
+                    />
+                    <DepartSection
+                      form={form}
+                      editableKeys={editableKeys}
+                      onEditableKeysChange={handleEditableKeysChange}
+                      onRemoveDepart={(row) =>
+                        setRemovedDepart((prev) => [...prev, row])
+                      }
+                      isAdmin={isAdmin}
+                    />
+                  </>
+                ) : null
+              }
+            </ProFormDependency>
+          </ProForm>
+        </Spin>
         <div className={styles.footer}>
-          <Button onClick={handleClose}>取消</Button>
+          {!recordId && (
+            <Button disabled={!isAdmin} onClick={handleReset}>
+              重置
+            </Button>
+          )}
           <Button
             type='primary'
+            disabled={!isAdmin}
             loading={submitting}
             onClick={() => form.submit()}
           >
             保存
           </Button>
         </div>
-      }
-    >
-      <Spin spinning={loading}>
-        <ProForm<FormValues>
-          form={form}
-          layout='horizontal'
-          labelCol={{ span: 5 }}
-          wrapperCol={{ span: 16 }}
-          initialValues={{ disclosureIndicator: '1' }}
-          submitter={false}
-          onFinish={handleFinish}
-          dateFormatter={(value) => value.format('YYYY-MM-DD')}
-        >
-          <BasicInfoSection
-            form={form}
-            isAdmin={isAdmin}
-            onIndicatorChange={handleIndicatorChange}
-          />
-          <ProFormDependency name={['disclosureIndicator']}>
-            {({ disclosureIndicator }) =>
-              disclosureIndicator === '1' ? (
-                <>
-                  <PublicDataSection
-                    form={form}
-                    recordId={record?.id}
-                    editableKeys={editableKeys}
-                    onEditableKeysChange={handleEditableKeysChange}
-                    onRemoveBasic={(row) =>
-                      setRemovedBasic((prev) => [...prev, row])
-                    }
-                  />
-                  <DepartSection
-                    form={form}
-                    editableKeys={editableKeys}
-                    onEditableKeysChange={handleEditableKeysChange}
-                    onRemoveDepart={(row) =>
-                      setRemovedDepart((prev) => [...prev, row])
-                    }
-                  />
-                </>
-              ) : null
-            }
-          </ProFormDependency>
-        </ProForm>
-      </Spin>
-    </Drawer>
+      </div>
+    </PageContainer>
   )
 }
 
-export default FormDrawer
+export default ImplementOrgForm

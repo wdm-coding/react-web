@@ -2,7 +2,7 @@ import type { Key } from 'react'
 import type { Dayjs } from 'dayjs'
 import type { FormInstance } from 'antd'
 
-/** 实施机构信息表单行 */
+/** 已授权的公共数据资源信息表单行 */
 export interface BasicPublicRow {
   key: string
   id?: string
@@ -54,4 +54,6 @@ export interface EditableSectionProps {
   form: FormInstance<FormValues>
   editableKeys: Key[]
   onEditableKeysChange: (keys: Key[]) => void
+  /** 是否管理员，影响表格可编辑状态 */
+  isAdmin: boolean
 }
