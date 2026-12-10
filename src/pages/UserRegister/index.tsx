@@ -8,7 +8,7 @@ import { Tabs } from 'antd'
 
 const UserRegister = () => {
   const navigate = useNavigate()
-  const { siteName } = useModal('global')
+  const { platformTitle } = useModal('system')
   const [regType, setRegType] = useState<'subject' | 'person'>('subject')
   const onChange = (key: 'subject' | 'person') => {
     setRegType(key)
@@ -16,7 +16,7 @@ const UserRegister = () => {
   return (
     <div className={styles.userRegisterWrapper}>
       {/* 顶部标题 */}
-      <h1 className={styles.title}>{siteName}</h1>
+      <h1 className={styles.title}>{platformTitle}</h1>
       {/* 注册卡片 */}
       <div className={styles.registerCard}>
         <div className={styles.tabs}>

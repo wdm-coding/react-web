@@ -191,18 +191,18 @@ const Question: React.FC<PortalConfigProps> = ({
         name='userGuider'
         extra={
           <div style={{ paddingTop: 10 }}>
-            支持上传xlsx、xls、docx、doc格式，文件大小不能超过50M，最多支持上传1个
+            支持上传pdf、docx、doc格式，文件大小不能超过50M，最多支持上传1个
           </div>
         }
         fieldProps={{
           ...useCustomUpload({
-            accept: ['.xlsx', '.xls', '.docx', '.doc'],
+            accept: ['.pdf', '.docx', '.doc'],
             maxCount: 1,
             maxSizeMB: 50,
             setUploadCount,
             extraParams: {
               dataRegistCode: uploadOnlyId,
-              field: 'infoSecurityAssessReport'
+              field: 'userGuider'
             }
           })
         }}

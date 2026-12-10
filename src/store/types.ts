@@ -2,7 +2,6 @@
 import type { ReactNode } from 'react'
 
 export interface GlobalSlice {
-  siteName: string // 站点名称
   env: 'test' | 'prod' | 'dev' // 环境 测试/生产/开发
   loginType: 'local' | 'third' // 登录类型 本地/第三方登录
   authModal: {

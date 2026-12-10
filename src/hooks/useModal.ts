@@ -56,7 +56,6 @@ const sliceSelectors: {
     menuPermission
   }),
   global: ({
-    siteName,
     env,
     storage,
     authModal,
@@ -70,7 +69,6 @@ const sliceSelectors: {
     menuCurrentKey,
     setMenuCurrentKey
   }) => ({
-    siteName,
     env,
     loginType,
     storage,

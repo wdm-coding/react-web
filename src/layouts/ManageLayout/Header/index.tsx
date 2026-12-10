@@ -9,7 +9,7 @@ import ManageHomeApi from '@/api/manageHome'
 import Icon from '@/components/Icon'
 
 const ManageHeader = () => {
-  const { siteName } = useModal('global')
+  const { platformTitle } = useModal('system')
   const { userInfo, useLogout } = useModal('user')
   const navigate = useNavigate()
   const { data: isExistNotice } = useRequest(ManageHomeApi.existNotice)
@@ -29,7 +29,7 @@ const ManageHeader = () => {
     <div className={styles.manageHeaderWrapper}>
       {/* logo */}
       <div className={styles.logoSpace}>
-        <span>{siteName}</span>
+        <span>{platformTitle}</span>
         <Tag
           color='#108ee9'
           style={{ fontSize: 12, marginLeft: 10, padding: '5px 10px' }}

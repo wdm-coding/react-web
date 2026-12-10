@@ -16,7 +16,8 @@ interface HeaderProps {
 
 const Header = ({ isFixed = false, isScroll = false }: HeaderProps) => {
   const { isLoggedIn } = useAuth()
-  const { siteName, env } = useModal('global')
+  const { platformTitle } = useModal('system')
+  const { env } = useModal('global')
   const { userInfo, useLogout } = useModal('user')
   const navigate = useNavigate()
   const [registerData, setRegisterData] = useState<{
@@ -93,7 +94,7 @@ const Header = ({ isFixed = false, isScroll = false }: HeaderProps) => {
     >
       {/* logo */}
       <div className={styles.logoSpace}>
-        <span>{siteName}</span>
+        <span>{platformTitle}</span>
       </div>
       {/* 导航菜单 */}
       <div className={styles.navMenuContainer}>

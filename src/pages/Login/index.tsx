@@ -36,7 +36,8 @@ const Login = () => {
   const [loginMethod, setLoginMethod] = useState<'subject' | 'personal'>(
     'subject'
   )
-  const { siteName, env } = useModal('global')
+  const { platformTitle } = useModal('system')
+  const { env } = useModal('global')
   const [modalOpen, setModalOpen] = useState(false)
   const [tokenCookie, setTokenCookie] = useState('')
   const { userLogin } = useModal('user')
@@ -99,7 +100,7 @@ const Login = () => {
   return (
     <div className={styles.loginWrapper}>
       {/* 顶部标题 */}
-      <h1 className={styles.title}>{siteName}</h1>
+      <h1 className={styles.title}>{platformTitle}</h1>
       {/* 登录卡片 */}
       <div className={styles.loginCard}>
         <h2 className={styles.welcome}>欢迎登录</h2>
