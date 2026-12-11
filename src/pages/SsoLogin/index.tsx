@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import useModal from '@/hooks/useModal'
 import { useNavigate } from 'react-router-dom'
+import { Spin } from 'antd'
 const SsoLogin = () => {
   const navigate = useNavigate()
   const { userLogin } = useModal('user')
@@ -18,10 +19,6 @@ const SsoLogin = () => {
   useEffect(() => {
     thirdLogin(authCode)
   }, [authCode])
-  return (
-    <div>
-      <h1>SsoLogin</h1>
-    </div>
-  )
+  return <Spin spinning={true} style={{ height: '100vh' }}></Spin>
 }
 export default SsoLogin

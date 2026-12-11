@@ -63,6 +63,8 @@ const Login = () => {
       console.log('账号密码-登录失败', error)
     }
   }
+
+  // token登录成功后，设置cookie
   const handleOk = async () => {
     setModalOpen(false)
     setTokenCookie(tokenCookie)
@@ -72,12 +74,14 @@ const Login = () => {
     document.cookie = `hasToken=hasToken; expires=${date}; path=/`
     window.location.reload()
   }
+  // token登录取消后，清除cookie
   const handleCancel = () => {
     setModalOpen(false)
     setTokenCookie('')
     document.cookie = 'token=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'
     document.cookie = 'hasToken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'
   }
+  // token登录成功后，跳转到首页
   const tokenLogin = async () => {
     const cookie = document.cookie
     if (cookie.indexOf('hasToken=hasToken') !== -1) {
@@ -131,8 +135,8 @@ const Login = () => {
           onFinish={onFinish}
           autoComplete='off'
           initialValues={{
-            username: '91620000MA74W8AH20', // 620122199412121212  91620000MA74W8AH21
-            password: 'Admin123#$' // Admin123#$  Wdm-shumei0620
+            username: '', //91620000MA74W8AH20 620122199412121212  91620000MA74W8AH21
+            password: '' //Admin123#$ Admin123#$  Wdm-shumei0620
           }}
           submitter={false}
         >
@@ -203,6 +207,8 @@ const Login = () => {
           返回上一页
         </div>
       </div>
+
+      {/*开发环境展示 token登录弹窗 */}
       {env === 'dev' && (
         <>
           <div className={styles.tokenLogin} onClick={() => setModalOpen(true)}>

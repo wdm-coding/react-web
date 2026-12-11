@@ -50,12 +50,13 @@ const Header = ({ isFixed = false, isScroll = false }: HeaderProps) => {
   const thirdLogin = async () => {
     const { code, data } = await AuthApi.getThirdLoginUrl()
     if (code === 20000 && data?.loginAfter) {
-      if (env === 'dev') {
-        window.location.href =
-          ' /register-client/ssoLogin?authCode=' + '0620000000620'
-      } else {
-        window.location.href = data?.loginAfter
-      }
+      window.location.href = data?.loginAfter
+      // if (env === 'dev') {
+      //   window.location.href =
+      //     ' /register-client/ssoLogin?authCode=' + '0620000000620'
+      // } else {
+      //   window.location.href = data?.loginAfter
+      // }
     }
   }
   // 下拉菜单点击事件
