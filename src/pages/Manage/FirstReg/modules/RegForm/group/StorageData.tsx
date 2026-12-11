@@ -66,98 +66,96 @@ const StorageData: React.FC<StorageDataProps> = ({
           </Row>
         </Checkbox.Group>
       </ProForm.Item>
-      <ProFormDependency
-        name={[
-          'productionMethod',
-          'dataStructure',
-          'dataProvisionFormat',
-          'storageMethod'
-        ]}
-      >
-        {({
-          productionMethod,
-          dataStructure,
-          dataProvisionFormat,
-          storageMethod
-        }) => (
-          <>
-            {productionMethod?.includes('6') ? (
-              <ProFormText
-                name='productionOtherMethod'
-                label='其他数据产生方式说明'
-                normalize={normalizeText}
-                tooltip={tooltips.productionOtherMethod}
-                rules={rules.storageData.productionOtherMethod}
-                fieldProps={{
-                  maxLength: 100,
-                  showCount: true
-                }}
-              />
-            ) : null}
-            <ProFormRadio.Group
-              tooltip={tooltips.dataStructure}
-              name='dataStructure'
-              label='数据结构'
-              rules={rules.storageData.dataStructure}
-              options={dataStructureEnum}
+      <ProFormDependency name={['productionMethod']}>
+        {({ productionMethod }) =>
+          productionMethod?.includes('6') ? (
+            <ProFormText
+              name='productionOtherMethod'
+              label='其他数据产生方式说明'
+              normalize={normalizeText}
+              tooltip={tooltips.productionOtherMethod}
+              rules={rules.storageData.productionOtherMethod}
+              fieldProps={{
+                maxLength: 100,
+                showCount: true
+              }}
             />
-            {dataStructure === '4' ? (
-              <ProFormText
-                name='dataOtherStructure'
-                label='其他数据结构'
-                normalize={normalizeText}
-                tooltip={tooltips.dataOtherStructure}
-                rules={rules.storageData.dataOtherStructure}
-                fieldProps={{
-                  maxLength: 100,
-                  showCount: true
-                }}
-              />
-            ) : null}
-            <ProFormSelect
-              name='dataProvisionFormat'
-              label='数据提供格式'
-              tooltip={tooltips.dataProvisionFormat}
-              rules={rules.storageData.dataProvisionFormat}
-              options={dataProvisionFormatEnum}
-              placeholder='请选择数据提供格式'
+          ) : null
+        }
+      </ProFormDependency>
+      <ProFormRadio.Group
+        tooltip={tooltips.dataStructure}
+        name='dataStructure'
+        label='数据结构'
+        rules={rules.storageData.dataStructure}
+        options={dataStructureEnum}
+      />
+      <ProFormDependency name={['dataStructure']}>
+        {({ dataStructure }) =>
+          dataStructure === '4' ? (
+            <ProFormText
+              name='dataOtherStructure'
+              label='其他数据结构'
+              normalize={normalizeText}
+              tooltip={tooltips.dataOtherStructure}
+              rules={rules.storageData.dataOtherStructure}
+              fieldProps={{
+                maxLength: 100,
+                showCount: true
+              }}
             />
-            {dataProvisionFormat === '5' ? (
-              <ProFormText
-                name='dataProvisionOtherFormat'
-                label='其他数据提供格式'
-                normalize={normalizeText}
-                tooltip={tooltips.dataProvisionOtherFormat}
-                rules={rules.storageData.dataProvisionOtherFormat}
-                fieldProps={{
-                  maxLength: 100,
-                  showCount: true
-                }}
-              />
-            ) : null}
-            <ProFormSelect
-              name='storageMethod'
-              label='数据存储方式'
-              tooltip={tooltips.storageMethod}
-              rules={rules.storageData.storageMethod}
-              options={storageMethodEnum}
-              placeholder='请选择数据存储方式'
+          ) : null
+        }
+      </ProFormDependency>
+      <ProFormSelect
+        name='dataProvisionFormat'
+        label='数据提供格式'
+        tooltip={tooltips.dataProvisionFormat}
+        rules={rules.storageData.dataProvisionFormat}
+        options={dataProvisionFormatEnum}
+        placeholder='请选择数据提供格式'
+      />
+      <ProFormDependency name={['dataProvisionFormat']}>
+        {({ dataProvisionFormat }) =>
+          dataProvisionFormat === '5' ? (
+            <ProFormText
+              name='dataProvisionOtherFormat'
+              label='其他数据提供格式'
+              normalize={normalizeText}
+              tooltip={tooltips.dataProvisionOtherFormat}
+              rules={rules.storageData.dataProvisionOtherFormat}
+              fieldProps={{
+                maxLength: 100,
+                showCount: true
+              }}
             />
-            {storageMethod === '7' ? (
-              <ProFormText
-                name='storageOtherMethod'
-                label='其他数据存储方式'
-                normalize={normalizeText}
-                tooltip={tooltips.storageOtherMethod}
-                rules={rules.storageData.storageOtherMethod}
-                fieldProps={{
-                  maxLength: 100,
-                  showCount: true
-                }}
-              />
-            ) : null}
-          </>
-        )}
+          ) : null
+        }
+      </ProFormDependency>
+      <ProFormSelect
+        name='storageMethod'
+        label='数据存储方式'
+        tooltip={tooltips.storageMethod}
+        rules={rules.storageData.storageMethod}
+        options={storageMethodEnum}
+        placeholder='请选择数据存储方式'
+      />
+      <ProFormDependency name={['storageMethod']}>
+        {({ storageMethod }) =>
+          storageMethod === '7' ? (
+            <ProFormText
+              name='storageOtherMethod'
+              label='其他数据存储方式'
+              normalize={normalizeText}
+              tooltip={tooltips.storageOtherMethod}
+              rules={rules.storageData.storageOtherMethod}
+              fieldProps={{
+                maxLength: 100,
+                showCount: true
+              }}
+            />
+          ) : null
+        }
       </ProFormDependency>
       <ProFormText
         label='数据存储量(初始)'
@@ -234,18 +232,8 @@ const StorageData: React.FC<StorageDataProps> = ({
         rules={rules.storageData.sensitiveInformation}
         options={whetherEnum}
       />
-      <ProFormDependency
-        name={[
-          'sensitiveInformation',
-          'desensitizationSituation',
-          'desensitizationMethod'
-        ]}
-      >
-        {({
-          sensitiveInformation,
-          desensitizationSituation,
-          desensitizationMethod
-        }) =>
+      <ProFormDependency name={['sensitiveInformation']}>
+        {({ sensitiveInformation }) =>
           sensitiveInformation === '1' ? (
             <>
               <ProFormSelect
@@ -273,29 +261,37 @@ const StorageData: React.FC<StorageDataProps> = ({
                 rules={rules.storageData.desensitizationSituation}
                 options={whetherEnum}
               />
-              {desensitizationSituation === '1' ? (
-                <ProFormSelect
-                  name='desensitizationMethod'
-                  label='脱敏方式'
-                  tooltip={tooltips.desensitizationMethod}
-                  rules={rules.storageData.desensitizationMethod}
-                  options={desensitizationMethodEnum}
-                  placeholder='请选择脱敏方式'
-                />
-              ) : null}
-              {desensitizationMethod === '7' ? (
-                <ProFormText
-                  name='desensitizationOtherMethod'
-                  label='其他脱敏方式'
-                  normalize={normalizeText}
-                  tooltip={tooltips.desensitizationOtherMethod}
-                  rules={rules.storageData.desensitizationOtherMethod}
-                  fieldProps={{
-                    maxLength: 100,
-                    showCount: true
-                  }}
-                />
-              ) : null}
+              <ProFormDependency name={['desensitizationSituation']}>
+                {({ desensitizationSituation }) =>
+                  desensitizationSituation === '1' ? (
+                    <ProFormSelect
+                      name='desensitizationMethod'
+                      label='脱敏方式'
+                      tooltip={tooltips.desensitizationMethod}
+                      rules={rules.storageData.desensitizationMethod}
+                      options={desensitizationMethodEnum}
+                      placeholder='请选择脱敏方式'
+                    />
+                  ) : null
+                }
+              </ProFormDependency>
+              <ProFormDependency name={['desensitizationMethod']}>
+                {({ desensitizationMethod }) =>
+                  desensitizationMethod === '7' ? (
+                    <ProFormText
+                      name='desensitizationOtherMethod'
+                      label='其他脱敏方式'
+                      normalize={normalizeText}
+                      tooltip={tooltips.desensitizationOtherMethod}
+                      rules={rules.storageData.desensitizationOtherMethod}
+                      fieldProps={{
+                        maxLength: 100,
+                        showCount: true
+                      }}
+                    />
+                  ) : null
+                }
+              </ProFormDependency>
             </>
           ) : null
         }

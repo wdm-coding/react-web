@@ -286,20 +286,8 @@ const BaseData: React.FC<BaseDataProps> = ({
         rules={rules.baseData.dataRegistType}
         options={dataRegistTypeEnum}
       />
-      <ProFormDependency
-        name={[
-          'dataRegistType',
-          'authOperationStatus',
-          'authResourceDevelop',
-          'dataProductAndServicesType'
-        ]}
-      >
-        {({
-          dataRegistType,
-          authOperationStatus,
-          authResourceDevelop,
-          dataProductAndServicesType
-        }) =>
+      <ProFormDependency name={['dataRegistType']}>
+        {({ dataRegistType }) =>
           dataRegistType === '1' ? (
             <>
               <ProFormDateRangePicker
@@ -319,39 +307,43 @@ const BaseData: React.FC<BaseDataProps> = ({
                   multiple: true
                 }}
               />
-              {authOperationStatus === '1' ? (
-                <>
-                  <ProFormText
-                    tooltip={tooltips.authOperatEntityName}
-                    name='authOperatEntityName'
-                    label='运营机构名称'
-                    rules={rules.baseData.authOperatEntityName}
-                    normalize={normalizeText}
-                    fieldProps={{
-                      maxLength: 50,
-                      showCount: true
-                    }}
-                  />
-                  <ProFormText
-                    tooltip={tooltips.authOperatEntityCode}
-                    name='authOperatEntityCode'
-                    label='运营机构代码'
-                    normalize={normalizeText}
-                    rules={rules.baseData.authOperatEntityCode}
-                    fieldProps={{
-                      maxLength: 20,
-                      showCount: true
-                    }}
-                  />
-                  <ProFormDateRangePicker
-                    tooltip={tooltips.authOperatTimeRange}
-                    name='authOperatTimeRange'
-                    label='授权运营时间'
-                    rules={rules.baseData.authOperatTimeRange}
-                    normalize={dateRangeFormat}
-                  />
-                </>
-              ) : null}
+              <ProFormDependency name={['authOperationStatus']}>
+                {({ authOperationStatus }) =>
+                  authOperationStatus === '1' ? (
+                    <>
+                      <ProFormText
+                        tooltip={tooltips.authOperatEntityName}
+                        name='authOperatEntityName'
+                        label='运营机构名称'
+                        rules={rules.baseData.authOperatEntityName}
+                        normalize={normalizeText}
+                        fieldProps={{
+                          maxLength: 50,
+                          showCount: true
+                        }}
+                      />
+                      <ProFormText
+                        tooltip={tooltips.authOperatEntityCode}
+                        name='authOperatEntityCode'
+                        label='运营机构代码'
+                        normalize={normalizeText}
+                        rules={rules.baseData.authOperatEntityCode}
+                        fieldProps={{
+                          maxLength: 20,
+                          showCount: true
+                        }}
+                      />
+                      <ProFormDateRangePicker
+                        tooltip={tooltips.authOperatTimeRange}
+                        name='authOperatTimeRange'
+                        label='授权运营时间'
+                        rules={rules.baseData.authOperatTimeRange}
+                        normalize={dateRangeFormat}
+                      />
+                    </>
+                  ) : null
+                }
+              </ProFormDependency>
             </>
           ) : (
             <>
@@ -362,18 +354,22 @@ const BaseData: React.FC<BaseDataProps> = ({
                 options={dataProductAndServicesTypeEnum}
                 rules={rules.baseData.dataProductAndServicesType}
               />
-              {dataProductAndServicesType === '11' ? (
-                <ProFormText
-                  name='dataProductsAndServicesOtherType'
-                  label='其他数据产品或服务类型'
-                  rules={rules.baseData.dataProductsAndServicesOtherType}
-                  normalize={normalizeText}
-                  fieldProps={{
-                    maxLength: 100,
-                    showCount: true
-                  }}
-                />
-              ) : null}
+              <ProFormDependency name={['dataProductAndServicesType']}>
+                {({ dataProductAndServicesType }) =>
+                  dataProductAndServicesType === '11' ? (
+                    <ProFormText
+                      name='dataProductsAndServicesOtherType'
+                      label='其他数据产品或服务类型'
+                      rules={rules.baseData.dataProductsAndServicesOtherType}
+                      normalize={normalizeText}
+                      fieldProps={{
+                        maxLength: 100,
+                        showCount: true
+                      }}
+                    />
+                  ) : null
+                }
+              </ProFormDependency>
               <ProFormRadio.Group
                 tooltip={tooltips.authResourceDevelop}
                 name='authResourceDevelop'
@@ -381,34 +377,38 @@ const BaseData: React.FC<BaseDataProps> = ({
                 options={whetherEnum}
                 rules={rules.baseData.authResourceDevelop}
               />
-              {authResourceDevelop === '1' ? (
-                <ProForm.Item
-                  name='authOperatList'
-                  label='被授权资源信息'
-                  rules={rules.baseData.authOperatList}
-                >
-                  <EditableProTable<authOperatItem>
-                    rowKey='id'
-                    columns={authOperatColumns}
-                    scroll={{ x: 480 }}
-                    toolBarRender={false}
-                    className='editableProTable'
-                    recordCreatorProps={{
-                      position: 'bottom',
-                      newRecordType: 'dataSource',
-                      record: () => ({
-                        id: uuid()
-                      }),
-                      creatorButtonText: '新增一行'
-                    }}
-                    editable={{
-                      type: 'multiple',
-                      editableKeys: authOperatEditableKeys,
-                      onChange: setAuthOperatEditableKeys
-                    }}
-                  />
-                </ProForm.Item>
-              ) : null}
+              <ProFormDependency name={['authResourceDevelop']}>
+                {({ authResourceDevelop }) =>
+                  authResourceDevelop === '1' ? (
+                    <ProForm.Item
+                      name='authOperatList'
+                      label='被授权资源信息'
+                      rules={rules.baseData.authOperatList}
+                    >
+                      <EditableProTable<authOperatItem>
+                        rowKey='id'
+                        columns={authOperatColumns}
+                        scroll={{ x: 480 }}
+                        toolBarRender={false}
+                        className='editableProTable'
+                        recordCreatorProps={{
+                          position: 'bottom',
+                          newRecordType: 'dataSource',
+                          record: () => ({
+                            id: uuid()
+                          }),
+                          creatorButtonText: '新增一行'
+                        }}
+                        editable={{
+                          type: 'multiple',
+                          editableKeys: authOperatEditableKeys,
+                          onChange: setAuthOperatEditableKeys
+                        }}
+                      />
+                    </ProForm.Item>
+                  ) : null
+                }
+              </ProFormDependency>
               {/* 产品和服务详情 */}
               <ProFormUploadButton
                 title='上传'
