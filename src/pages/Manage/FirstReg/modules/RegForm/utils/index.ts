@@ -455,7 +455,7 @@ export const submitTransform = (
       supplement: submitData.supplement || '',
       proofMaterials: submitData.proofMaterials || '',
       applyForProof: submitData.applyForProof || '',
-      ohterProofMaterials: submitData.otherProofMaterials || '',
+      otherProofMaterials: submitData.otherProofMaterials || '',
       dataRegistId: submitData.dataRegistId || '',
       personage
     }

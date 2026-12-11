@@ -95,7 +95,7 @@ const UpdateReason: React.FC<DataSourceProps> = ({
             setUploadCount,
             extraParams: {
               dataRegistCode: uploadOnlyId,
-              field: 'proofMaterials'
+              field: 'applyForProof'
             }
           })
         }}
@@ -119,7 +119,7 @@ const UpdateReason: React.FC<DataSourceProps> = ({
               setUploadCount,
               extraParams: {
                 dataRegistCode: uploadOnlyId,
-                field: 'proofMaterials'
+                field: 'otherProofMaterials'
               }
             })
           }}

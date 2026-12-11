@@ -7,6 +7,7 @@ import {
 import { downloadFile } from '@/utils/files'
 import { previewImage } from '@/components/ImagePreview'
 import { uuid } from '@/utils/common'
+import { Upload } from 'antd'
 interface Props {
   fieldName?: string // 上传文件的字段名
   maxCount?: number // 最大上传文件数量
@@ -46,8 +47,10 @@ const useCustomUpload = ({
     try {
       setUploadCount?.((prev) => prev + 1)
       const { code, data } = await uploadApi(formData)
-      if (code === 20000) {
+      if (code === 20000 && data?.resultUrl) {
         onSuccess?.(data?.resultUrl)
+      } else {
+        onError?.(data?.message || '上传失败')
       }
     } catch (err: any) {
       onError?.(err)
@@ -58,16 +61,16 @@ const useCustomUpload = ({
   const beforeUpload = (file: File) => {
     if (maxSizeMB && file.size > maxSizeMB * 1024 * 1024) {
       window.$message.error(`文件大小不能超过${maxSizeMB}MB`)
-      return false
+      return Upload.LIST_IGNORE
     }
     const fileType = file.name.split('.').pop()
     if (!fileType) {
       window.$message.error(`文件类型不存在`)
-      return false
+      return Upload.LIST_IGNORE
     }
     if (accept.length && !accept.includes('.' + fileType)) {
       window.$message.error(`文件类型必须是${accept.join('、')}`)
-      return false
+      return Upload.LIST_IGNORE
     }
     return !manual
   }

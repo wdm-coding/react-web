@@ -70,8 +70,9 @@ export const rules = {
     ],
     authOperatList: [{ required: true, message: '请输入被授权资源信息' }],
     dataRegistName2: [{ required: true, message: '请输入被授权登记数据名称' }],
-    dataRegistCode2: [
-      { required: true, message: '请输入被授权数据登记编码' },
+    dataRegistCode2: [{ required: true, message: '请输入被授权数据登记编码' }],
+    authOperatTimeRange2: [
+      { required: true, message: '请输入被授权运营时间' },
       {
         validator: (_, value) => {
           if (!value || !Array.isArray(value) || value.length !== 2) {
@@ -85,7 +86,6 @@ export const rules = {
         }
       }
     ],
-    authOperatTimeRange2: [{ required: true, message: '请输入被授权运营时间' }],
     productAndServiceDetails: [
       { required: true, message: '请上传产品和服务详情' }
     ],

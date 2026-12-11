@@ -225,6 +225,7 @@ const useIndusTree = () => {
     setTreeData(newData)
   }
   return {
+    originalIndustryTree: industryTree,
     industryTreeData: treeData,
     createTreeData,
     industryName: levelTwo?.node?.name || '',

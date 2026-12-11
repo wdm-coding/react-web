@@ -30,6 +30,7 @@ import {
 } from '@/pages/Manage/Enum'
 import { normalizeText, dateRangeFormat } from '@/utils/common'
 import { downloadFile } from '@/utils/files'
+import { useRequest } from '@/hooks/useRequest.ts'
 interface BaseDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
@@ -43,6 +44,7 @@ const BaseData: React.FC<BaseDataProps> = ({
   const { detail, setExtraParams } = useContext(FormContext)
   const formIns = Form.useFormInstance()
   const {
+    originalIndustryTree,
     industryTreeData,
     createTreeData,
     industryName,
@@ -131,24 +133,7 @@ const BaseData: React.FC<BaseDataProps> = ({
     }
   ]
 
-  // 授权运营情况改变时
-  const authOperationStatusChange = (value: string) => {
-    if (value === '1') {
-      formIns?.setFieldsValue({
-        authOperatEntityName: '丝绸之路信息港股份有限公司',
-        authOperatEntityCode: '91620100MA73UAR56E',
-        authOperatTimeRange: ['2026-11-17', '2028-04-16']
-      })
-      return
-    }
-    formIns?.setFieldsValue({
-      authOperatEntityName: '',
-      authOperatEntityCode: '',
-      authOperatTimeRange: []
-    })
-  }
-
-  // 行业分类改变时
+  // 选择行业后 - 设置源数据可选列表
   const industryChange = (value: any[]) => {
     if (value.length > 0) {
       createTreeData(value)
@@ -157,32 +142,43 @@ const BaseData: React.FC<BaseDataProps> = ({
     }
   }
 
-  // 覆盖地区改变时
+  // 覆盖地区改变时-设置登记机构名称与覆盖区域名称
+  const { run: fetchOrgByArea } = useRequest(CommonApi.getOrgByArea, {
+    manual: true,
+    debounceWait: 300,
+    onSuccess: (res) => {
+      if (res?.code === 20000) {
+        formIns?.setFieldValue('orgArea', res?.data?.organizationName || '')
+      }
+    }
+  })
   const coverageAreaChange = async (value: any[], selectedOptions: any[]) => {
     const pathName = selectedOptions.map((item) => item.name).join('')
     formIns?.setFieldValue('coverageAreaName', pathName || '')
-    const { code, data } = await CommonApi.getOrgByArea({
-      areaPath: value.join(',')
-    })
-    if (code === 20000) {
-      formIns?.setFieldValue('orgArea', data?.organizationName || '')
+    if (!value?.length) {
+      formIns?.setFieldValue('orgArea', '')
+      return
     }
+    fetchOrgByArea({ areaPath: value.join(',') })
   }
 
-  // 行业分类改变时
+  // 从useIndusTree设置行业名称
   useEffect(() => {
     formIns?.setFieldValue('industryName', industryName || '')
   }, [industryName])
-  // 行业分类改变时
+
+  // 从useIndusTree设置行业列表 - 提交表单的参数industryList
   useEffect(() => {
     setExtraParams({ industryList })
   }, [industryList])
+
+  // 详情回显设置源数据可选列表
   useEffect(() => {
-    if (detail?.industryList?.length) {
+    if (detail?.industryList?.length && originalIndustryTree?.length) {
       const ids = getLastLevelIndustryIds(detail?.industryList)
       createTreeData(ids)
     }
-  }, [detail])
+  }, [detail?.industryList, originalIndustryTree])
   return (
     <>
       <ProFormCascader
@@ -320,8 +316,7 @@ const BaseData: React.FC<BaseDataProps> = ({
                 options={authOperationStatusEnum}
                 rules={rules.baseData.authOperationStatus}
                 fieldProps={{
-                  multiple: true,
-                  onChange: (e) => authOperationStatusChange(e.target.value)
+                  multiple: true
                 }}
               />
               {authOperationStatus === '1' ? (

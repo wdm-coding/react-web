@@ -79,7 +79,7 @@ const ShareData: React.FC<ShareDataProps> = ({
       className: 'uploadColumn',
       // 只读态展示文件名，避免直接显示存储路径
       render: (_, row: any) =>
-        row?.sharedInstitutionAuthorization?.[0]?.response.split('/').pop() ||
+        row?.sharedInstitutionAuthorization?.[0]?.response?.split('/').pop() ||
         '-',
       formItemRender: () => (
         <TableUpload

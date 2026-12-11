@@ -20,6 +20,12 @@ export const useRequest = <T>(
             message,
             data: result
           }
+        } else {
+          return {
+            code,
+            message,
+            data: null
+          }
         }
       },
       {
