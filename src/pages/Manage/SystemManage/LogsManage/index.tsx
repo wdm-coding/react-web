@@ -165,11 +165,12 @@ const LogsManage = () => {
       dataIndex: 'contentDetail',
       key: 'contentDetail',
       width: 320,
-      ellipsis: true,
       fieldProps: { placeholder: '请输入' },
       render: (_, row) => (
         <Popover content={row.contentDetails || '-'} trigger='hover'>
-          {row.contentDetails || '-'}
+          <span className={styles.contentDetail}>
+            {row.contentDetails || '-'}
+          </span>
         </Popover>
       )
     },
