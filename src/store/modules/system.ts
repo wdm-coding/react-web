@@ -7,26 +7,30 @@ const createSystemSlice: StateCreator<
   [['zustand/persist', unknown], ['zustand/immer', never]],
   [],
   SystemSlice
-> = (set, get) => ({
-  doorTitle: '',
-  platformTitle: '',
-  // 获取系统配置（门户标题、平台标题），已缓存时跳过请求
+> = (set) => ({
+  doorTitle: null,
+  platformTitle: null,
+  favicon: null,
   fetchSystemConfig: async () => {
-    const { doorTitle, platformTitle } = get()
-    if (doorTitle && platformTitle) return
-    const res = await SystemApi.getSystemConfig({ pageSize: 999 })
-    if (res?.code !== 20000) return
-    const configMap = (res.data?.content || []).reduce<Record<string, string>>(
-      (map, item) => {
-        if (item.keyName) map[item.keyName] = item.value
-        return map
-      },
-      {}
-    )
-    set((state) => {
-      state.doorTitle = configMap.doorTitle || state.doorTitle
-      state.platformTitle = configMap.platformTitle || state.platformTitle
-    })
+    const { code, data } = await SystemApi.getSystemConfig({ pageSize: 999 })
+    if (code === 20000 && data?.content?.length) {
+      const configMap = (data?.content || [])
+        .filter(
+          (item) => item.mark !== 'registGuide' && item.mark !== 'question'
+        )
+        .map((item) => ({
+          [item.keyName]: item.value
+        }))
+        .reduce((acc, cur) => {
+          Object.assign(acc, cur)
+          return acc
+        }, {})
+      set((state) => {
+        state.doorTitle = configMap?.doorTitle
+        state.platformTitle = configMap?.platformTitle
+        state.favicon = configMap?.platformLabelIcon
+      })
+    }
   }
 })
 

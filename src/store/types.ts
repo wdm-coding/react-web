@@ -69,8 +69,9 @@ export interface UserSlice {
 
 // 系统配置状态类型
 export interface SystemSlice {
-  doorTitle: string // 门户标题
-  platformTitle: string // 平台标题
+  doorTitle: string | null // 门户标题
+  platformTitle: string | null // 平台标题
+  favicon: string | null // 系统图标
   fetchSystemConfig: () => Promise<void> // 获取系统配置
 }
 

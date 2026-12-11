@@ -7,10 +7,11 @@ import ImagePreview from '@/components/ImagePreview'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import { useEffect } from 'react'
 import zhCN from 'antd/locale/zh_CN'
+import { previewFile } from './utils/files'
 
 function App() {
   const { checkLogin } = useModal('user')
-  const { fetchSystemConfig, platformTitle } = useModal('system')
+  const { fetchSystemConfig, platformTitle, favicon } = useModal('system')
   // 初始化检查登录状态
   useEffect(() => {
     checkLogin()
@@ -26,7 +27,14 @@ function App() {
     if (platformTitle) {
       document.title = platformTitle
     }
-  }, [platformTitle])
+    if (favicon) {
+      previewFile(favicon).then((src) => {
+        document.head
+          .querySelector('link[rel="icon"]')
+          ?.setAttribute('href', src as string)
+      })
+    }
+  }, [platformTitle, favicon])
 
   return (
     <ConfigProvider

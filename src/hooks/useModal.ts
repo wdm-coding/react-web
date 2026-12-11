@@ -87,9 +87,10 @@ const sliceSelectors: {
     previewOpen,
     setPreview
   }),
-  system: ({ doorTitle, platformTitle, fetchSystemConfig }) => ({
+  system: ({ doorTitle, platformTitle, favicon, fetchSystemConfig }) => ({
     doorTitle,
     platformTitle,
+    favicon,
     fetchSystemConfig
   })
 }
