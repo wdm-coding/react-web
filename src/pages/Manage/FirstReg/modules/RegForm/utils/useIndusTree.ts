@@ -209,7 +209,6 @@ const useIndusTree = () => {
     }
     // 获取到二级行业id，三级行业id
     const indKeys = getPathIdsFromLevel1(ids, getPath)
-    setTreeExpandedKeys(indKeys)
     const firstId = ids[0]?.value
     const path = getPath(firstId) || []
     const result = path.find((item) => item.level === 1)
@@ -224,6 +223,11 @@ const useIndusTree = () => {
     )
     setTreeData(newData)
   }
+
+  // 回显数据设置setTreeExpandedKeys(indKeys)
+  const fillExpandedKeys = (ids: any[]) => {
+    setTreeExpandedKeys(getPathIdsFromLevel1(ids, getPath))
+  }
   return {
     originalIndustryTree: industryTree,
     industryTreeData: treeData,
@@ -232,7 +236,8 @@ const useIndusTree = () => {
     industryList,
     getLastLevelIndustryIds,
     treeExpandedKeys,
-    setTreeExpandedKeys
+    setTreeExpandedKeys,
+    fillExpandedKeys
   }
 }
 
