@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "preview": "vite preview",
+    "preview:prod": "npx vite build --mode production && vite preview --mode production",
+    "preview:dev": "npx vite build --mode development && vite preview --mode development",
     "prepare": "husky"
   },
   "dependencies": {
