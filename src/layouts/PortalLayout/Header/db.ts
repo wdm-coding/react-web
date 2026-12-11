@@ -40,13 +40,13 @@ export const navMenus = [
 export const rightActions = [
   {
     label: '联系客服',
-    key: 'contact',
+    key: 'linkToCustomerService',
     type: 'button',
     show: 'all'
   },
   {
     label: '用户手册',
-    key: 'manual',
+    key: 'userGuider',
     type: 'button',
     show: 'all'
   },

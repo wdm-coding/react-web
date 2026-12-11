@@ -1,7 +1,8 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import SimpleBar from 'simplebar-react'
 import 'simplebar-react/dist/simplebar.min.css'
-import { ReactNode, useEffect, useRef } from 'react'
+import { ReactNode, Suspense, useEffect, useRef } from 'react'
+import { Spin } from 'antd'
 interface OutletPageProps {
   maxHeight?: string
   contentStyle?: React.CSSProperties
@@ -42,9 +43,17 @@ const OutletPage = ({
       style={{ maxHeight: maxHeight }}
       scrollableNodeProps={{ ref: scrollableNodeRef }}
     >
-      <div style={contentStyle}>
-        <Outlet />
-      </div>
+      <Suspense
+        fallback={
+          <div className='w-full h-[100vh] flex items-center justify-center'>
+            <Spin size='large' />
+          </div>
+        }
+      >
+        <div style={contentStyle}>
+          <Outlet />
+        </div>
+      </Suspense>
       {children}
     </SimpleBar>
   )

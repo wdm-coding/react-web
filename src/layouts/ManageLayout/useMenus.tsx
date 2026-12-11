@@ -15,17 +15,20 @@ const transformItems = (menus: any[]) => {
   })
 }
 
-const filterMenus = (menus: any[], accessMap: Record<string, boolean>) => {
-  return menus.filter((item: any) => {
-    // 先递归过滤子菜单，再判断自身权限，避免带 access 的节点跳过子级过滤
-    if (item.children && item.children.length > 0) {
-      item.children = filterMenus(item.children, accessMap)
-    }
-    if (item.access) {
-      return item.access.every((key: string) => accessMap[key])
-    }
-    return true
-  })
+const filterMenus = (
+  menus: any[],
+  accessMap: Record<string, boolean>
+): any[] => {
+  // 纯函数：返回新对象，避免修改 useMemo 源数据导致子菜单被永久清空
+  return menus
+    .map((item: any) =>
+      item.children?.length
+        ? { ...item, children: filterMenus(item.children, accessMap) }
+        : item
+    )
+    .filter((item: any) =>
+      item.access ? item.access.every((key: string) => accessMap[key]) : true
+    )
 }
 
 const useMenus = () => {
@@ -205,7 +208,7 @@ const useMenus = () => {
         ]
       }
     ],
-    [pendingCount, objectionCount]
+    [pendingCount, objectionCount, menuPermission]
   )
 
   const filterHasAccess = useMemo(

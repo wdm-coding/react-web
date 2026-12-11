@@ -338,7 +338,6 @@ export const list: RouterItem[] = [
             path: 'operationOrg',
             name: 'OperationOrg',
             componentPath: '/Manage/AnnualDisclosure/OperationOrg/index.tsx',
-            icon: 'operation-org',
             title: '运营机构信息管理'
           },
           {
@@ -346,7 +345,6 @@ export const list: RouterItem[] = [
             name: 'OperationOrgForm',
             componentPath:
               '/Manage/AnnualDisclosure/OperationOrg/Form/index.tsx',
-            icon: 'operation-org',
             title: '运营机构信息维护'
           },
           {
@@ -354,14 +352,12 @@ export const list: RouterItem[] = [
             name: 'OperationOrgDetail',
             componentPath:
               '/Manage/AnnualDisclosure/OperationOrg/Detail/index.tsx',
-            icon: 'operation-org',
             title: '运营机构信息详情'
           },
           {
             path: 'implementOrg',
             name: 'ImplementOrg',
             componentPath: '/Manage/AnnualDisclosure/ImplementOrg/index.tsx',
-            icon: 'implement-org',
             title: '实施机构信息管理'
           },
           {
@@ -369,7 +365,6 @@ export const list: RouterItem[] = [
             name: 'ImplementOrgForm',
             componentPath:
               '/Manage/AnnualDisclosure/ImplementOrg/Form/index.tsx',
-            icon: 'implement-org',
             title: '实施机构信息维护'
           },
           {
@@ -377,7 +372,6 @@ export const list: RouterItem[] = [
             name: 'ImplementOrgDetail',
             componentPath:
               '/Manage/AnnualDisclosure/ImplementOrg/Detail/index.tsx',
-            icon: 'implement-org',
             title: '实施机构信息详情'
           }
         ]

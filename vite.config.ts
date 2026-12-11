@@ -34,6 +34,29 @@ export default defineConfig(({ mode }) => {
         }
       }
     },
+    optimizeDeps: {
+      // dev 启动即预打包重依赖，避免懒加载路由首访时二次预打包触发整页 reload
+      include: [
+        'react',
+        'react-dom',
+        'react-router-dom',
+        'antd',
+        '@ant-design/icons',
+        '@ant-design/pro-components',
+        'ahooks',
+        'axios',
+        'dayjs',
+        'zustand',
+        'immer',
+        'classnames',
+        'simplebar-react',
+        'antd-style',
+        'antd-img-crop',
+        'jsencrypt',
+        'reflect-metadata',
+        'react-fast-marquee'
+      ]
+    },
     server: {
       open: true,
       // dev 启动时后台预热重模块的转换缓存，消除路由首次点击时的按需编译等待

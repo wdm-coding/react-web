@@ -24,16 +24,15 @@ const AppRouter = () => {
   const element = useRoutes(routes)
 
   return (
-    <Suspense fallback={<Fallback />}>
+    <Suspense
+      fallback={
+        <div className='w-full h-[100vh] flex items-center justify-center'>
+          <Spin size='large' />
+        </div>
+      }
+    >
       <AuthGuard>{element}</AuthGuard>
     </Suspense>
-  )
-}
-const Fallback = () => {
-  return (
-    <div className='w-full h-[100vh] flex items-center justify-center'>
-      <Spin size='large' />
-    </div>
   )
 }
 export default AppRouter

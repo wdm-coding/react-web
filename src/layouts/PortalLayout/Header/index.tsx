@@ -9,6 +9,8 @@ import useModal from '@/hooks/useModal'
 import useAuth from '@/hooks/useAuth'
 import { useEffect, useMemo, useState } from 'react'
 import AuthApi from '@/api/auth'
+import { downloadFile } from '@/utils/files'
+import CustomerService from './CustomerService'
 interface HeaderProps {
   isFixed?: boolean
   isScroll?: boolean
@@ -16,14 +18,15 @@ interface HeaderProps {
 
 const Header = ({ isFixed = false, isScroll = false }: HeaderProps) => {
   const { isLoggedIn } = useAuth()
-  const { platformTitle } = useModal('system')
-  const { env } = useModal('global')
+  const { platformTitle, userGuider } = useModal('system')
+  const { env, authModal } = useModal('global')
   const { userInfo, useLogout } = useModal('user')
   const navigate = useNavigate()
   const [registerData, setRegisterData] = useState<{
     naturalRegisterUrl: string
     corpRegisterUrl: string
   } | null>(null)
+  const [customerOpen, setCustomerOpen] = useState(false)
   const getRegister = async () => {
     const { code, data } = await AuthApi.getRegister()
     if (code === 20000) {
@@ -79,6 +82,16 @@ const Header = ({ isFixed = false, isScroll = false }: HeaderProps) => {
       case 'legalRegister':
         if (registerData?.corpRegisterUrl) {
           window.open(registerData.corpRegisterUrl, '_blank')
+        }
+        break
+      case 'linkToCustomerService':
+        setCustomerOpen(true)
+        break
+      case 'userGuider':
+        if (!isLoggedIn) {
+          authModal.open()
+        } else {
+          downloadFile(userGuider)
         }
         break
       default:
@@ -146,6 +159,10 @@ const Header = ({ isFixed = false, isScroll = false }: HeaderProps) => {
           }
         })}
       </div>
+      <CustomerService
+        open={customerOpen}
+        onClose={() => setCustomerOpen(false)}
+      />
     </div>
   )
 }
