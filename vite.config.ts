@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 import svgr from 'vite-plugin-svgr'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
-  console.log(env)
+  console.log('vite env', env)
   return {
     base: env.VITE_BASE_PATH,
     plugins: [

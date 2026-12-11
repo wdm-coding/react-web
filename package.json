@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "preview:prod": "npx vite build --mode production && vite preview --mode production",
     "preview:dev": "npx vite build --mode development && vite preview --mode development",
+    "preview:test": "npx vite build --mode test && vite preview --mode test",
     "prepare": "husky"
   },
   "dependencies": {
