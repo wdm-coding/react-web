@@ -11,6 +11,7 @@ const createSystemSlice: StateCreator<
   doorTitle: null,
   platformTitle: null,
   favicon: null,
+  userGuider: null,
   fetchSystemConfig: async () => {
     const { code, data } = await SystemApi.getSystemConfig({ pageSize: 999 })
     if (code === 20000 && data?.content?.length) {
@@ -25,10 +26,12 @@ const createSystemSlice: StateCreator<
           Object.assign(acc, cur)
           return acc
         }, {})
+      console.log(configMap)
       set((state) => {
         state.doorTitle = configMap?.doorTitle
         state.platformTitle = configMap?.platformTitle
         state.favicon = configMap?.platformLabelIcon
+        state.userGuider = configMap?.userGuider
       })
     }
   }
