@@ -2,3 +2,13 @@
   width: 100%;
   box-sizing: border-box;
 }
+
+/* 操作详情单行截断，tooltip 统一由 Popover 提供，避免与原生 title 重复 */
+.contentDetail {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
