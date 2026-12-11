@@ -51,7 +51,8 @@ const BaseData: React.FC<BaseDataProps> = ({
     industryList,
     getLastLevelIndustryIds,
     treeExpandedKeys,
-    setTreeExpandedKeys
+    setTreeExpandedKeys,
+    fillExpandedKeys
   } = useIndusTree()
   const [authOperatEditableKeys, setAuthOperatEditableKeys] = useState<any[]>(
     []
@@ -178,6 +179,7 @@ const BaseData: React.FC<BaseDataProps> = ({
     if (detail?.industryList?.length && originalIndustryTree?.length) {
       const ids = getLastLevelIndustryIds(detail?.industryList)
       createTreeData(ids)
+      fillExpandedKeys(ids)
     }
   }, [detail?.industryList, originalIndustryTree])
   return (

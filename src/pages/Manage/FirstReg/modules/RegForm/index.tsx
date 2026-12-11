@@ -349,7 +349,7 @@ const RegForm = ({
       </Spin>
       {/* 确认登记信息弹窗 */}
       <ConfirmInfo
-        values={formRef.current?.getFieldsValue()}
+        values={confirmOpen ? formRef.current?.getFieldsValue() : null}
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={onConfirm}
