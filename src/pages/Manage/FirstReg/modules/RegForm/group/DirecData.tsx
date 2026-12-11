@@ -7,13 +7,13 @@ import { rules } from '../config'
 import { basedDataDirectoryEnum } from '@/pages/Manage/Enum'
 
 import { downloadFile } from '@/utils/files'
-import useCustomUpload from '@/hooks/useCustomUpload'
+import useCustomUpload, { getFileName } from '@/hooks/useCustomUpload'
 import { Button } from 'antd'
 import { memo } from 'react'
 interface DirecDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
-  templateFiles?: any
+  templateFiles?: Record<string, string> | null
 }
 const DirecData: React.FC<DirecDataProps> = ({
   uploadOnlyId,
@@ -45,11 +45,11 @@ const DirecData: React.FC<DirecDataProps> = ({
                       <Button
                         type='link'
                         onClick={() =>
-                          downloadFile(templateFiles?.demandFile2017?.value)
+                          downloadFile(templateFiles?.demandFile2017)
                         }
                         style={{ marginLeft: 16 }}
                       >
-                        {templateFiles?.demandFile2017?.fileName || ''}
+                        {getFileName(templateFiles?.demandFile2017)}
                       </Button>
                     )}
                   {basedDataDirectory === '2' &&
@@ -57,22 +57,20 @@ const DirecData: React.FC<DirecDataProps> = ({
                       <Button
                         type='link'
                         onClick={() =>
-                          downloadFile(templateFiles?.demandFile2022?.value)
+                          downloadFile(templateFiles?.demandFile2022)
                         }
                         style={{ marginLeft: 16 }}
                       >
-                        {templateFiles?.demandFile2022?.fileName || ''}
+                        {getFileName(templateFiles?.demandFile2022)}
                       </Button>
                     )}
                   {basedDataDirectory === '3' && templateFiles?.demandFile && (
                     <Button
                       type='link'
-                      onClick={() =>
-                        downloadFile(templateFiles?.demandFile?.value)
-                      }
+                      onClick={() => downloadFile(templateFiles?.demandFile)}
                       style={{ marginLeft: 16 }}
                     >
-                      {templateFiles?.demandFile?.fileName || ''}
+                      {getFileName(templateFiles?.demandFile)}
                     </Button>
                   )}
                 </div>
@@ -101,12 +99,10 @@ const DirecData: React.FC<DirecDataProps> = ({
                   {templateFiles?.sampleData && (
                     <Button
                       type='link'
-                      onClick={() =>
-                        downloadFile(templateFiles?.sampleData?.value)
-                      }
+                      onClick={() => downloadFile(templateFiles?.sampleData)}
                       style={{ marginLeft: 16 }}
                     >
-                      {templateFiles?.sampleData?.fileName || ''}
+                      {getFileName(templateFiles?.sampleData)}
                     </Button>
                   )}
                 </div>

@@ -22,7 +22,7 @@ import {
   sensitiveInvolvingSubjectEnum,
   updateMethodEnum
 } from '@/pages/Manage/Enum'
-import useCustomUpload from '@/hooks/useCustomUpload'
+import useCustomUpload, { getFileName } from '@/hooks/useCustomUpload'
 import styles from '../index.module.scss'
 import { normalizeText } from '@/utils/common'
 import { downloadFile } from '@/utils/files'
@@ -31,7 +31,7 @@ import { memo } from 'react'
 interface StorageDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
-  templateFiles?: any
+  templateFiles?: Record<string, string> | null
 }
 const StorageData: React.FC<StorageDataProps> = ({
   uploadOnlyId,
@@ -328,15 +328,15 @@ const StorageData: React.FC<StorageDataProps> = ({
             <span>
               支持上传jpg、png、pdf、jpeg格式，每个文件大小不能超过20M，最多支持5个
             </span>
-            {templateFiles?.depositProofDocument?.value && (
+            {templateFiles?.depositProofDocument && (
               <Button
                 onClick={() =>
-                  downloadFile(templateFiles?.depositProofDocument?.value)
+                  downloadFile(templateFiles?.depositProofDocument)
                 }
                 type='link'
                 style={{ marginLeft: 16 }}
               >
-                {templateFiles?.depositProofDocument?.fileName || ''}
+                {getFileName(templateFiles?.depositProofDocument)}
               </Button>
             )}
           </div>

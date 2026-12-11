@@ -113,4 +113,8 @@ export const setUploadFileList = (fileStr: string) => {
     response: item
   }))
 }
+// 获取上传后的路径中的fileName
+export const getFileName = (path: string) => {
+  return path.split('/').pop() || ''
+}
 export default useCustomUpload

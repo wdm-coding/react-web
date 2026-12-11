@@ -77,7 +77,10 @@ const PageContainer: React.FC<Props> = ({
         style={{ maxHeight: 'calc(100vh - 72px - 50px)' }}
         scrollableNodeProps={{ ref: scrollableNodeRef }}
       >
-        <Spin spinning={loading}>
+        <Spin
+          spinning={loading}
+          style={{ minHeight: 'calc(100vh - 72px - 50px)' }}
+        >
           <div style={contentStyle}>{children}</div>
         </Spin>
       </SimpleBar>

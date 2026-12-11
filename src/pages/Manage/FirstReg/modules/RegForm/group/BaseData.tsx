@@ -16,7 +16,7 @@ import { useContext, useEffect, useMemo, useState, memo } from 'react'
 import CommonApi from '@/api/common'
 import { Button, Flex, Form } from 'antd'
 import useIndusTree from '../utils/useIndusTree'
-import useCustomUpload from '@/hooks/useCustomUpload'
+import useCustomUpload, { getFileName } from '@/hooks/useCustomUpload'
 import { authOperatItem } from '../types'
 import { uuid } from '@/utils/common'
 import { FormContext } from '../context'
@@ -34,12 +34,16 @@ import { useRequest } from '@/hooks/useRequest'
 interface BaseDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
-  templateFiles?: any
+  templateFiles?: Record<string, string> | null
+  originalData?: any[]
+  originalAreaTree?: any[]
 }
 const BaseData: React.FC<BaseDataProps> = ({
   uploadOnlyId,
   setUploadCount,
-  templateFiles = null
+  templateFiles = null,
+  originalData = [],
+  originalAreaTree = []
 }) => {
   const { detail, setExtraParams } = useContext(FormContext)
   const formIns = Form.useFormInstance()
@@ -53,7 +57,7 @@ const BaseData: React.FC<BaseDataProps> = ({
     treeExpandedKeys,
     setTreeExpandedKeys,
     fillExpandedKeys
-  } = useIndusTree()
+  } = useIndusTree(originalData)
   const [authOperatEditableKeys, setAuthOperatEditableKeys] = useState<any[]>(
     []
   )
@@ -193,6 +197,7 @@ const BaseData: React.FC<BaseDataProps> = ({
         rules={rules.baseData?.coverageArea}
         tooltip={tooltips.coverageArea}
         fieldProps={{
+          options: originalAreaTree,
           fieldNames: {
             label: 'name',
             value: 'code',
@@ -201,14 +206,6 @@ const BaseData: React.FC<BaseDataProps> = ({
           changeOnSelect: true,
           onChange: (value, selectedOptions) =>
             coverageAreaChange(value, selectedOptions)
-        }}
-        request={async () => {
-          const { code, data } = await CommonApi.getAreaTree()
-          if (code === 20000) {
-            return data || []
-          } else {
-            return []
-          }
         }}
       />
       <ProFormText
@@ -426,18 +423,15 @@ const BaseData: React.FC<BaseDataProps> = ({
                 extra={
                   <div style={{ paddingTop: 10 }}>
                     支持上传jpg、png、pdf、jpeg格式，文件大小不能超过5M，支持上传1个文件
-                    {templateFiles?.productAndServiceDetails?.value && (
+                    {templateFiles?.productAndServiceDetails && (
                       <Button
                         onClick={() =>
-                          downloadFile(
-                            templateFiles?.productAndServiceDetails?.value
-                          )
+                          downloadFile(templateFiles?.productAndServiceDetails)
                         }
                         type='link'
                         style={{ marginLeft: 16 }}
                       >
-                        {templateFiles?.productAndServiceDetails?.fileName ||
-                          ''}
+                        {getFileName(templateFiles?.productAndServiceDetails)}
                       </Button>
                     )}
                   </div>
@@ -475,15 +469,15 @@ const BaseData: React.FC<BaseDataProps> = ({
         extra={
           <div style={{ paddingTop: 10 }}>
             支持上传jpg、png、pdf、jpeg格式，每个文件大小不能超过20M，最多支持5个
-            {templateFiles?.infoSecurityAssessReport?.value && (
+            {templateFiles?.infoSecurityAssessReport && (
               <Button
                 onClick={() =>
-                  downloadFile(templateFiles?.infoSecurityAssessReport?.value)
+                  downloadFile(templateFiles?.infoSecurityAssessReport)
                 }
                 type='link'
                 style={{ marginLeft: 16 }}
               >
-                {templateFiles?.infoSecurityAssessReport?.fileName || ''}
+                {getFileName(templateFiles?.infoSecurityAssessReport)}
               </Button>
             )}
           </div>

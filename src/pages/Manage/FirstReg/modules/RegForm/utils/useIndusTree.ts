@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Key } from 'react'
 import { Tree } from 'antd'
 import { useRequest } from '@/hooks/useRequest'
@@ -183,22 +183,18 @@ function getPathIdsFromLevel1(leaves: any[], getPath: any): string[] {
   }
   return [...idSet]
 }
-const useIndusTree = () => {
+const useIndusTree = (originalData: any[]) => {
   const [industryTree, setIndustryTree] = useState<any[]>([]) // 行业树数据
   const [treeData, setTreeData] = useState<any[]>([]) // 处理后的树数据
   const [levelTwo, setLevelTwo] = useState<any>(null) // 选中的二级行业
   const [industryList, setIndustryList] = useState<any[]>([]) // 选中的二级，三级行业结构树
   const [treeExpandedKeys, setTreeExpandedKeys] = useState<any[]>([]) // 树展开的key
   const { getPath } = Tree.useTree(industryTree, {}) // 获取路径
-  useRequest(CommonApi.getIndustryTree, {
-    onSuccess: ({ code, data }) => {
-      if (code === 20000) {
-        const treeData = transformTree(data || [])
-        setIndustryTree(treeData)
-        setTreeData(treeData)
-      }
-    }
-  })
+  useEffect(() => {
+    const treeData = transformTree(originalData || [])
+    setIndustryTree(treeData)
+    setTreeData(treeData)
+  }, [originalData])
   // 刷新树数据
   const createTreeData = (ids: any[] | null) => {
     if (!ids) {

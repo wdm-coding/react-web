@@ -1,13 +1,13 @@
 import { ProFormUploadButton } from '@ant-design/pro-components'
 import { rules, tooltips } from '../config'
 import { downloadFile } from '@/utils/files'
-import useCustomUpload from '@/hooks/useCustomUpload'
+import useCustomUpload, { getFileName } from '@/hooks/useCustomUpload'
 import { Button } from 'antd'
 import { memo } from 'react'
 interface DataSourceProps {
   uploadOnlyId?: string
   setUploadCount?: any
-  templateFiles?: any
+  templateFiles?: Record<string, string> | null
 }
 const DataSource: React.FC<DataSourceProps> = ({
   uploadOnlyId,
@@ -26,15 +26,15 @@ const DataSource: React.FC<DataSourceProps> = ({
         extra={
           <div style={{ paddingTop: 10 }}>
             支持上传jpg、png、pdf、jpeg格式的文件，每个文件大小不能超过20M，最多支持1个
-            {templateFiles?.dataSourceCommitment?.value && (
+            {templateFiles?.dataSourceCommitment && (
               <Button
                 type='link'
                 onClick={() =>
-                  downloadFile(templateFiles?.dataSourceCommitment?.value)
+                  downloadFile(templateFiles?.dataSourceCommitment)
                 }
                 style={{ marginLeft: 16 }}
               >
-                {templateFiles?.dataSourceCommitment?.fileName}
+                {getFileName(templateFiles?.dataSourceCommitment)}
               </Button>
             )}
             <p style={{ color: 'red' }}>

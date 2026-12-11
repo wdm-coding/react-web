@@ -7,7 +7,7 @@ import {
 } from '@ant-design/pro-components'
 import { tooltips, rules } from '../config'
 import { whetherEnum } from '@/pages/Manage/Enum'
-import useCustomUpload from '@/hooks/useCustomUpload'
+import useCustomUpload, { getFileName } from '@/hooks/useCustomUpload'
 import { Button } from 'antd'
 import { normalizeText, dateRangeFormat } from '@/utils/common'
 import { downloadFile } from '@/utils/files'
@@ -16,7 +16,7 @@ import { memo } from 'react'
 interface ProxyDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
-  templateFiles?: any
+  templateFiles?: Record<string, string> | null
 }
 const ProxyData: React.FC<ProxyDataProps> = ({
   uploadOnlyId,
@@ -75,17 +75,15 @@ const ProxyData: React.FC<ProxyDataProps> = ({
                 extra={
                   <div style={{ paddingTop: 10 }}>
                     支持上传jpg、png、pdf、jpeg格式的文件，每个文件大小不能超过20M，最多支持1个
-                    {templateFiles?.entrustedAgentAgree?.value && (
+                    {templateFiles?.entrustedAgentAgree && (
                       <Button
                         onClick={() =>
-                          downloadFile(
-                            templateFiles?.entrustedAgentAgree?.value
-                          )
+                          downloadFile(templateFiles?.entrustedAgentAgree)
                         }
                         type='link'
                         style={{ marginLeft: 16 }}
                       >
-                        {templateFiles?.entrustedAgentAgree?.fileName || ''}
+                        {getFileName(templateFiles?.entrustedAgentAgree)}
                       </Button>
                     )}
                   </div>

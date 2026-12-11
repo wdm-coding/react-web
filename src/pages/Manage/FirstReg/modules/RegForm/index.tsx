@@ -17,8 +17,7 @@ import { initialValues } from './config'
 import {
   getSubmitApi,
   submitTransform,
-  getFullFieldParams,
-  templateFileExtract
+  getFullFieldParams
 } from './utils/index'
 import { useNavigate } from 'react-router-dom'
 import useModal from '@/hooks/useModal'
@@ -27,17 +26,25 @@ import UpdateReason from './group/UpdateReason'
 import UpdateInfo from './group/UpdateInfo'
 import ConfirmInfo from '../ConfimInfo'
 import { FormContext } from './context'
-const RegForm = ({
-  dataRegistId, // 登记数据ID
-  orgDataRegistId, // 原始登记数据ID
-  regApproType,
-  openChangeModal
-}: {
+interface RegFormpRrops {
   dataRegistId?: string
   orgDataRegistId?: string
   regApproType?: string
   openChangeModal?: (open: boolean) => void
-}) => {
+  industryTree?: any[]
+  areaTree?: any[]
+  templateRecord?: Record<string, any> | null
+}
+
+const RegForm = ({
+  dataRegistId, // 登记数据ID
+  orgDataRegistId, // 原始登记数据ID
+  regApproType,
+  openChangeModal,
+  industryTree,
+  areaTree,
+  templateRecord
+}: RegFormpRrops) => {
   const navigate = useNavigate()
 
   // 是否草稿
@@ -66,11 +73,6 @@ const RegForm = ({
   // 上传文件唯一ID
   const { data: uploadOnlyId } = useRequest(FileApi.getFileUploadOnlyId)
 
-  // 模板文件列表
-  const { data: templateFiles } = useRequest(() =>
-    FileApi.getTemplateFiles({ pageSize: 999 })
-  )
-
   // 监测表单所有文件上传状态
   const [uploadCount, setUploadCount] = useState<number>(0)
 
@@ -78,12 +80,6 @@ const RegForm = ({
   const formContextValue = useMemo(
     () => ({ detail, extraParams, setExtraParams }),
     [detail, extraParams, setExtraParams]
-  )
-
-  // 模板文件记录
-  const templateFileRecord = useMemo(
-    () => templateFileExtract(templateFiles?.content || []),
-    [templateFiles]
   )
 
   // 表单分组标题
@@ -243,13 +239,15 @@ const RegForm = ({
               <>
                 <ProForm.Group title={groupTitle('数据基本信息')}>
                   <BaseData
+                    originalData={industryTree}
+                    originalAreaTree={areaTree}
                     uploadOnlyId={uploadOnlyId}
                     setUploadCount={setUploadCount}
                     templateFiles={{
                       productAndServiceDetails:
-                        templateFileRecord?.productAndServiceDetails,
+                        templateRecord?.productAndServiceDetails,
                       infoSecurityAssessReport:
-                        templateFileRecord?.infoSecurityAssessReport
+                        templateRecord?.infoSecurityAssessReport
                     }}
                   />
                 </ProForm.Group>
@@ -258,8 +256,7 @@ const RegForm = ({
                     uploadOnlyId={uploadOnlyId}
                     setUploadCount={setUploadCount}
                     templateFiles={{
-                      entrustedAgentAgree:
-                        templateFileRecord?.entrustedAgentAgree
+                      entrustedAgentAgree: templateRecord?.entrustedAgentAgree
                     }}
                   />
                 </ProForm.Group>
@@ -268,8 +265,7 @@ const RegForm = ({
                     uploadOnlyId={uploadOnlyId}
                     setUploadCount={setUploadCount}
                     templateFiles={{
-                      depositProofDocument:
-                        templateFileRecord?.depositProofDocument
+                      depositProofDocument: templateRecord?.depositProofDocument
                     }}
                   />
                 </ProForm.Group>
@@ -290,10 +286,10 @@ const RegForm = ({
                     uploadOnlyId={uploadOnlyId}
                     setUploadCount={setUploadCount}
                     templateFiles={{
-                      demandFile2017: templateFileRecord?.demandFile2017,
-                      demandFile2022: templateFileRecord?.demandFile2022,
-                      demandFile: templateFileRecord?.demandFile,
-                      sampleData: templateFileRecord?.sampleData
+                      demandFile2017: templateRecord?.demandFile2017,
+                      demandFile2022: templateRecord?.demandFile2022,
+                      demandFile: templateRecord?.demandFile,
+                      sampleData: templateRecord?.sampleData
                     }}
                   />
                 </ProForm.Group>
@@ -302,8 +298,7 @@ const RegForm = ({
                     uploadOnlyId={uploadOnlyId}
                     setUploadCount={setUploadCount}
                     templateFiles={{
-                      dataSourceCommitment:
-                        templateFileRecord?.dataSourceCommitment
+                      dataSourceCommitment: templateRecord?.dataSourceCommitment
                     }}
                   />
                 </ProForm.Group>
