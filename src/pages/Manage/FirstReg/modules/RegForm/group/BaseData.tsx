@@ -12,7 +12,7 @@ import {
   ProFormUploadButton
 } from '@ant-design/pro-components'
 import { rules, tooltips } from '../config'
-import { useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useMemo, useState, memo } from 'react'
 import CommonApi from '@/api/common'
 import { Button, Flex, Form } from 'antd'
 import useIndusTree from '../utils/useIndusTree'
@@ -58,82 +58,85 @@ const BaseData: React.FC<BaseDataProps> = ({
     []
   )
   // 被授权登记数据列表
-  const authOperatColumns: ProColumns<authOperatItem>[] = [
-    {
-      title: '被授权登记数据名称',
-      dataIndex: 'dataRegistName2',
-      tooltip: tooltips.dataRegistName2,
-      formItemProps: {
-        rules: rules.baseData.dataRegistName2,
-        normalize: normalizeText
+  const authOperatColumns: ProColumns<authOperatItem>[] = useMemo(
+    () => [
+      {
+        title: '被授权登记数据名称',
+        dataIndex: 'dataRegistName2',
+        tooltip: tooltips.dataRegistName2,
+        formItemProps: {
+          rules: rules.baseData.dataRegistName2,
+          normalize: normalizeText
+        },
+        fieldProps: {
+          showCount: true,
+          maxLength: 150
+        }
       },
-      fieldProps: {
-        showCount: true,
-        maxLength: 150
-      }
-    },
-    {
-      title: '被授权数据登记编码',
-      dataIndex: 'dataRegistCode2',
-      tooltip: tooltips.dataRegistCode2,
-      formItemProps: {
-        rules: rules.baseData.dataRegistCode2,
-        normalize: normalizeText
+      {
+        title: '被授权数据登记编码',
+        dataIndex: 'dataRegistCode2',
+        tooltip: tooltips.dataRegistCode2,
+        formItemProps: {
+          rules: rules.baseData.dataRegistCode2,
+          normalize: normalizeText
+        },
+        fieldProps: {
+          showCount: true,
+          maxLength: 64
+        }
       },
-      fieldProps: {
-        showCount: true,
-        maxLength: 64
-      }
-    },
-    {
-      title: '被授权运营时间',
-      tooltip: tooltips.authOperatTimeRange,
-      dataIndex: 'authOperatTimeRange',
-      valueType: 'dateRange',
-      formItemProps: {
-        rules: rules.baseData.authOperatTimeRange,
-        normalize: dateRangeFormat
+      {
+        title: '被授权运营时间',
+        tooltip: tooltips.authOperatTimeRange,
+        dataIndex: 'authOperatTimeRange',
+        valueType: 'dateRange',
+        formItemProps: {
+          rules: rules.baseData.authOperatTimeRange,
+          normalize: dateRangeFormat
+        },
+        render: (_, row: authOperatItem) =>
+          row.authOperatTimeRange?.length
+            ? row.authOperatTimeRange.join('至')
+            : ''
       },
-      render: (_, row: authOperatItem) =>
-        row.authOperatTimeRange?.length
-          ? row.authOperatTimeRange.join('至')
-          : ''
-    },
-    {
-      title: '操作',
-      valueType: 'option',
-      render: (_, row, __, action) => {
-        return (
-          <>
-            <Button
-              type='text'
-              onClick={() => {
-                action?.startEditable?.(row.id)
-              }}
-              style={{ color: '#1890FF' }}
-            >
-              编辑
-            </Button>
-            <Button
-              type='text'
-              onClick={() => {
-                const currentData = formIns?.getFieldValue('authOperatList')
-                if (currentData?.length) {
-                  const newData = currentData.filter(
-                    (item) => item.id !== row.id
-                  )
-                  formIns?.setFieldValue('authOperatList', newData)
-                }
-              }}
-              style={{ color: '#FF4D4F' }}
-            >
-              删除
-            </Button>
-          </>
-        )
+      {
+        title: '操作',
+        valueType: 'option',
+        render: (_, row, __, action) => {
+          return (
+            <>
+              <Button
+                type='text'
+                onClick={() => {
+                  action?.startEditable?.(row.id)
+                }}
+                style={{ color: '#1890FF' }}
+              >
+                编辑
+              </Button>
+              <Button
+                type='text'
+                onClick={() => {
+                  const currentData = formIns?.getFieldValue('authOperatList')
+                  if (currentData?.length) {
+                    const newData = currentData.filter(
+                      (item) => item.id !== row.id
+                    )
+                    formIns?.setFieldValue('authOperatList', newData)
+                  }
+                }}
+                style={{ color: '#FF4D4F' }}
+              >
+                删除
+              </Button>
+            </>
+          )
+        }
       }
-    }
-  ]
+    ],
+    []
+  )
 
   // 选择行业后 - 设置源数据可选列表
   const industryChange = (value: any[]) => {
@@ -539,4 +542,4 @@ const BaseData: React.FC<BaseDataProps> = ({
     </>
   )
 }
-export default BaseData
+export default memo(BaseData)

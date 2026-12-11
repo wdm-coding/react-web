@@ -1,6 +1,7 @@
 import { Descriptions } from 'antd'
 import styles from '../index.module.scss'
 import { getEnumLabel } from '@/pages/Manage/Enum'
+import { memo } from 'react'
 
 const UpdateInfo = ({ detail }: { detail: any }) => {
   return (
@@ -26,4 +27,4 @@ const UpdateInfo = ({ detail }: { detail: any }) => {
   )
 }
 
-export default UpdateInfo
+export default memo(UpdateInfo)

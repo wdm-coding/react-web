@@ -1,6 +1,7 @@
 import { ProFormTextArea } from '@ant-design/pro-components'
 import { tooltips, rules } from '../config'
 import { normalizeText } from '@/utils/common'
+import { memo } from 'react'
 const SceneData = () => {
   return (
     <>
@@ -45,4 +46,4 @@ const SceneData = () => {
     </>
   )
 }
-export default SceneData
+export default memo(SceneData)

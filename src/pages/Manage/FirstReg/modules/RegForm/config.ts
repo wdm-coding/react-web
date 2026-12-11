@@ -204,7 +204,7 @@ export const rules = {
   // 数据来源
   dataSource: {
     dataSourceCommitment: [
-      { required: true, message: '请上传数据合规性来源及承诺文件' }
+      { required: false, message: '请上传数据合规性来源及承诺文件' }
     ]
   },
   // 变更/更正/注销/续展数据

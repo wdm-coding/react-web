@@ -9,6 +9,7 @@ import { basedDataDirectoryEnum } from '@/pages/Manage/Enum'
 import { downloadFile } from '@/utils/files'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import { Button } from 'antd'
+import { memo } from 'react'
 interface DirecDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
@@ -128,4 +129,4 @@ const DirecData: React.FC<DirecDataProps> = ({
     </>
   )
 }
-export default DirecData
+export default memo(DirecData)

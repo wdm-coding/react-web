@@ -5,7 +5,7 @@ import {
 import { rules } from '../config'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import { normalizeText } from '@/utils/common'
-import { useMemo } from 'react'
+import { memo, useMemo } from 'react'
 interface DataSourceProps {
   uploadOnlyId?: string
   setUploadCount?: any
@@ -128,4 +128,4 @@ const UpdateReason: React.FC<DataSourceProps> = ({
     </>
   )
 }
-export default UpdateReason
+export default memo(UpdateReason)

@@ -12,6 +12,7 @@ import {
   whetherEnum
 } from '@/pages/Manage/Enum'
 import { normalizeText } from '@/utils/common'
+import { memo } from 'react'
 
 const OpenData = () => {
   return (
@@ -88,4 +89,4 @@ const OpenData = () => {
     </>
   )
 }
-export default OpenData
+export default memo(OpenData)

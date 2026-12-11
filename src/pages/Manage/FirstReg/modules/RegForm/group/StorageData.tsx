@@ -26,6 +26,7 @@ import useCustomUpload from '@/hooks/useCustomUpload'
 import styles from '../index.module.scss'
 import { normalizeText } from '@/utils/common'
 import { downloadFile } from '@/utils/files'
+import { memo } from 'react'
 
 interface StorageDataProps {
   uploadOnlyId?: string
@@ -367,4 +368,4 @@ const StorageData: React.FC<StorageDataProps> = ({
     </>
   )
 }
-export default StorageData
+export default memo(StorageData)

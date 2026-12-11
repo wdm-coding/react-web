@@ -11,6 +11,7 @@ import useCustomUpload from '@/hooks/useCustomUpload'
 import { Button } from 'antd'
 import { normalizeText, dateRangeFormat } from '@/utils/common'
 import { downloadFile } from '@/utils/files'
+import { memo } from 'react'
 
 interface ProxyDataProps {
   uploadOnlyId?: string
@@ -108,4 +109,4 @@ const ProxyData: React.FC<ProxyDataProps> = ({
     </>
   )
 }
-export default ProxyData
+export default memo(ProxyData)

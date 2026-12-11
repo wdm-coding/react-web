@@ -74,6 +74,12 @@ const RegForm = ({
   // 监测表单所有文件上传状态
   const [uploadCount, setUploadCount] = useState<number>(0)
 
+  // 缓存 Context value：避免 uploadCount 等无关状态变化触发所有消费组重渲染
+  const formContextValue = useMemo(
+    () => ({ detail, extraParams, setExtraParams }),
+    [detail, extraParams, setExtraParams]
+  )
+
   // 模板文件记录
   const templateFileRecord = useMemo(
     () => templateFileExtract(templateFiles?.content || []),
@@ -191,7 +197,7 @@ const RegForm = ({
     [regApproType]
   )
   return (
-    <FormContext.Provider value={{ detail, extraParams, setExtraParams }}>
+    <FormContext.Provider value={formContextValue}>
       <Spin spinning={detailLoading}>
         <div className={styles.regFormContainer}>
           <ProForm
