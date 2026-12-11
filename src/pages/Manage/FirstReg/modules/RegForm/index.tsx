@@ -8,7 +8,7 @@ import OpenData from './group/OpenData'
 import ShareData from './group/ShareData'
 import DirecData from './group/DirecData'
 import DataSource from './group/DataSource'
-import { useEffect, useMemo, useRef, useState, createContext } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import FileApi from '@/api/file'
 import regApplyApi from '@/api/regApply'
 import { useRequest } from '@/hooks/useRequest'
@@ -26,7 +26,7 @@ import { regApproTypeEnum } from '@/pages/Manage/Enum'
 import UpdateReason from './group/UpdateReason'
 import UpdateInfo from './group/UpdateInfo'
 import ConfirmInfo from '../ConfimInfo'
-export const FormContext = createContext(null)
+import { FormContext } from './context'
 const RegForm = ({
   dataRegistId, // 登记数据ID
   orgDataRegistId, // 原始登记数据ID

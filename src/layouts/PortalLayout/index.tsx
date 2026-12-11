@@ -1,6 +1,6 @@
 import OutletPage from '@/layouts/components/OutletPage'
 import styles from './index.module.scss'
-import Header from './Header/index.tsx'
+import Header from './Header/index'
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 const ClientLayout = () => {

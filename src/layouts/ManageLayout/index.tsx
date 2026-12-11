@@ -5,7 +5,7 @@ import Menus from '@/layouts/components/Menus'
 import ManageHeader from './Header'
 import { ArrowRightOutlined, FormOutlined } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
-import useModal from '@/hooks/useModal.ts'
+import useModal from '@/hooks/useModal'
 import useMenus from './useMenus'
 const { Sider } = Layout
 const ManageLayout = () => {

@@ -1,8 +1,8 @@
 import { ReactNode } from 'react'
 import { Table } from 'antd'
-import { getEnumLabel } from '@/pages/Manage/Enum/index.ts'
-import { getDateRange } from '@/utils/dataTransform.ts'
-import FileView from './modules/FileView/index.tsx'
+import { getEnumLabel } from '@/pages/Manage/Enum'
+import { getDateRange } from '@/utils/dataTransform'
+import FileView from './modules/FileView/index'
 interface Column {
   key: string
   label: string

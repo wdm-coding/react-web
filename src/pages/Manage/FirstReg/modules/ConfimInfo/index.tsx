@@ -90,7 +90,7 @@ const ConfirmInfo: React.FC<Props> = ({
   )
   return (
     <Modal
-      title='注册信息确认'
+      title='登记信息确认'
       open={open}
       width={760}
       onCancel={onCancel}
@@ -108,7 +108,17 @@ const ConfirmInfo: React.FC<Props> = ({
         <div className={styles.confirmTip}>
           登记数据提交成功且审批通过后将进入公示阶段，公示数据如下:
         </div>
-        <Descriptions bordered column={1} items={items} size='small' />
+        <Descriptions
+          bordered
+          column={1}
+          items={items}
+          size='small'
+          styles={{
+            label: {
+              width: 120
+            }
+          }}
+        />
       </div>
     </Modal>
   )

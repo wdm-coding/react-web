@@ -19,7 +19,7 @@ import useIndusTree from '../utils/useIndusTree'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import { authOperatItem } from '../types'
 import { uuid } from '@/utils/common'
-import { FormContext } from '../index.tsx'
+import { FormContext } from '../context'
 import {
   authOperationStatusEnum,
   whetherEnum,
@@ -30,7 +30,7 @@ import {
 } from '@/pages/Manage/Enum'
 import { normalizeText, dateRangeFormat } from '@/utils/common'
 import { downloadFile } from '@/utils/files'
-import { useRequest } from '@/hooks/useRequest.ts'
+import { useRequest } from '@/hooks/useRequest'
 interface BaseDataProps {
   uploadOnlyId?: string
   setUploadCount?: any

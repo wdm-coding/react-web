@@ -10,7 +10,7 @@ import {
   renderCoverageArea
 } from '@/pages/Manage/RegApply/RegApplyDetail/columns'
 import { getEnumLabel } from '../../Enum'
-import { getDateRange } from '@/utils/dataTransform.ts'
+import { getDateRange } from '@/utils/dataTransform'
 import FileView from '@/pages/Manage/RegApply/RegApplyDetail/modules/FileView'
 
 const ObjectionDetail = () => {
