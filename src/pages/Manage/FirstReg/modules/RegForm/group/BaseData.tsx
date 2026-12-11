@@ -50,7 +50,8 @@ const BaseData: React.FC<BaseDataProps> = ({
     industryName,
     industryList,
     getLastLevelIndustryIds,
-    treeExpandedKeys
+    treeExpandedKeys,
+    setTreeExpandedKeys
   } = useIndusTree()
   const [authOperatEditableKeys, setAuthOperatEditableKeys] = useState<any[]>(
     []
@@ -221,6 +222,7 @@ const BaseData: React.FC<BaseDataProps> = ({
         rules={rules.baseData.industry}
         fieldProps={{
           treeExpandedKeys: treeExpandedKeys,
+          onTreeExpand: setTreeExpandedKeys,
           onChange: industryChange,
           popupClassName: 'industryTreeSelectPopup',
           treeData: industryTreeData,

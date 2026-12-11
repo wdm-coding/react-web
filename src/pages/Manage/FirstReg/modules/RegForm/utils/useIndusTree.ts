@@ -231,7 +231,8 @@ const useIndusTree = () => {
     industryName: levelTwo?.node?.name || '',
     industryList,
     getLastLevelIndustryIds,
-    treeExpandedKeys
+    treeExpandedKeys,
+    setTreeExpandedKeys
   }
 }
 
