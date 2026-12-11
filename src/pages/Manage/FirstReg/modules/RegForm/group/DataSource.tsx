@@ -1,6 +1,6 @@
 import { ProFormUploadButton } from '@ant-design/pro-components'
 import { rules, tooltips } from '../config'
-import { downloadFile } from '../utils/index'
+import { downloadFile } from '@/utils/files'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import { Button } from 'antd'
 interface DataSourceProps {

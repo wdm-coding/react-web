@@ -1,3 +1,5 @@
+import dayjs from 'dayjs'
+
 // 获取环境变量
 interface EnvConfig {
   mode: 'dev' | 'prod' | 'test'
@@ -20,4 +22,23 @@ export const getEnvConfig = (): EnvConfig => {
 // 生成唯一id
 export const uuid = () => {
   return crypto.randomUUID()
+}
+
+// 输入性文本去空格
+export const normalizeText = (value: string) => value?.replace(/\s/g, '') || ''
+
+// 日期范围格式化
+export const dateRangeFormat = (value: any[], format: string = 'YYYY-MM-DD') =>
+  value?.map((item) => item?.format(format)) || []
+
+// 设置回显日期范围
+export const getDateRange = (
+  start: string,
+  end: string,
+  format: string = 'YYYY-MM-DD'
+) => {
+  if (!start || !end) {
+    return []
+  }
+  return [start, end].map((item) => dayjs(item).format(format))
 }

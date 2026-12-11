@@ -5,8 +5,13 @@ import {
   ProFormText,
   ProFormTextArea
 } from '@ant-design/pro-components'
-import { rules, Enum, tooltips } from '../config'
-import { normalizeText } from '../utils/index'
+import { rules, tooltips } from '../config'
+import {
+  sharingTypeEnum,
+  sharingMethodEnum,
+  whetherEnum
+} from '@/pages/Manage/Enum'
+import { normalizeText } from '@/utils/common'
 
 const OpenData = () => {
   return (
@@ -15,7 +20,7 @@ const OpenData = () => {
         name='sharingType'
         label='共享类型'
         rules={rules.openData.sharingType}
-        options={Enum.sharingTypeEnum}
+        options={sharingTypeEnum}
       />
       <ProFormDependency
         name={['sharingType', 'sharingMethod', 'socialOpenness']}
@@ -42,7 +47,7 @@ const OpenData = () => {
                 label='共享方式'
                 tooltip={tooltips.sharingMethod}
                 rules={rules.openData.sharingMethod}
-                options={Enum.sharingMethodEnum}
+                options={sharingMethodEnum}
                 fieldProps={{
                   mode: 'multiple'
                 }}
@@ -61,7 +66,7 @@ const OpenData = () => {
               name='socialOpenness'
               label='是否向社会开放'
               rules={rules.openData.socialOpenness}
-              options={Enum.whetherEnum}
+              options={whetherEnum}
             />
             {socialOpenness === '1' ? (
               <ProFormText

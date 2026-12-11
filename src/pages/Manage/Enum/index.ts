@@ -36,6 +36,20 @@ export const regApproTypeEnum = [
     subTitle: '续展'
   }
 ]
+// 公共数据产品和服务类型
+export const dataProductAndServicesTypeEnum = [
+  { label: '模型', value: '1' },
+  { label: '核验', value: '2' },
+  { label: '报告', value: '3' },
+  { label: '数据集', value: '4' },
+  { label: 'API接口', value: '5' },
+  { label: '评分', value: '6' },
+  { label: 'SaaS平台', value: '7' },
+  { label: '认证', value: '8' },
+  { label: '查验', value: '9' },
+  { label: '测算', value: '10' },
+  { label: '其他', value: '11' }
+]
 // 数据登记类型
 export const dataRegistTypeEnum = [
   {
@@ -57,6 +71,22 @@ export const dataTypeEnum = [
   { label: '公共数据', value: '1' },
   { label: '企业数据', value: '2' },
   { label: '个人数据', value: '3' }
+]
+// 共有主体性质枚举
+export const sharedInstitutionTypeEnum = [
+  { value: '000', label: '政府机构' },
+  { value: '001', label: '国有企业' },
+  { value: '002', label: '集体所有制企业' },
+  { value: '003', label: '联营企业' },
+  { value: '004', label: '私营企业' },
+  { value: '005', label: '股份制企业' },
+  { value: '006', label: '外资企业' },
+  { value: '007', label: '合资企业' },
+  { value: '008', label: '事业单位' },
+  { value: '009', label: '社会团体' },
+  { value: '010', label: '基金会' },
+  { value: '011', label: '民办非企业单位' },
+  { value: '012', label: '其他' }
 ]
 // 数据产生方式
 export const productionMethodEnum = [
@@ -111,6 +141,13 @@ export const storageMethodEnum = [
   { label: '对象数据库存储', value: '6' },
   { label: '其他', value: '7' }
 ]
+// 存储量单位
+export const dataStorageUnitEnum = [
+  { label: 'KB', value: 'KB' },
+  { label: 'MB', value: 'MB' },
+  { label: 'GB', value: 'GB' },
+  { label: 'TB', value: 'TB' }
+]
 // 更新频率
 export const updateFrequencyEnum = [
   { label: '按时更新', value: '1' },
@@ -126,6 +163,12 @@ export const updateFrequencyEnum = [
 export const updateMethodEnum = [
   { label: '全量更新', value: '1' },
   { label: '增量更新', value: '2' }
+]
+// 涉及主体
+export const sensitiveInvolvingSubjectEnum = [
+  { label: '企业主体', value: '1' },
+  { label: '个人主体', value: '2' },
+  { label: '企业主体和个人主体', value: '3' }
 ]
 // 存证方式
 export const depositMethodEnum = [

@@ -11,7 +11,7 @@ import {
   ProFormTreeSelect,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import { rules, Enum, tooltips } from '../config'
+import { rules, tooltips } from '../config'
 import { useContext, useEffect, useState } from 'react'
 import CommonApi from '@/api/common'
 import { Button, Flex, Form } from 'antd'
@@ -20,7 +20,16 @@ import useCustomUpload from '@/hooks/useCustomUpload'
 import { authOperatItem } from '../types'
 import { uuid } from '@/utils/common'
 import { FormContext } from '../index.tsx'
-import { normalizeText, dateRangeFormat, downloadFile } from '../utils/index'
+import {
+  authOperationStatusEnum,
+  whetherEnum,
+  productUsageEnum,
+  dataTypeEnum,
+  dataRegistTypeEnum,
+  dataProductAndServicesTypeEnum
+} from '@/pages/Manage/Enum'
+import { normalizeText, dateRangeFormat } from '@/utils/common'
+import { downloadFile } from '@/utils/files'
 interface BaseDataProps {
   uploadOnlyId?: string
   setUploadCount?: any
@@ -279,7 +288,7 @@ const BaseData: React.FC<BaseDataProps> = ({
         name='dataRegistType'
         label='登记数据类型'
         rules={rules.baseData.dataRegistType}
-        options={Enum.dataRegistTypeEnum}
+        options={dataRegistTypeEnum}
       />
       <ProFormDependency
         name={[
@@ -308,7 +317,7 @@ const BaseData: React.FC<BaseDataProps> = ({
                 tooltip={tooltips.authOperationStatus}
                 name='authOperationStatus'
                 label='授权运营情况'
-                options={Enum.authOperationStatusEnum}
+                options={authOperationStatusEnum}
                 rules={rules.baseData.authOperationStatus}
                 fieldProps={{
                   multiple: true,
@@ -355,7 +364,7 @@ const BaseData: React.FC<BaseDataProps> = ({
                 tooltip={tooltips.dataProductAndServicesType}
                 name='dataProductAndServicesType'
                 label='公共数据产品和服务类型'
-                options={Enum.dataProductAndServicesTypeEnum}
+                options={dataProductAndServicesTypeEnum}
                 rules={rules.baseData.dataProductAndServicesType}
               />
               {dataProductAndServicesType === '11' ? (
@@ -374,7 +383,7 @@ const BaseData: React.FC<BaseDataProps> = ({
                 tooltip={tooltips.authResourceDevelop}
                 name='authResourceDevelop'
                 label='是否基于被授权资源开发'
-                options={Enum.whetherEnum}
+                options={whetherEnum}
                 rules={rules.baseData.authResourceDevelop}
               />
               {authResourceDevelop === '1' ? (
@@ -447,7 +456,7 @@ const BaseData: React.FC<BaseDataProps> = ({
                 tooltip={tooltips.productUsage}
                 name='productUsage'
                 label='产品用途'
-                options={Enum.productUsageEnum}
+                options={productUsageEnum}
                 rules={rules.baseData.productUsage}
               />
             </>
@@ -493,7 +502,7 @@ const BaseData: React.FC<BaseDataProps> = ({
       <ProFormRadio.Group
         name='dataType'
         label='数据分类'
-        options={Enum.dataTypeEnum}
+        options={dataTypeEnum}
         rules={rules.baseData.dataType}
       />
       <ProFormTextArea

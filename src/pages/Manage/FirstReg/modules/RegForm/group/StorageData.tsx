@@ -8,11 +8,24 @@ import {
   ProFormUploadButton
 } from '@ant-design/pro-components'
 import { Button, Checkbox, Col, Row } from 'antd'
-import { rules, Enum, tooltips } from '../config'
-import { downloadFile } from '../utils/index'
+import { rules, tooltips } from '../config'
+import {
+  productionMethodEnum,
+  depositMethodEnum,
+  dataStorageUnitEnum,
+  whetherEnum,
+  desensitizationMethodEnum,
+  storageMethodEnum,
+  dataProvisionFormatEnum,
+  dataStructureEnum,
+  updateFrequencyEnum,
+  sensitiveInvolvingSubjectEnum,
+  updateMethodEnum
+} from '@/pages/Manage/Enum'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import styles from '../index.module.scss'
-import { normalizeText } from '../utils/index.ts'
+import { normalizeText } from '@/utils/common'
+import { downloadFile } from '@/utils/files'
 
 interface StorageDataProps {
   uploadOnlyId?: string
@@ -37,7 +50,7 @@ const StorageData: React.FC<StorageDataProps> = ({
           className={styles.productionMethodCheckboxGroup}
         >
           <Row gutter={[16, 16]}>
-            {Enum.productionMethodEnum.map((item) => (
+            {productionMethodEnum.map((item) => (
               <Col key={item.value} xs={24} md={12}>
                 <Checkbox
                   value={item.value}
@@ -86,7 +99,7 @@ const StorageData: React.FC<StorageDataProps> = ({
               name='dataStructure'
               label='数据结构'
               rules={rules.storageData.dataStructure}
-              options={Enum.dataStructureEnum}
+              options={dataStructureEnum}
             />
             {dataStructure === '4' ? (
               <ProFormText
@@ -106,7 +119,7 @@ const StorageData: React.FC<StorageDataProps> = ({
               label='数据提供格式'
               tooltip={tooltips.dataProvisionFormat}
               rules={rules.storageData.dataProvisionFormat}
-              options={Enum.dataProvisionFormatEnum}
+              options={dataProvisionFormatEnum}
               placeholder='请选择数据提供格式'
             />
             {dataProvisionFormat === '5' ? (
@@ -127,7 +140,7 @@ const StorageData: React.FC<StorageDataProps> = ({
               label='数据存储方式'
               tooltip={tooltips.storageMethod}
               rules={rules.storageData.storageMethod}
-              options={Enum.storageMethodEnum}
+              options={storageMethodEnum}
               placeholder='请选择数据存储方式'
             />
             {storageMethod === '7' ? (
@@ -158,7 +171,7 @@ const StorageData: React.FC<StorageDataProps> = ({
           addonAfter: (
             <ProFormSelect
               name='dataStorageUnit'
-              options={Enum.dataStorageUnitEnum}
+              options={dataStorageUnitEnum}
               placeholder='请选择单位'
             />
           )
@@ -168,7 +181,7 @@ const StorageData: React.FC<StorageDataProps> = ({
         name='updateFrequency'
         label='更新频率'
         rules={rules.storageData.updateFrequency}
-        options={Enum.updateFrequencyEnum}
+        options={updateFrequencyEnum}
         placeholder='请选择更新频率'
       />
       <ProFormDependency name={['updateFrequency']}>
@@ -193,7 +206,7 @@ const StorageData: React.FC<StorageDataProps> = ({
         label='更新方式'
         tooltip={tooltips.updateMethod}
         rules={rules.storageData.updateMethod}
-        options={Enum.updateMethodEnum}
+        options={updateMethodEnum}
         placeholder='请选择更新方式'
       />
       <ProFormText
@@ -208,7 +221,7 @@ const StorageData: React.FC<StorageDataProps> = ({
           addonAfter: (
             <ProFormSelect
               name='dataStorageIncreaseUnit'
-              options={Enum.dataStorageUnitEnum}
+              options={dataStorageUnitEnum}
               placeholder='请选择单位'
             />
           )
@@ -219,7 +232,7 @@ const StorageData: React.FC<StorageDataProps> = ({
         label='是否包含敏感信息'
         tooltip={tooltips.sensitiveInformation}
         rules={rules.storageData.sensitiveInformation}
-        options={Enum.whetherEnum}
+        options={whetherEnum}
       />
       <ProFormDependency
         name={[
@@ -240,7 +253,7 @@ const StorageData: React.FC<StorageDataProps> = ({
                 label='涉及主体'
                 tooltip={tooltips.sensitiveInvolvingSubject}
                 rules={rules.storageData.sensitiveInvolvingSubject}
-                options={Enum.sensitiveInvolvingSubjectEnum}
+                options={sensitiveInvolvingSubjectEnum}
               />
               <ProFormText
                 name='sensitiveDataCoverageNumber'
@@ -258,7 +271,7 @@ const StorageData: React.FC<StorageDataProps> = ({
                 label='是否脱敏'
                 tooltip={tooltips.desensitizationSituation}
                 rules={rules.storageData.desensitizationSituation}
-                options={Enum.whetherEnum}
+                options={whetherEnum}
               />
               {desensitizationSituation === '1' ? (
                 <ProFormSelect
@@ -266,7 +279,7 @@ const StorageData: React.FC<StorageDataProps> = ({
                   label='脱敏方式'
                   tooltip={tooltips.desensitizationMethod}
                   rules={rules.storageData.desensitizationMethod}
-                  options={Enum.desensitizationMethodEnum}
+                  options={desensitizationMethodEnum}
                   placeholder='请选择脱敏方式'
                 />
               ) : null}
@@ -292,7 +305,7 @@ const StorageData: React.FC<StorageDataProps> = ({
         label='存证方式'
         tooltip={tooltips.depositMethod}
         rules={rules.storageData.depositMethod}
-        options={Enum.depositMethodEnum}
+        options={depositMethodEnum}
       />
       <ProFormTextArea
         name='depositDescription'

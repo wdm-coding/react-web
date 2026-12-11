@@ -7,11 +7,11 @@ import {
 } from '@ant-design/pro-components'
 import { Button, Form } from 'antd'
 import { useState } from 'react'
-import { tooltips, rules, Enum } from '../config'
+import { tooltips, rules } from '../config'
+import { sharedInstitutionTypeEnum, whetherEnum } from '@/pages/Manage/Enum'
 import { shareDataItem } from '../types'
 import TableUpload from '../components/TableUpload'
-import { uuid } from '@/utils/common'
-import { normalizeText } from '../utils/index'
+import { uuid, normalizeText } from '@/utils/common'
 
 interface ShareDataProps {
   uploadOnlyId?: string
@@ -54,7 +54,7 @@ const ShareData: React.FC<ShareDataProps> = ({
       dataIndex: 'sharedInstitutionType',
       valueType: 'select',
       fieldProps: {
-        options: Enum.sharedInstitutionTypeEnum
+        options: sharedInstitutionTypeEnum
       },
       formItemProps: {
         rules: rules.sharedData.sharedInstitutionType
@@ -130,7 +130,7 @@ const ShareData: React.FC<ShareDataProps> = ({
         name='sharedData'
         label='是否共有数据'
         tooltip={tooltips.sharedData}
-        options={Enum.whetherEnum}
+        options={whetherEnum}
         rules={rules.sharedData.sharedData}
       />
       <ProFormDependency name={['sharedData']}>

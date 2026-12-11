@@ -1,6 +1,6 @@
 import { ProFormTextArea } from '@ant-design/pro-components'
 import { tooltips, rules } from '../config'
-import { normalizeText } from '../utils/index'
+import { normalizeText } from '@/utils/common'
 const SceneData = () => {
   return (
     <>

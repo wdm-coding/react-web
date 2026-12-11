@@ -3,7 +3,7 @@ import {
   ProColumns,
   ProForm
 } from '@ant-design/pro-components'
-import { normalizeText } from '@/pages/Manage/FirstReg/modules/RegForm/utils/index'
+import { normalizeText } from '@/utils/common'
 import TableUpload from '@/pages/Manage/FirstReg/modules/RegForm/components/TableUpload'
 import { Button, Form, Popconfirm } from 'antd'
 import { uuid } from '@/utils/common'

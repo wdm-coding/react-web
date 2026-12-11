@@ -6,6 +6,7 @@ import {
 } from 'antd/es/upload/interface'
 import { downloadFile } from '@/utils/files'
 import { previewImage } from '@/components/ImagePreview'
+import { uuid } from '@/utils/common'
 interface Props {
   fieldName?: string // 上传文件的字段名
   maxCount?: number // 最大上传文件数量
@@ -90,4 +91,23 @@ const useCustomUpload = ({
   }
 }
 
+// 设置上传文件参数-转换为字符串
+export const uploadTransform = (value: any[]) => {
+  if (!value?.length) {
+    return ''
+  }
+  return value?.map((item) => item.response).join(',') || ''
+}
+// 回显上传文件列表
+export const setUploadFileList = (fileStr: string) => {
+  const list = fileStr?.split(',').filter(Boolean) || []
+  return list.map((item: any) => ({
+    uid: uuid(),
+    name: item.split('/').pop(),
+    path: item,
+    status: 'done',
+    url: item,
+    response: item
+  }))
+}
 export default useCustomUpload

@@ -5,11 +5,12 @@ import {
   ProFormText,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import { Enum, tooltips, rules } from '../config'
-import { downloadFile, dateRangeFormat } from '../utils/index'
+import { tooltips, rules } from '../config'
+import { whetherEnum } from '@/pages/Manage/Enum'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import { Button } from 'antd'
-import { normalizeText } from '../utils/index'
+import { normalizeText, dateRangeFormat } from '@/utils/common'
+import { downloadFile } from '@/utils/files'
 
 interface ProxyDataProps {
   uploadOnlyId?: string
@@ -28,7 +29,7 @@ const ProxyData: React.FC<ProxyDataProps> = ({
         label='是否委托代理登记'
         tooltip={tooltips.entrustedAgent}
         rules={rules.proxyData.entrustedAgent}
-        options={Enum.whetherEnum}
+        options={whetherEnum}
       />
       <ProFormDependency name={['entrustedAgent']}>
         {({ entrustedAgent }) =>

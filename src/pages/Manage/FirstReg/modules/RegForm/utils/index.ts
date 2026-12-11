@@ -1,14 +1,8 @@
-import dayjs from 'dayjs'
-import { uuid } from '@/utils/common'
-import { downloadFile as downloadFileUtils } from '@/utils/files'
+import { getDateRange, uuid } from '@/utils/common'
 import regApplyApi from '@/api/regApply'
-// 日期范围格式化
-export const dateRangeFormat = (value: any[]) =>
-  value?.map((item) => item?.format('YYYY-MM-DD')) || []
+import { uploadTransform, setUploadFileList } from '@/hooks/useCustomUpload'
 
-// 下载文件
-export const downloadFile = downloadFileUtils
-// 模板文件字段枚举
+// 模板文件字段枚举 + 设置表单中模板文件
 const templateFilekeyName = [
   'productAndServiceDetails', // 产品和服务详情
   'infoSecurityAssessReport', // 数据安全评估报告
@@ -20,8 +14,6 @@ const templateFilekeyName = [
   'sampleData', // 样例数据
   'dataSourceCommitment' // 数据合规性来源及承诺
 ]
-
-// 设置表单中模板文件
 export const templateFileExtract = (list: any[]) => {
   const templateFileList =
     list
@@ -35,17 +27,6 @@ export const templateFileExtract = (list: any[]) => {
   )
   return result
 }
-
-// 设置上传文件参数-转换为字符串
-export const uploadTransform = (value: any[]) => {
-  if (!value?.length) {
-    return ''
-  }
-  return value?.map((item) => item.response).join(',') || ''
-}
-
-// 输入性文本去空格
-export const normalizeText = (value: string) => value?.replace(/\s/g, '') || ''
 
 // 找出industryList数据中levelType为3的行业,并返回label和value
 export const getIndustryIds = (industryList: any[]) => {
@@ -77,14 +58,6 @@ export const getRegistName = (industryList, coverageAreaList, name) => {
   return [coverageAreaName, industryName, dataRegistName]
 }
 
-// 回显日期范围
-export const getDateRange = (start: string, end: string) => {
-  if (!start || !end) {
-    return []
-  }
-  return [start, end].map((item) => dayjs(item).format('YYYY-MM-DD'))
-}
-
 // 拆分存储量与单位，如 '111TB' -> { value: '111', unit: 'TB' }
 export const splitStorageValue = (str?: string) => {
   if (str === 'undefined')
@@ -97,19 +70,6 @@ export const splitStorageValue = (str?: string) => {
     value: match?.[1] ?? str ?? null,
     unit: match?.[2] || null
   }
-}
-
-// 回显上传文件列表
-export const setUploadFileList = (fileStr: string) => {
-  const list = fileStr?.split(',').filter(Boolean) || []
-  return list.map((item: any) => ({
-    uid: uuid(),
-    name: item.split('/').pop(),
-    path: item,
-    status: 'done',
-    url: item,
-    response: item
-  }))
 }
 
 // 回显被授权资源信息

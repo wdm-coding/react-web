@@ -4,7 +4,7 @@ import {
 } from '@ant-design/pro-components'
 import { rules } from '../config'
 import useCustomUpload from '@/hooks/useCustomUpload'
-import { normalizeText } from '../utils/index'
+import { normalizeText } from '@/utils/common'
 import { useMemo } from 'react'
 interface DataSourceProps {
   uploadOnlyId?: string

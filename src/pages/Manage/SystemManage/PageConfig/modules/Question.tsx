@@ -4,7 +4,7 @@ import {
   ProForm,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import { normalizeText } from '@/pages/Manage/FirstReg/modules/RegForm/utils/index'
+import { normalizeText } from '@/utils/common'
 import { Button, Form, Popconfirm } from 'antd'
 import { uuid } from '@/utils/common'
 import { useState } from 'react'

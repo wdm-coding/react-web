@@ -3,8 +3,10 @@ import {
   ProFormRadio,
   ProFormUploadButton
 } from '@ant-design/pro-components'
-import { rules, Enum } from '../config'
-import { downloadFile } from '../utils/index'
+import { rules } from '../config'
+import { basedDataDirectoryEnum } from '@/pages/Manage/Enum'
+
+import { downloadFile } from '@/utils/files'
 import useCustomUpload from '@/hooks/useCustomUpload'
 import { Button } from 'antd'
 interface DirecDataProps {
@@ -23,7 +25,7 @@ const DirecData: React.FC<DirecDataProps> = ({
         name='basedDataDirectory'
         label='是否基于已有成果填报数据目录'
         rules={rules.direcData.basedDataDirectory}
-        options={Enum.basedDataDirectoryEnum}
+        options={basedDataDirectoryEnum}
       />
       <ProFormDependency name={['basedDataDirectory']}>
         {({ basedDataDirectory }) => (
